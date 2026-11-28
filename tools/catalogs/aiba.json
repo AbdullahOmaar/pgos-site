@@ -1,1 +1,4884 @@
-{"cases":[{"case_state":"gap","id":"AB-T-GAP-001","kind":"manual","module":"فجوات","note":"أول ما الكتالوج يوصل يتبذر بنفس الباذر الموحّد ويظهر في /os/testing — الفجوة دي بتتقفل بوصوله","source":"تكليف مدير 2026-11-28 — مسار حسو يبني الكتالوج من حزمة مرجعه ويسلّمه لمسؤول اوس للبذر بالصيغة الموحّدة (docs/TESTING-CATALOG-FORMAT.md)","title":"كتالوج اختبار مساعد الأعمال الكامل من حزمة مرجعه — لسه ما اتسلّمش"}],"defects":[],"project_name":"مساعد الأعمال — AIBA","project_ref":"P-3A-6","runs":[]}
+{
+ "project_ref": "P-3A-6",
+ "project_name": "مساعد الأعمال — AIBA",
+ "testers": [
+  {
+   "id": "aiba-track",
+   "display_name": "مسار حسو",
+   "kind": "track",
+   "role": "tester",
+   "note": "مسار تنفيذ مساعد الأعمال (AIBA) — بينفذ البوابات الموثقة ويسلّم الكتالوجات."
+  }
+ ],
+ "cases": [
+  {
+   "id": "AB-T-AUTH-001",
+   "module": "AUTH",
+   "title": "تسجيل الدخول — رفض طلب بلا توكن Bearer",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_firebase_auth.py",
+   "note": "المتوقع: رفض فوري بلا أي أثر جانبي",
+   "sort_order": 10
+  },
+  {
+   "id": "AB-T-AUTH-002",
+   "module": "AUTH",
+   "title": "تسجيل الدخول — توكن صالح لمشروع Firebase الصحيح يُقبل",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_firebase_auth.py",
+   "note": "المتوقع: الهوية تُبنى من uid مؤهل بالمشروع",
+   "sort_order": 20
+  },
+  {
+   "id": "AB-T-AUTH-003",
+   "module": "AUTH",
+   "title": "تسجيل الدخول — توكن لمشروع آخر أو ملغي يُرفض",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_firebase_auth.py",
+   "note": "المتوقع: رفض كامل (fail closed)",
+   "sort_order": 30
+  },
+  {
+   "id": "AB-T-AUTH-004",
+   "module": "AUTH",
+   "title": "تسجيل الدخول — غياب إعداد مشروع Firebase = فشل مغلق",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_firebase_auth.py",
+   "note": "المتوقع: لا دخول ولا استثناء مكشوف",
+   "sort_order": 40
+  },
+  {
+   "id": "AB-T-AUTH-005",
+   "module": "AUTH",
+   "title": "الدخول التجريبي — جلسة الديمو معطلة افتراضيًا",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_demo_auth_api.py",
+   "note": "المتوقع: رفض — الديمو لا يعمل إلا بتفعيل صريح",
+   "sort_order": 50
+  },
+  {
+   "id": "AB-T-AUTH-006",
+   "module": "AUTH",
+   "title": "الدخول التجريبي — جلسة الديمو العامة تصك توكن مخصص بلا كلمة سر",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_demo_auth_api.py",
+   "note": "المتوقع: توكن مخصص لحساب الديمو فقط",
+   "sort_order": 60
+  },
+  {
+   "id": "AB-T-AUTH-007",
+   "module": "AUTH",
+   "title": "الدخول التجريبي — الديمو يرفض حساب المشرف العام للمنصة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_demo_auth_api.py",
+   "note": "المتوقع: رفض",
+   "sort_order": 70
+  },
+  {
+   "id": "AB-T-AUTH-008",
+   "module": "AUTH",
+   "title": "الدخول التجريبي — حد المعدل يرفض الطلبات الزائدة قبل Firebase",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_demo_auth_api.py",
+   "note": "المتوقع: رفض 429 قبل أي استدعاء خارجي",
+   "sort_order": 80
+  },
+  {
+   "id": "AB-T-AUTH-009",
+   "module": "AUTH",
+   "title": "الدخول التجريبي — انتهاء نافذة حد المعدل يعيد ضبط العداد",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_demo_auth_api.py",
+   "note": "المتوقع: الطلب يُقبل من جديد",
+   "sort_order": 90
+  },
+  {
+   "id": "AB-T-AUTH-010",
+   "module": "AUTH",
+   "title": "الدخول التجريبي — خطأ مخزن حد المعدل = فشل مغلق",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_demo_auth_api.py",
+   "note": "المتوقع: رفض الجلسة بدل تمريرها",
+   "sort_order": 100
+  },
+  {
+   "id": "AB-T-AUTH-011",
+   "module": "AUTH",
+   "title": "الدخول التجريبي — طلبات ديمو متزامنة ذرّية (upsert واحد)",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_demo_auth_api.py",
+   "note": "المتوقع: عداد واحد صحيح بلا سباق",
+   "sort_order": 110
+  },
+  {
+   "id": "AB-T-AUTH-012",
+   "module": "AUTH",
+   "title": "فشل الدخول — فشل تسجيل الدخول لا ينشئ أي مساحة عمل (T53)",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_failed_login_no_workspace.py",
+   "note": "المتوقع: صفر مساحات عمل جديدة",
+   "sort_order": 120
+  },
+  {
+   "id": "AB-T-AUTH-013",
+   "module": "AUTH",
+   "title": "فشل الدخول — توكن مفقود أو مصادقة غير مهيأة لا تنشئ مساحة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_failed_login_no_workspace.py",
+   "note": "المتوقع: لا مساحة عمل ولا أثر",
+   "sort_order": 130
+  },
+  {
+   "id": "AB-T-AUTH-014",
+   "module": "AUTH",
+   "title": "فشل الدخول — دخول موثّق ناجح ما زال ينشئ مساحة عند الحاجة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_failed_login_no_workspace.py",
+   "note": "المتوقع: المساحة تُنشأ طبيعيًا",
+   "sort_order": 140
+  },
+  {
+   "id": "AB-T-AUTH-015",
+   "module": "AUTH",
+   "title": "حالة المصادقة (واجهة) — حالة الدخول الأولية تُحسم وتُبث للتابعين المتأخرين",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/auth-state-regressions.spec.ts",
+   "note": "المتوقع: المشترك المتأخر يستلم آخر لقطة موثقة",
+   "sort_order": 150
+  },
+  {
+   "id": "AB-T-AUTH-016",
+   "module": "AUTH",
+   "title": "حالة المصادقة (واجهة) — خطأ المراقب أو المهلة يفشل مغلقًا ويتجاهل الردود المتأخرة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/auth-state-regressions.spec.ts",
+   "note": "المتوقع: الهوية تُمسح والاشتراك يُلغى",
+   "sort_order": 160
+  },
+  {
+   "id": "AB-T-AUTH-017",
+   "module": "AUTH",
+   "title": "حالة المصادقة (واجهة) — تحميل Firebase كسول بعد التحقق من الإعدادات فقط",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/auth-lazy-loading.spec.ts",
+   "note": "المتوقع: الـSDK لا يدخل الحزمة الأولى ويُعاد تحميله عند الفشل",
+   "sort_order": 170
+  },
+  {
+   "id": "AB-T-AUTH-018",
+   "module": "AUTH",
+   "title": "شاشة الدخول — بطاقة الدخول تحمل هوية التطبيق والديمو إجراء ثانوي واضح",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/closure-3a698.spec.ts",
+   "note": "المتوقع: الشخصية والاسم ظاهرين وزر الديمو بمعالجة outline",
+   "sort_order": 180
+  },
+  {
+   "id": "AB-T-AUTH-019",
+   "module": "AUTH",
+   "title": "شاشة الدخول — فشل الدخول يظهر بعد النموذج وتبديل الوضع يمسح الفشل القديم",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/closure-3a698.spec.ts",
+   "note": "المتوقع: رسالة الفشل في مكانها ولا تتسرب للوضع الآخر",
+   "sort_order": 190
+  },
+  {
+   "id": "AB-T-AUTH-020",
+   "module": "AUTH",
+   "title": "الدخول التجريبي (واجهة) — زر الديمو محلي ومتاح خارج وضع إنشاء الحساب فقط",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/demo-login.spec.ts",
+   "note": "المتوقع: الديمو يظهر في وضع الدخول فقط وبنص مترجم",
+   "sort_order": 200
+  },
+  {
+   "id": "AB-T-TENANT-001",
+   "module": "TENANT",
+   "title": "التفويض الأساسي — عضو في نشاط نشط مطلوب يُسمح له",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_security.py",
+   "note": "المتوقع: سماح",
+   "sort_order": 210
+  },
+  {
+   "id": "AB-T-TENANT-002",
+   "module": "TENANT",
+   "title": "التفويض الأساسي — الوصول عبر الأنشطة يُرفض",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_security.py",
+   "note": "المتوقع: رفض",
+   "sort_order": 220
+  },
+  {
+   "id": "AB-T-TENANT-003",
+   "module": "TENANT",
+   "title": "التفويض الأساسي — تصعيد الدور الذاتي يُرفض",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_security.py",
+   "note": "المتوقع: رفض",
+   "sort_order": 230
+  },
+  {
+   "id": "AB-T-TENANT-004",
+   "module": "TENANT",
+   "title": "التفويض الأساسي — النشاط غير النشط يُرفض",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_security.py",
+   "note": "المتوقع: رفض",
+   "sort_order": 240
+  },
+  {
+   "id": "AB-T-TENANT-005",
+   "module": "TENANT",
+   "title": "مصفوفة المسارات — جدول المسارات يطابق سجل المصفوفة بالكامل",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_route_role_tenant_matrix.py",
+   "note": "المتوقع: كل مسار حي له صف ودور محدد",
+   "sort_order": 250
+  },
+  {
+   "id": "AB-T-TENANT-006",
+   "module": "TENANT",
+   "title": "مصفوفة المسارات — مصفوفة الرفض الكاملة: دور × مسار × نشاط",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_route_role_tenant_matrix.py",
+   "note": "المتوقع: رفض بلا كتابات ولا أحداث تدقيق زائدة",
+   "sort_order": 260
+  },
+  {
+   "id": "AB-T-TENANT-007",
+   "module": "TENANT",
+   "title": "مصفوفة المسارات — مصفوفة الإيجاب للمالك",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_route_role_tenant_matrix.py",
+   "note": "المتوقع: كلها تنجح",
+   "sort_order": 270
+  },
+  {
+   "id": "AB-T-TENANT-008",
+   "module": "TENANT",
+   "title": "حدود النشاط — غير العضو لا يقرأ لوحة ولا يعدّل مساحة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_business_tenant_boundaries.py",
+   "note": "المتوقع: رفض شامل",
+   "sort_order": 280
+  },
+  {
+   "id": "AB-T-TENANT-009",
+   "module": "TENANT",
+   "title": "حدود النشاط — معرّفات موارد أجنبية لا تُقرأ ولا تُعدّل وبلا أثر",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_business_tenant_boundaries.py",
+   "note": "المتوقع: رفض وبلا أي كتابة",
+   "sort_order": 290
+  },
+  {
+   "id": "AB-T-TENANT-010",
+   "module": "TENANT",
+   "title": "حدود النشاط — فاتورة ترفض عميلًا أو منتجًا من نشاط آخر",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_business_tenant_boundaries.py",
+   "note": "المتوقع: رفض قبل الحفظ",
+   "sort_order": 300
+  },
+  {
+   "id": "AB-T-TENANT-011",
+   "module": "TENANT",
+   "title": "حدود النشاط — أحداث التدقيق للمالك فقط ومقسمة ومحصورة بالمساحة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_business_tenant_boundaries.py",
+   "note": "المتوقع: رفض؛ وللمالك صفحات من نشاطه فقط",
+   "sort_order": 310
+  },
+  {
+   "id": "AB-T-TENANT-012",
+   "module": "TENANT",
+   "title": "حدود النشاط — تقرير سلامة البيانات للمالك فقط وقراءة فقط ويكشف عدم تطابق العملة/العميل",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_business_tenant_boundaries.py",
+   "note": "المتوقع: الموظف/الغريب مرفوض والمالك يرى الكشف",
+   "sort_order": 320
+  },
+  {
+   "id": "AB-T-TENANT-013",
+   "module": "TENANT",
+   "title": "حدود النشاط — ملخص الضرائب يفصل العملات ومحصور بالمساحة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_business_tenant_boundaries.py",
+   "note": "المتوقع: مجاميع منفصلة لكل عملة",
+   "sort_order": 330
+  },
+  {
+   "id": "AB-T-TENANT-014",
+   "module": "TENANT",
+   "title": "حدود النشاط — الموظف لا يبذر مخزونًا افتتاحيًا عند إنشاء منتج",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_business_tenant_boundaries.py",
+   "note": "المتوقع: رفض البذر",
+   "sort_order": 340
+  },
+  {
+   "id": "AB-T-TENANT-015",
+   "module": "TENANT",
+   "title": "حدود النشاط — الصحة التشغيلية للمالك فقط وتُبلغ عن العمال المفقودين",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_business_tenant_boundaries.py",
+   "note": "المتوقع: للمالك فقط مع حالة العمال",
+   "sort_order": 350
+  },
+  {
+   "id": "AB-T-TENANT-016",
+   "module": "TENANT",
+   "title": "المراجع الأجنبية — مراجع فواتير أجنبية تفشل بلا كتابات ولا أحداث",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_foreign_invoice_references.py",
+   "note": "المتوقع: رفض نظيف",
+   "sort_order": 360
+  },
+  {
+   "id": "AB-T-TENANT-017",
+   "module": "TENANT",
+   "title": "المراجع الأجنبية — أمر شراء من نشاط آخر لا يُستلم",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_foreign_invoice_references.py",
+   "note": "المتوقع: رفض",
+   "sort_order": 370
+  },
+  {
+   "id": "AB-T-TENANT-018",
+   "module": "TENANT",
+   "title": "المراجع الأجنبية — غير العضو لا يعتمد أمر شراء أجنبيًا",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_foreign_purchase_order_approval_api.py",
+   "note": "المتوقع: رفض",
+   "sort_order": 380
+  },
+  {
+   "id": "AB-T-TENANT-019",
+   "module": "TENANT",
+   "title": "المراجع الأجنبية — معرّفات أجنبية لا تعبر حدود سير العمل",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_foreign_resource_id_side_effects.py",
+   "note": "المتوقع: رفض بلا صفوف مكتوبة",
+   "sort_order": 390
+  },
+  {
+   "id": "AB-T-TENANT-020",
+   "module": "TENANT",
+   "title": "المراجع الأجنبية — المالك لا يعدّل ids مالية/مخزون أجنبية",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_foreign_business_workflows.py",
+   "note": "المتوقع: رفض شامل",
+   "sort_order": 400
+  },
+  {
+   "id": "AB-T-TENANT-021",
+   "module": "TENANT",
+   "title": "سياج الواجهة — رد متأخر بعد تغير الهوية/الدور/المساحة يُرفض",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/app.component-tenant-fence.spec.ts",
+   "note": "المتوقع: النتيجة القديمة لا تُعرض",
+   "sort_order": 410
+  },
+  {
+   "id": "AB-T-TENANT-022",
+   "module": "TENANT",
+   "title": "سياج الواجهة — رد متأخر بعد تغير العميل المحدد يُرفض",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/app.component-tenant-fence.spec.ts",
+   "note": "المتوقع: الكشف القديم لا يظهر",
+   "sort_order": 420
+  },
+  {
+   "id": "AB-T-TENANT-023",
+   "module": "TENANT",
+   "title": "نموذج البيانات — كل الجداول المخططة معلنة والمبالغ Numeric عشرية",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_domain_models.py + test_models.py",
+   "note": "المتوقع: تطابق كامل مع المخطط",
+   "sort_order": 430
+  },
+  {
+   "id": "AB-T-TENANT-024",
+   "module": "TENANT",
+   "title": "نموذج البيانات — قيود النطاق: سطور فاتورة/تخصيصات/مرتجعات داخل نفس النشاط",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_domain_models.py",
+   "note": "المتوقع: أي مرجع عابر للنشاط مستحيل بنيويًا",
+   "sort_order": 440
+  },
+  {
+   "id": "AB-T-TENANT-025",
+   "module": "TENANT",
+   "title": "إعداد قاعدة البيانات — DATABASE_URL إلزامي ويجب أن يكون PostgreSQL",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_database_config.py",
+   "note": "المتوقع: رفض صريح عند الإقلاع",
+   "sort_order": 450
+  },
+  {
+   "id": "AB-T-TENANT-026",
+   "module": "TENANT",
+   "title": "إعداد قاعدة البيانات — سعر المنتج عشري دقيق ويرفض السالب وSKU فريد داخل النشاط",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_database_config.py",
+   "note": "المتوقع: رفض",
+   "sort_order": 460
+  },
+  {
+   "id": "AB-T-TEAM-001",
+   "module": "TEAM",
+   "title": "الدعوات — المالك ينشئ دعوة موظف ومستخدم موثّق مطابق يقبلها",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_membership_invitations_api.py",
+   "note": "المتوقع: عضوية موظف تُنشأ والدعوة تُستهلك",
+   "sort_order": 470
+  },
+  {
+   "id": "AB-T-TEAM-002",
+   "module": "TEAM",
+   "title": "الدعوات — الموظف لا ينشئ ولا يرى الدعوات",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_membership_invitations_api.py",
+   "note": "المتوقع: رفض",
+   "sort_order": 480
+  },
+  {
+   "id": "AB-T-TEAM-003",
+   "module": "TEAM",
+   "title": "الدعوات — دعوة ملغاة أو منتهية لا تُقبل",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_membership_invitations_api.py",
+   "note": "المتوقع: رفض",
+   "sort_order": 490
+  },
+  {
+   "id": "AB-T-TEAM-004",
+   "module": "TEAM",
+   "title": "الدعوات — الدعوة استخدام واحد والتوكن لا يظهر في القوائم أبدًا",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_membership_invitations_api.py",
+   "note": "المتوقع: القبول الثاني مرفوض ولا توكن مكشوف",
+   "sort_order": 500
+  },
+  {
+   "id": "AB-T-TEAM-005",
+   "module": "TEAM",
+   "title": "الدعوات — قبول متزامن لدعوة واحدة = استخدام واحد (PostgreSQL)",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_membership_invitations_api.py",
+   "note": "المتوقع: واحد فقط ينجح",
+   "sort_order": 510
+  },
+  {
+   "id": "AB-T-TEAM-006",
+   "module": "TEAM",
+   "title": "الدعوات — الدعوة لا تصعّد الدور فوق موظف وحدود الإنشاء تمنع الفيضان",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_membership_invitations_api.py",
+   "note": "المتوقع: رفض التصعيد وتطبيق الحد",
+   "sort_order": 520
+  },
+  {
+   "id": "AB-T-TEAM-007",
+   "module": "TEAM",
+   "title": "الدعوات — فقدان الداعي لدور المالك يبطل قبول دعوته",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_membership_invitations_api.py",
+   "note": "المتوقع: رفض",
+   "sort_order": 530
+  },
+  {
+   "id": "AB-T-TEAM-008",
+   "module": "TEAM",
+   "title": "إدارة العضويات — المالك يعرض الأعضاء ويغيّر دورًا مع حدث تدقيق",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_membership_management_api.py",
+   "note": "المتوقع: الدور يتغير وحدث يُسجل",
+   "sort_order": 540
+  },
+  {
+   "id": "AB-T-TEAM-009",
+   "module": "TEAM",
+   "title": "إدارة العضويات — المساحة تحتفظ بمالك واحد على الأقل دائمًا",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_membership_management_api.py",
+   "note": "المتوقع: رفض",
+   "sort_order": 550
+  },
+  {
+   "id": "AB-T-TEAM-010",
+   "module": "TEAM",
+   "title": "إدارة العضويات — تغيير الدور/الإزالة يعيد فحص عضوية المالك بعد قفل المساحة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_membership_management_api.py",
+   "note": "المتوقع: لا قرار على بيانات قديمة",
+   "sort_order": 560
+  },
+  {
+   "id": "AB-T-TEAM-011",
+   "module": "TEAM",
+   "title": "إدارة العضويات — خفض وإزالة متزامنة لآخر مالك تحفظ مالكًا واحدًا (PostgreSQL)",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_membership_management_postgres_concurrency.py",
+   "note": "المتوقع: يبقى مالك واحد",
+   "sort_order": 570
+  },
+  {
+   "id": "AB-T-TEAM-012",
+   "module": "TEAM",
+   "title": "إدارة العضويات — عضو مُزال يفقد الوصول فورًا وإزالته من نشاط لا تمس الآخر",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_membership_access_after_removal.py",
+   "note": "المتوقع: رفض فوري في المُزال منه ووصول سليم في الآخر",
+   "sort_order": 580
+  },
+  {
+   "id": "AB-T-TEAM-013",
+   "module": "TEAM",
+   "title": "واجهة الفريق — عرض الأعضاء بأدوارهم والدعوات بهيكل تحميل لا نص فارغ",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/closure-3a700.spec.ts",
+   "note": "المتوقع: هيكل عظمي ثم القائمة",
+   "sort_order": 590
+  },
+  {
+   "id": "AB-T-ORG-001",
+   "module": "ORG",
+   "title": "الهيكل التنظيمي — إنشاء قسم ورفض المكرر والقائمة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_org_structure.py",
+   "note": "المتوقع: الثاني مرفوض",
+   "sort_order": 600
+  },
+  {
+   "id": "AB-T-ORG-002",
+   "module": "ORG",
+   "title": "الهيكل التنظيمي — تداخل الأقسام ورفض دورة الأب",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_org_structure.py",
+   "note": "المتوقع: رفض الدورة",
+   "sort_order": 610
+  },
+  {
+   "id": "AB-T-ORG-003",
+   "module": "ORG",
+   "title": "الهيكل التنظيمي — فريق داخل قسم وإسناد موظف: الفريق يقتضي القسم",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_org_structure.py",
+   "note": "المتوقع: رفض عدم التطابق",
+   "sort_order": 620
+  },
+  {
+   "id": "AB-T-ORG-004",
+   "module": "ORG",
+   "title": "الهيكل التنظيمي — إسناد العضوية وأحداث التدقيق وكيانات الهيكل في التصدير الكامل",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_org_structure.py",
+   "note": "المتوقع: الكيانات موجودة في التصدير",
+   "sort_order": 630
+  },
+  {
+   "id": "AB-T-ORG-005",
+   "module": "ORG",
+   "title": "العمليات الجماعية — إلغاء جماعي للفواتير: فشل جزئي وملخص وتدقيق",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_bulk_operations.py",
+   "note": "المتوقع: الناجح يُلغى والفاشل مُبلّغ في الملخص",
+   "sort_order": 640
+  },
+  {
+   "id": "AB-T-ORG-006",
+   "module": "ORG",
+   "title": "العمليات الجماعية — تعطيل جماعي للعملاء والمنتجات",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_bulk_operations.py",
+   "note": "المتوقع: تُعطّل كلها مع أحداث",
+   "sort_order": 650
+  },
+  {
+   "id": "AB-T-ORG-007",
+   "module": "ORG",
+   "title": "العمليات الجماعية — حدود الدفعة والمالك فقط",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_bulk_operations.py",
+   "note": "المتوقع: رفض في الحالتين",
+   "sort_order": 660
+  },
+  {
+   "id": "AB-T-ORG-008",
+   "module": "ORG",
+   "title": "العمليات الجماعية — تصدير جماعي بفلتر المعرّفات",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_bulk_operations.py",
+   "note": "المتوقع: الملف يحمل المطلوب فقط",
+   "sort_order": 670
+  },
+  {
+   "id": "AB-T-WS-001",
+   "module": "WS",
+   "title": "إنشاء المساحة — إنشاء مساحة يجعل المنشئ مالكًا",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_core_features_api.py",
+   "note": "المتوقع: عضوية مالك فورية",
+   "sort_order": 680
+  },
+  {
+   "id": "AB-T-WS-002",
+   "module": "WS",
+   "title": "إنشاء المساحة — المالك يحدّث ملف المساحة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_core_features_api.py",
+   "note": "المتوقع: يُحفظ",
+   "sort_order": 690
+  },
+  {
+   "id": "AB-T-WS-003",
+   "module": "WS",
+   "title": "قائمة الأنشطة — القائمة محصورة بعضويات موثقة فقط",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_core_features_api.py",
+   "note": "المتوقع: أنشطة العضو فقط",
+   "sort_order": 700
+  },
+  {
+   "id": "AB-T-WS-004",
+   "module": "WS",
+   "title": "مصفوفة الوجهات — مصفوفة القبول #402 تغطي كل وجهات القشرة مرة واحدة بالضبط",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/acceptance-matrix.spec.ts + docs/ACCEPTANCE_MATRIX_402.md",
+   "note": "المتوقع: 19 وجهة مطابقة للقشرة",
+   "sort_order": 710
+  },
+  {
+   "id": "AB-T-WS-005",
+   "module": "WS",
+   "title": "مصفوفة الوجهات — عمود الوصول في المصفوفة يطابق module-access.ts",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/acceptance-matrix.spec.ts",
+   "note": "المتوقع: تطابق كامل",
+   "sort_order": 720
+  },
+  {
+   "id": "AB-T-WS-006",
+   "module": "WS",
+   "title": "صلاحيات الوحدات — المالك يصل للوحدات الخاصة والموظف لا يصل عبر التنقل المباشر",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/module-access.spec.ts",
+   "note": "المتوقع: رفض وإرجاع آمن",
+   "sort_order": 730
+  },
+  {
+   "id": "AB-T-WS-007",
+   "module": "WS",
+   "title": "صلاحيات الوحدات — كتالوج الوحدات فريد لكل تبويب والبحث الثنائي لا يوسّع الوصول",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/workspace-module-catalog.spec.ts",
+   "note": "المتوقع: تطابق مع سياسة الأدوار",
+   "sort_order": 740
+  },
+  {
+   "id": "AB-T-WS-008",
+   "module": "WS",
+   "title": "مسارات الوجهات — كل وجهة لها URL قانوني فريد والمجهول يفشل مغلقًا",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/workspace-route.spec.ts",
+   "note": "المتوقع: رفض وإبقاء الوجهة الحالية",
+   "sort_order": 750
+  },
+  {
+   "id": "AB-T-WS-009",
+   "module": "WS",
+   "title": "حارس التحميل — أحدث جيل طلب فقط يُقبل والباقي يُرفض",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/workspace-load-guard.spec.ts",
+   "note": "المتوقع: الردود القديمة تُهمل دائمًا",
+   "sort_order": 760
+  },
+  {
+   "id": "AB-T-WS-010",
+   "module": "WS",
+   "title": "حارس التحميل — فشل المحادثة الحالي يستدعي معالج إعادة المحاولة ويحفظ المسودة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/workspace-load-guard.spec.ts",
+   "note": "المتوقع: المسودة محفوظة وقابلة لإعادة الإرسال",
+   "sort_order": 770
+  },
+  {
+   "id": "AB-T-WS-011",
+   "module": "WS",
+   "title": "وصول البيانات — إقلاع المساحة يجلب المدفوعات فقط للأدوار المخوّلة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/workspace-data-access.spec.ts",
+   "note": "المتوقع: لا طلب مدفوعات أصلًا",
+   "sort_order": 780
+  },
+  {
+   "id": "AB-T-WS-012",
+   "module": "WS",
+   "title": "وصول البيانات — تبديل المساحة يمسح بحث القوائم وبيانات المساحة السابقة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/workspace-data-access.spec.ts",
+   "note": "المتوقع: لا تسرب من المساحة السابقة",
+   "sort_order": 790
+  },
+  {
+   "id": "AB-T-WS-013",
+   "module": "WS",
+   "title": "القشرة — قالب القشرة آمن: حراس المستأجر ومساحات مؤجلة بأخطاء محلية",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/app.component-template-safety.spec.ts",
+   "note": "المتوقع: كل الحالات تنجح",
+   "sort_order": 800
+  },
+  {
+   "id": "AB-T-WS-014",
+   "module": "WS",
+   "title": "القشرة — أزرار الإجراءات جنبًا إلى جنب أفقيًا أبدًا مكدسة بعرض كامل",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/app.component-template-safety.spec.ts + assistant-execution-ui.spec.ts",
+   "note": "المتوقع: صف أفقي واحد",
+   "sort_order": 810
+  },
+  {
+   "id": "AB-T-HOME-001",
+   "module": "HOME",
+   "title": "لوحة الرئيسية — أربع مقاييس مصدرية حقيقية وصفوف منفصلة بالعملة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/home-dashboard.spec.ts",
+   "note": "المتوقع: لا صفر وهمي بلا عملة ولا خلط عملات",
+   "sort_order": 820
+  },
+  {
+   "id": "AB-T-HOME-002",
+   "module": "HOME",
+   "title": "لوحة الرئيسية — فترة التقرير من الخادم بمنطقة النشاط الزمنية لا نافذة عميل",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/home-dashboard.spec.ts",
+   "note": "المتوقع: الفترة مطابقة لمنطقة النشاط",
+   "sort_order": 830
+  },
+  {
+   "id": "AB-T-HOME-003",
+   "module": "HOME",
+   "title": "لوحة الرئيسية — لا ألواح انتباه/اتجاه/تقادم مخترعة غير مدعومة بالعقد",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/home-dashboard.spec.ts",
+   "note": "المتوقع: العناصر غير المدعومة غائبة",
+   "sort_order": 840
+  },
+  {
+   "id": "AB-T-HOME-004",
+   "module": "HOME",
+   "title": "لوحة الرئيسية — تبديل المستأجر يمسح المقاييس قبل تحميل المساحة الأخرى",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/home-dashboard.spec.ts",
+   "note": "المتوقع: لا مقاييس قديمة لحظيًا",
+   "sort_order": 850
+  },
+  {
+   "id": "AB-T-HOME-005",
+   "module": "HOME",
+   "title": "لوحة القيادة (خادم) — حالة فارغة حقيقية وآمنة عملاتيًا ورفض مدى تاريخ معكوس",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_core_features_api.py",
+   "note": "المتوقع: فراغ صادق ورفض المدى",
+   "sort_order": 860
+  },
+  {
+   "id": "AB-T-HOME-006",
+   "module": "HOME",
+   "title": "لوحة القيادة (خادم) — حدود اليوم المحلية للنشاط في اللوحة والربح والخسارة وكشف العميل",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_business_timezone_reporting.py",
+   "note": "المتوقع: الحدود محلية دقيقة حتى مع DST",
+   "sort_order": 870
+  },
+  {
+   "id": "AB-T-HOME-007",
+   "module": "HOME",
+   "title": "لوحة القيادة (خادم) — اسم منطقة زمنية غير صالح يُرفض عند الإنشاء والتحديث",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_business_timezone_reporting.py",
+   "note": "المتوقع: رفض",
+   "sort_order": 880
+  },
+  {
+   "id": "AB-T-CUST-001",
+   "module": "CUST",
+   "title": "دليل العملاء — بحث وتحديث وتعطيل ناعم للعميل",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_core_features_api.py",
+   "note": "المتوقع: يُحدث ويُعطّل دون حذف",
+   "sort_order": 890
+  },
+  {
+   "id": "AB-T-CUST-002",
+   "module": "CUST",
+   "title": "دليل العملاء (واجهة) — دليل مخصص بفرز ميسّر وترقيم محروس وحالات فراغ/لا-تطابق منفصلة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/customer-directory.spec.ts",
+   "note": "المتوقع: سلوك كامل مطابق للعقد",
+   "sort_order": 900
+  },
+  {
+   "id": "AB-T-CUST-003",
+   "module": "CUST",
+   "title": "ملف العميل (واجهة) — المحرر يغطي كل حقول الاتصال والتحقق من الاسم/الإيميل",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/customer-module.spec.ts",
+   "note": "المتوقع: رفض الناقص وقبول الكامل",
+   "sort_order": 910
+  },
+  {
+   "id": "AB-T-CUST-004",
+   "module": "CUST",
+   "title": "ملف العميل (واجهة) — العميل المحفوظ يصل لمختار الفواتير فورًا",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/customer-module.spec.ts",
+   "note": "المتوقع: العميل ظاهر في المختار",
+   "sort_order": 920
+  },
+  {
+   "id": "AB-T-CUST-005",
+   "module": "CUST",
+   "title": "استيراد CSV — المعاينة قراءة فقط وتكشف إيميلات مكررة بلا كتابات",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_customer_csv_import_api.py",
+   "note": "المتوقع: تقرير مكررات وصفر كتابة",
+   "sort_order": 930
+  },
+  {
+   "id": "AB-T-CUST-006",
+   "module": "CUST",
+   "title": "استيراد CSV — الاستيراد للمالك فقط ويُسجل تدقيقًا وفحص التكرار محصور بالنشاط",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_customer_csv_import_api.py",
+   "note": "المتوقع: رفض لغير المالك ونجاح موثق للمالك",
+   "sort_order": 940
+  },
+  {
+   "id": "AB-T-CUST-007",
+   "module": "CUST",
+   "title": "استيراد CSV — المحلل يحفظ الفواصل المقتبسة والحقول متعددة الأسطر",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_customer_csv_import_api.py",
+   "note": "المتوقع: تحليل صحيح كامل",
+   "sort_order": 950
+  },
+  {
+   "id": "AB-T-CUST-008",
+   "module": "CUST",
+   "title": "كشف العميل — الكشف محصور وآمن عملاتيًا ومقسم لصفحات",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_business_tenant_boundaries.py",
+   "note": "المتوقع: بيانات نشاطه فقط",
+   "sort_order": 960
+  },
+  {
+   "id": "AB-T-CUST-009",
+   "module": "CUST",
+   "title": "كشف العميل — الكشف يحفظ دلالات العملة واليوم المحلي مع ترقيم SQL",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_customer_statement_query.py",
+   "note": "المتوقع: أرصدة منفصلة وحدود محلية",
+   "sort_order": 970
+  },
+  {
+   "id": "AB-T-CUST-010",
+   "module": "CUST",
+   "title": "كشف العميل — تخصيصات غير متطابقة ظاهرة لكنها لا تخفض الرصيد أبدًا",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_customer_statement_query.py",
+   "note": "المتوقع: تظهر كتحذير والرصيد سليم",
+   "sort_order": 980
+  },
+  {
+   "id": "AB-T-CUST-011",
+   "module": "CUST",
+   "title": "كشف العميل (واجهة) — فلاتر تاريخ ميسّرة ورفض المدى المعكوس قبل الطلب",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/customer-statement-date-filters.spec.ts",
+   "note": "المتوقع: رفض فوري ثم تحميل من الصفحة الأولى",
+   "sort_order": 990
+  },
+  {
+   "id": "AB-T-CUST-012",
+   "module": "CUST",
+   "title": "كشف العميل (واجهة) — تخطيط الكشف: أرصدة عملات منفصلة وجدول متجاوب",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/customer-statement-layout.spec.ts",
+   "note": "المتوقع: بطاقات رصيد منفصلة",
+   "sort_order": 1000
+  },
+  {
+   "id": "AB-T-CUST-013",
+   "module": "CUST",
+   "title": "فلاتر السجلات — فلترة العملاء/المنتجات/الفواتير/الموردين/أوامر الشراء/المتكررة/الإشعارات/المصروفات/المدفوعات محليًا",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/record-filters.spec.ts",
+   "note": "المتوقع: نتائج مطابقة للعقد",
+   "sort_order": 1010
+  },
+  {
+   "id": "AB-T-CUST-014",
+   "module": "CUST",
+   "title": "فلاتر السجلات — ترقيم السجلات يلحق غير المرئي فقط ويتقدم بحجم الصفحة الخام",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/record-filters.spec.ts",
+   "note": "المتوقع: لا تكرار ولا فجوات",
+   "sort_order": 1020
+  },
+  {
+   "id": "AB-T-PROD-001",
+   "module": "PROD",
+   "title": "المنتجات — تحديث منتج وتعطيله الناعم",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_core_features_api.py",
+   "note": "المتوقع: يُحدث ويُعطّل دون حذف",
+   "sort_order": 1030
+  },
+  {
+   "id": "AB-T-PROD-002",
+   "module": "PROD",
+   "title": "المنتجات — معاينة CSV للمنتجات قراءة فقط وتُبلغ عن SKU مكرر",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_core_features_api.py",
+   "note": "المتوقع: تقرير وصفر كتابة",
+   "sort_order": 1040
+  },
+  {
+   "id": "AB-T-PROD-003",
+   "module": "PROD",
+   "title": "المنتجات — استيراد يرفض دفعة SKU مكررة قبل أي كتابة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_core_features_api.py",
+   "note": "المتوقع: رفض كلي نظيف",
+   "sort_order": 1050
+  },
+  {
+   "id": "AB-T-PROD-004",
+   "module": "PROD",
+   "title": "الكتالوج (واجهة) — عرض مخصص بفلاتر مخزون وفرز وترقيم محروس",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/product-catalog.spec.ts",
+   "note": "المتوقع: سلوك مطابق لعقد API",
+   "sort_order": 1060
+  },
+  {
+   "id": "AB-T-PROD-005",
+   "module": "PROD",
+   "title": "الكتالوج (واجهة) — الفرز يحفظ دقة السنتات والكميات العشرية العشوائية تمامًا",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/directory-sort.spec.ts",
+   "note": "المتوقع: ترتيب دقيق بلا تحويل Number",
+   "sort_order": 1070
+  },
+  {
+   "id": "AB-T-PROD-006",
+   "module": "PROD",
+   "title": "ملف المنتج (واجهة) — المحرر لا يعرض تعديل سعر أو مخزون أبدًا والملف يعرض المشتق",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/product-module.spec.ts",
+   "note": "المتوقع: حقول وصفية فقط",
+   "sort_order": 1080
+  },
+  {
+   "id": "AB-T-PROD-007",
+   "module": "PROD",
+   "title": "إنشاء منتج (خدمة) — إنشاء منتج يسجل المخزون الافتتاحي ذرّيًا",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_services.py",
+   "note": "المتوقع: منتج + حركة مخزون في معاملة واحدة",
+   "sort_order": 1090
+  },
+  {
+   "id": "AB-T-PROD-008",
+   "module": "PROD",
+   "title": "إنشاء منتج (واجهة) — مخزون افتتاحي موجب للمالك فقط والموظف عند الصفر",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/app.component-template-safety.spec.ts",
+   "note": "المتوقع: رفض في الواجهة قبل الطلب",
+   "sort_order": 1100
+  },
+  {
+   "id": "AB-T-INV-001",
+   "module": "INV",
+   "title": "دورة الفاتورة — إنشاء ومسودة وتحرير وإصدار وإلغاء عبر API",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_core_features_api.py",
+   "note": "المتوقع: كل انتقال صحيح وموثق",
+   "sort_order": 1110
+  },
+  {
+   "id": "AB-T-INV-002",
+   "module": "INV",
+   "title": "دورة الفاتورة — الإصدار يرفض فاتورة بلا عميل",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_core_features_api.py",
+   "note": "المتوقع: رفض",
+   "sort_order": 1120
+  },
+  {
+   "id": "AB-T-INV-003",
+   "module": "INV",
+   "title": "حساب الفاتورة — تقريب نصف-لأعلى قبل المجموع والخصم قبل الضريبة بدقة عشرية",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_domain_rules.py",
+   "note": "المتوقع: مجاميع دقيقة مطابقة للقاعدة",
+   "sort_order": 1130
+  },
+  {
+   "id": "AB-T-INV-004",
+   "module": "INV",
+   "title": "حساب الفاتورة — سطور محفوظة تتصالح مع تقريب نصف السنت",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_services.py",
+   "note": "المتوقع: مجموع السطور = مجموع الفاتورة",
+   "sort_order": 1140
+  },
+  {
+   "id": "AB-T-INV-005",
+   "module": "INV",
+   "title": "إصدار ومخزون — الإصدار يخصم المخزون بحركة قابلة للتدقيق ويرفض نقص المخزون",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_services.py",
+   "note": "المتوقع: خصم موثق أو رفض نظيف",
+   "sort_order": 1150
+  },
+  {
+   "id": "AB-T-INV-006",
+   "module": "INV",
+   "title": "إصدار ومخزون — تجميع سطور المنتج المتكررة قبل فحص المخزون",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_services.py",
+   "note": "المتوقع: الفحص على المجموع",
+   "sort_order": 1160
+  },
+  {
+   "id": "AB-T-INV-007",
+   "module": "INV",
+   "title": "إلغاء الفاتورة — الإلغاء يعيد المخزون المتعقّب ويرفض فاتورة مخصصة بدفعات",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_services.py",
+   "note": "المتوقع: إعادة مخزون أو رفض",
+   "sort_order": 1170
+  },
+  {
+   "id": "AB-T-INV-008",
+   "module": "INV",
+   "title": "إلغاء الفاتورة — المالك يلغي فاتورة مصدرة غير مدفوعة مع حدث تدقيق والموظف لا يستطيع",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_api.py",
+   "note": "المتوقع: رفض بلا أثر ثم نجاح موثق",
+   "sort_order": 1180
+  },
+  {
+   "id": "AB-T-INV-009",
+   "module": "INV",
+   "title": "صلاحيات الفاتورة — الإصدار والإلغاء والدفع للمالك فقط في طبقة الخدمات",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_services.py",
+   "note": "المتوقع: رفض شامل",
+   "sort_order": 1190
+  },
+  {
+   "id": "AB-T-INV-010",
+   "module": "INV",
+   "title": "أرقام الفواتير — رقم الفاتورة فريد داخل النشاط والتعارض يرتد بالمعاملة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_api.py",
+   "note": "المتوقع: الثاني يفشل ويرتد",
+   "sort_order": 1200
+  },
+  {
+   "id": "AB-T-INV-011",
+   "module": "INV",
+   "title": "أرقام الفواتير — حدود رقم الفاتورة ووصف السطر تطابق الأعمدة المحفوظة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_api.py",
+   "note": "المتوقع: قبول عند الحد ورفض نظيف فوقه",
+   "sort_order": 1210
+  },
+  {
+   "id": "AB-T-INV-012",
+   "module": "INV",
+   "title": "حالات المرجع — عميل/منتج معطّل لا يُفوتر وسطر المنتج يُسعّر من الكتالوج",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_invoice_reference_states.py",
+   "note": "المتوقع: رفض صريح",
+   "sort_order": 1220
+  },
+  {
+   "id": "AB-T-INV-013",
+   "module": "INV",
+   "title": "تكرار الفاتورة — تكرار فاتورة مصدرة ينشئ مسودة مطابقة والملغاة مسموحة ومحصورة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_invoice_duplicate.py",
+   "note": "المتوقع: مسودات صحيحة ورفض العابر",
+   "sort_order": 1230
+  },
+  {
+   "id": "AB-T-INV-014",
+   "module": "INV",
+   "title": "حواف الدورة — فاتورة مصدرة لا تُحرر كمسودة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_invoice_lifecycle_edges.py",
+   "note": "المتوقع: رفض",
+   "sort_order": 1240
+  },
+  {
+   "id": "AB-T-INV-015",
+   "module": "INV",
+   "title": "محرر المسودة (واجهة) — محرر سطور مختلطة بلا حساب مجاميع في المتصفح وحد 500 سطر",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/invoice-draft.spec.ts",
+   "note": "المتوقع: طلبات خادم صحيحة دائمًا",
+   "sort_order": 1250
+  },
+  {
+   "id": "AB-T-INV-016",
+   "module": "INV",
+   "title": "محرر المسودة (واجهة) — استرداد نتيجة غير مؤكدة بمعرّف ثابت لا بإعادة إرسال",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/invoice-draft.spec.ts + app.component-t38-flow.spec.ts",
+   "note": "المتوقع: استرداد آمن بلا تكرار",
+   "sort_order": 1260
+  },
+  {
+   "id": "AB-T-INV-017",
+   "module": "INV",
+   "title": "قائمة الفواتير (واجهة) — فرز دقيق عشريًا وترقيم وملخص ثلاثي الحالات بلا خلط أموال",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/invoice-list.spec.ts",
+   "note": "المتوقع: ترتيب وملخص صحيحان",
+   "sort_order": 1270
+  },
+  {
+   "id": "AB-T-INV-018",
+   "module": "INV",
+   "title": "طباعة الفاتورة (واجهة) — الطباعة للمصدرة فقط وتهرب كل القيم قبل كتابة HTML",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/invoice-print-preview.spec.ts",
+   "note": "المتوقع: HTML آمن وقراءة فقط",
+   "sort_order": 1280
+  },
+  {
+   "id": "AB-T-INV-019",
+   "module": "INV",
+   "title": "واجهة الفواتير — بطاقات بمبالغ سليمة وحالات دفع من التخصيصات الخادمية فقط",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/invoice-ui.spec.ts",
+   "note": "المتوقع: لا انكسار ولا حساب متصفح",
+   "sort_order": 1290
+  },
+  {
+   "id": "AB-T-ORD-001",
+   "module": "ORD",
+   "title": "إنشاء الطلب — إنشاء طلب يحسب المجاميع من الكتالوج",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_customer_orders.py",
+   "note": "المتوقع: مجاميع صحيحة وسعر كتالوج",
+   "sort_order": 1300
+  },
+  {
+   "id": "AB-T-ORD-002",
+   "module": "ORD",
+   "title": "إنشاء الطلب — سطر وحدة ثانية يُسعّر من الكتالوج بمعامل التحويل",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_customer_orders.py",
+   "note": "المتوقع: السعر = الأساسي × المعامل",
+   "sort_order": 1310
+  },
+  {
+   "id": "AB-T-ORD-003",
+   "module": "ORD",
+   "title": "بوابة النقل — التوصيل عند الإنشاء محكوم بمفتاح النقل",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_customer_orders.py",
+   "note": "المتوقع: رفض 422 نظيف",
+   "sort_order": 1320
+  },
+  {
+   "id": "AB-T-ORD-004",
+   "module": "ORD",
+   "title": "التحويل — كتلة التوصيل تتحول وتقترح الاستحقاق",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_customer_orders.py",
+   "note": "المتوقع: الكتلة منسوخة في مسودة الفاتورة",
+   "sort_order": 1330
+  },
+  {
+   "id": "AB-T-ORD-005",
+   "module": "ORD",
+   "title": "التحويل — التحويل ينشئ مسودة فاتورة دون تحريك مخزون",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_customer_orders.py",
+   "note": "المتوقع: مسودة موجودة والمخزون ثابت",
+   "sort_order": 1340
+  },
+  {
+   "id": "AB-T-ORD-006",
+   "module": "ORD",
+   "title": "حالة الطلب — استبدال مسودة يعيد الحساب ويمسح الكتلة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_customer_orders.py",
+   "note": "المتوقع: مجاميع جديدة وكتلة ممسوحة عند الإزالة",
+   "sort_order": 1350
+  },
+  {
+   "id": "AB-T-ORD-007",
+   "module": "ORD",
+   "title": "حالة الطلب — آلة حالات التأكيد والإلغاء (مالك فقط والانتقالات غير الصالحة 409)",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_customer_orders.py",
+   "note": "المتوقع: انتقالات صحيحة فقط",
+   "sort_order": 1360
+  },
+  {
+   "id": "AB-T-ORD-008",
+   "module": "ORD",
+   "title": "أرقام الطلبات — رقم طلب مكرر يتعارض داخل النشاط الواحد",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_customer_orders.py",
+   "note": "المتوقع: الثاني 409",
+   "sort_order": 1370
+  },
+  {
+   "id": "AB-T-ORD-009",
+   "module": "ORD",
+   "title": "عزل الطلبات — عزل مستأجر كامل لطلبات العملاء",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_customer_orders.py",
+   "note": "المتوقع: لا تسرب",
+   "sort_order": 1380
+  },
+  {
+   "id": "AB-T-ORD-010",
+   "module": "ORD",
+   "title": "تدقيق الطلبات — أحداث تدقيق لكل انتقالات الطلب",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_customer_orders.py",
+   "note": "المتوقع: أحداث created/updated/confirmed/cancelled/converted",
+   "sort_order": 1390
+  },
+  {
+   "id": "AB-T-ORD-011",
+   "module": "ORD",
+   "title": "قبول C4 — دورة متجر وتوصيل كاملة: طلب ← تأكيد ← تحويل ← إصدار",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_customer_orders_acceptance.py",
+   "note": "المتوقع: مخزون 100←88 وصف استحقاق 450.00 واحد",
+   "sort_order": 1400
+  },
+  {
+   "id": "AB-T-ORD-012",
+   "module": "ORD",
+   "title": "قبول C4 — طلب ملغي لا يحرك شيئًا وتحويله 409",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_customer_orders_acceptance.py",
+   "note": "المتوقع: لا فاتورة ولا مخزون ولا استحقاق",
+   "sort_order": 1410
+  },
+  {
+   "id": "AB-T-ORD-013",
+   "module": "ORD",
+   "title": "قبول C4 — المفتاح مطفأ: التوصيل والوحدة الثانية مرفوضان والطلب العادي يعمل",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_customer_orders_acceptance.py",
+   "note": "المتوقع: رفض 422 للزائد ونجاح للعادي",
+   "sort_order": 1420
+  },
+  {
+   "id": "AB-T-ORD-014",
+   "module": "ORD",
+   "title": "قبول C4 — طلب عادي والمفتاح يعمل: تحويل وإصدار بلا استحقاق",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_customer_orders_acceptance.py",
+   "note": "المتوقع: مخزون ينقص وقائمة الاستحقاق فارغة",
+   "sort_order": 1430
+  },
+  {
+   "id": "AB-T-ORD-015",
+   "module": "ORD",
+   "title": "واجهة الطلبات — قسم طلبات العملاء مساحة مالكة للبيانات داخل تبويب الفواتير",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/customer-orders.spec.ts",
+   "note": "المتوقع: القسم يعمل بست طرق API",
+   "sort_order": 1440
+  },
+  {
+   "id": "AB-T-ORD-016",
+   "module": "ORD",
+   "title": "واجهة الطلبات — أزرار الصف في صف أفقي واحد والتأكيد/الإلغاء للمالك فقط",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/customer-orders.spec.ts",
+   "note": "المتوقع: أزرار أفقية وصلاحيات صحيحة",
+   "sort_order": 1450
+  },
+  {
+   "id": "AB-T-ORD-017",
+   "module": "ORD",
+   "title": "واجهة الطلبات — التحويل يفتح مسودة الفاتورة المنشأة عبر القشرة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/customer-orders.spec.ts",
+   "note": "المتوقع: المسودة تفتح في مكانها",
+   "sort_order": 1460
+  },
+  {
+   "id": "AB-T-ORD-018",
+   "module": "ORD",
+   "title": "بوابة 375px — لقطات 375px لقائمة الطلبات والمحرر والتحويل وحالة الإطفاء",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "aiba-phase2-plan/c4-batch-2026-11-27/capture-customer-orders.cjs + لقطات موثقة",
+   "note": "المتوقع: 4 لقطات موثقة بصريًا",
+   "sort_order": 1470
+  },
+  {
+   "id": "AB-T-ORD-019",
+   "module": "ORD",
+   "title": "فجوة QA #504 — تحويل طلب فيه توصيل بعد إطفاء المفتاح قبل التحويل يرفض 422 بلا حالة جزئية — لا اختبار يغطيها",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "ملاحظة QA غير حاجبة على PR #504 — قائمة ما بعد الإطلاق 2.1 مدخل #1 (تقدير ~0.5 ساعة — تركب دفعة C5)",
+   "note": "المتوقع: رفض 422 نظيف والحل استبدال الطلب",
+   "sort_order": 1480
+  },
+  {
+   "id": "AB-T-PAY-001",
+   "module": "PAY",
+   "title": "تسجيل دفعة — تسجيل دفعة بتخصيص لفاتورة مصدرة وبمفتاح عدم تكرار",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_core_features_api.py",
+   "note": "المتوقع: دفعة واحدة وتخصيص صحيح",
+   "sort_order": 1490
+  },
+  {
+   "id": "AB-T-PAY-002",
+   "module": "PAY",
+   "title": "تسجيل دفعة — تخصيص فوق رصيد الفاتورة يُرفض",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_core_features_api.py + test_services.py",
+   "note": "المتوقع: رفض",
+   "sort_order": 1500
+  },
+  {
+   "id": "AB-T-PAY-003",
+   "module": "PAY",
+   "title": "تسجيل دفعة — تخصيص لعميل مختلف أو فاتورة نشاط آخر يُرفض",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_core_features_api.py + test_services.py",
+   "note": "المتوقع: رفض",
+   "sort_order": 1510
+  },
+  {
+   "id": "AB-T-PAY-004",
+   "module": "PAY",
+   "title": "تسجيل دفعة — عدم تطابق عملة الدفعة يُرفض بلا كتابات ولا أحداث",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_api.py",
+   "note": "المتوقع: رفض نظيف",
+   "sort_order": 1520
+  },
+  {
+   "id": "AB-T-PAY-005",
+   "module": "PAY",
+   "title": "تسجيل دفعة — إعادة استخدام مفتاح عدم التكرار بحمولة مختلفة بلا أثر",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_api.py",
+   "note": "المتوقع: لا دفعة ثانية ولا أثر",
+   "sort_order": 1530
+  },
+  {
+   "id": "AB-T-PAY-006",
+   "module": "PAY",
+   "title": "تسجيل دفعة — مفتاح عدم التكرار يرفض مبلغًا متغيرًا في طبقة الخدمات",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_services.py",
+   "note": "المتوقع: رفض",
+   "sort_order": 1540
+  },
+  {
+   "id": "AB-T-PAY-007",
+   "module": "PAY",
+   "title": "تزامن المدفوعات — دفعتان متزامنتان لا تفرطان في تخصيص فاتورة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_postgres_financial_concurrency.py",
+   "note": "المتوقع: المجموع ≤ المستحق",
+   "sort_order": 1550
+  },
+  {
+   "id": "AB-T-PAY-008",
+   "module": "PAY",
+   "title": "تزامن المدفوعات — دفعات متعددة الفواتير بترتيب تخصيص معاكس لا تتعطل (deadlock)",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_postgres_financial_concurrency.py",
+   "note": "المتوقع: كلتاهما تكمل",
+   "sort_order": 1560
+  },
+  {
+   "id": "AB-T-PAY-009",
+   "module": "PAY",
+   "title": "إعادة المحاولة (واجهة) — إعادة دفع تستخدم نفس اللقطة الثابتة ومفتاح عدم التكرار بعد نتيجة غير مؤكدة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/app.component-payment-retry.spec.ts + payment-retry-snapshot.spec.ts",
+   "note": "المتوقع: نفس الحمولة بالضبط",
+   "sort_order": 1570
+  },
+  {
+   "id": "AB-T-PAY-010",
+   "module": "PAY",
+   "title": "إعادة المحاولة (واجهة) — حالة الإعادة تُسترد لنفس المستخدم والمساحة فقط",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/payment-retry-snapshot.spec.ts",
+   "note": "المتوقع: لا استرداد",
+   "sort_order": 1580
+  },
+  {
+   "id": "AB-T-PAY-011",
+   "module": "PAY",
+   "title": "تصدير المدفوعات (واجهة) — تصدير CSV للمالك فقط وبكل حقول الدفتر وبمسلسل آمن",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/payment-csv-export.spec.ts",
+   "note": "المتوقع: رفض أو ملف كامل آمن",
+   "sort_order": 1590
+  },
+  {
+   "id": "AB-T-PAY-012",
+   "module": "PAY",
+   "title": "صلاحيات المدفوعات — ضوابط الدفع معروضة للمالك فقط وتنبيه فشل مرئي ميسّر",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/release-payment-ui.spec.ts",
+   "note": "المتوقع: لا ضوابط كتابة",
+   "sort_order": 1600
+  },
+  {
+   "id": "AB-T-EXP-001",
+   "module": "EXP",
+   "title": "المصروفات (واجهة) — واجهة مصروفات مكتوبة الأنواع ومحصورة بالمساحة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/expense-ui.spec.ts",
+   "note": "المتوقع: وصول ثنائي اللغة كامل",
+   "sort_order": 1610
+  },
+  {
+   "id": "AB-T-EXP-002",
+   "module": "EXP",
+   "title": "المصروفات (واجهة) — رفض مبالغ/تواريخ غير صالحة وإرسال عملة المساحة الحالية",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/expense-ui.spec.ts",
+   "note": "المتوقع: رفض قبل الطلب",
+   "sort_order": 1620
+  },
+  {
+   "id": "AB-T-EXP-003",
+   "module": "EXP",
+   "title": "المصروفات (واجهة) — نتيجة حفظ غامضة تمنع إعادة الإرسال حتى تحديث القائمة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/expense-ui.spec.ts",
+   "note": "المتوقع: منع حتى التحديث",
+   "sort_order": 1630
+  },
+  {
+   "id": "AB-T-EXP-004",
+   "module": "EXP",
+   "title": "المصروفات — الموظف ينشئ مصروفًا عاديًا في نشاطه فقط",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_extended_route_snapshot_matrix.py",
+   "note": "المتوقع: نجاح في نشاطه ورفض خارجه",
+   "sort_order": 1640
+  },
+  {
+   "id": "AB-T-PUR-001",
+   "module": "PUR",
+   "title": "اعتماد أمر الشراء — المالك يعتمد مسودة والموظف لا يستطيع",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_purchase_order_approval_api.py + test_api.py",
+   "note": "المتوقع: رفض ثم نجاح",
+   "sort_order": 1650
+  },
+  {
+   "id": "AB-T-PUR-002",
+   "module": "PUR",
+   "title": "اعتماد أمر الشراء — الاعتماد للمالك فقط وعدم تكرار (idempotent)",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_business_tenant_boundaries.py",
+   "note": "المتوقع: حالة واحدة نهائية",
+   "sort_order": 1660
+  },
+  {
+   "id": "AB-T-PUR-003",
+   "module": "PUR",
+   "title": "سير أمر الشراء (T39) — تفاصيل الأمر محصورة بالعضو وتحمل المتبقي لكل سطر",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_t39_purchase_order_workflow_api.py",
+   "note": "المتوقع: تفاصيل كاملة بلا تسرب",
+   "sort_order": 1670
+  },
+  {
+   "id": "AB-T-PUR-004",
+   "module": "PUR",
+   "title": "سير أمر الشراء (T39) — استبدال/إلغاء مسودة بتدقيق وحراس حالة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_t39_purchase_order_workflow_api.py",
+   "note": "المتوقع: حراس يمنعون الحالات الخاطئة",
+   "sort_order": 1680
+  },
+  {
+   "id": "AB-T-PUR-005",
+   "module": "PUR",
+   "title": "سير أمر الشراء (T39) — سجل الاستلام والنشاط قراءة فقط ومحصور بالمستأجر",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_t39_purchase_order_workflow_api.py",
+   "note": "المتوقع: قراءة فقط صحيحة",
+   "sort_order": 1690
+  },
+  {
+   "id": "AB-T-PUR-006",
+   "module": "PUR",
+   "title": "الاستلام (T39) — استلام جزئي ثم كامل مع تدقيق كل عملية",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_t39_purchase_receiving_api.py",
+   "note": "المتوقع: مخزون يزيد تدريجيًا وموثق",
+   "sort_order": 1700
+  },
+  {
+   "id": "AB-T-PUR-007",
+   "module": "PUR",
+   "title": "الاستلام (T39) — الموظف لا يستلم والرفض بلا أي أثر محفوظ",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_t39_purchase_receiving_api.py",
+   "note": "المتوقع: رفض نظيف",
+   "sort_order": 1710
+  },
+  {
+   "id": "AB-T-PUR-008",
+   "module": "PUR",
+   "title": "الاستلام (T39) — سطر لاحق غير صالح يرتد بالسطور السابقة وكل الآثار",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_t39_purchase_receiving_api.py",
+   "note": "المتوقع: ارتداد كامل",
+   "sort_order": 1720
+  },
+  {
+   "id": "AB-T-PUR-009",
+   "module": "PUR",
+   "title": "الاستلام (T39) — سطور مكررة لا تستلم فوق الكمية تراكميًا",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_t39_purchase_receiving_api.py",
+   "note": "المتوقع: رفض",
+   "sort_order": 1730
+  },
+  {
+   "id": "AB-T-PUR-010",
+   "module": "PUR",
+   "title": "الاستلام (T39) — سطر غير متعقّب مخزونيًا لا يُستلم",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_t39_purchase_receiving_api.py",
+   "note": "المتوقع: رفض",
+   "sort_order": 1740
+  },
+  {
+   "id": "AB-T-PUR-011",
+   "module": "PUR",
+   "title": "الاستلام (T39) — عدم تكرار الاستلام: نفس المفتاح يعيد الرد الأصلي ويغيّر الحمولة مرفوض",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_t39_purchase_receiving_api.py",
+   "note": "المتوقع: لا استلام مضاعف",
+   "sort_order": 1750
+  },
+  {
+   "id": "AB-T-PUR-012",
+   "module": "PUR",
+   "title": "الاستلام (T39) — طلبا استلام متزامنان بنفس المفتاح يطبقان المخزون مرة واحدة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_t39_purchase_receiving_api.py",
+   "note": "المتوقع: حركة مخزون واحدة",
+   "sort_order": 1760
+  },
+  {
+   "id": "AB-T-PUR-013",
+   "module": "PUR",
+   "title": "الاستلام (T39) — مخطط PostgreSQL يفرض نطاق مفتاح عدم التكرار وفرادته",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_t39_receipt_idempotency_postgres_schema.py",
+   "note": "المتوقع: قيود حية صحيحة",
+   "sort_order": 1770
+  },
+  {
+   "id": "AB-T-PUR-014",
+   "module": "PUR",
+   "title": "الاستلام (عمليات) — الاستلام يسجل المخزون ويكمل الأمر ويتطلب دور المالك",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_operations.py",
+   "note": "المتوقع: إكمال صحيح",
+   "sort_order": 1780
+  },
+  {
+   "id": "AB-T-PUR-015",
+   "module": "PUR",
+   "title": "تكرار أمر الشراء — تكرار معتمد ينشئ مسودة مطابقة والملغي مسموح ومحصور",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_purchase_order_duplicate.py",
+   "note": "المتوقع: مسودات صحيحة",
+   "sort_order": 1790
+  },
+  {
+   "id": "AB-T-PUR-016",
+   "module": "PUR",
+   "title": "واجهة المشتريات — عميل API محصور بالمستأجر ودورة مسودة كاملة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/purchasing-workspace.spec.ts",
+   "note": "المتوقع: سلوك مطابق للعقد",
+   "sort_order": 1800
+  },
+  {
+   "id": "AB-T-PUR-017",
+   "module": "PUR",
+   "title": "واجهة المشتريات — استلام جزئي يتحقق من متبقي كل سطر وبعدم تكرار",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/purchasing-workspace.spec.ts",
+   "note": "المتوقع: تحقق قبل الإرسال",
+   "sort_order": 1810
+  },
+  {
+   "id": "AB-T-PUR-018",
+   "module": "PUR",
+   "title": "واجهة المشتريات — تحويل الأرقام العربية والمشرقية لسلاسل عشرية API بدقة 14 رقمًا",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/purchasing-decimal.spec.ts",
+   "note": "المتوقع: تطبيع صحيح ورفض الغامض",
+   "sort_order": 1820
+  },
+  {
+   "id": "AB-T-RET-001",
+   "module": "RET",
+   "title": "اعتماد المرتجع — مرتجعان مسودتان لا يفرطان عند الاعتماد المتسلسل",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_api.py",
+   "note": "المتوقع: المجموع ≤ المباع",
+   "sort_order": 1830
+  },
+  {
+   "id": "AB-T-RET-002",
+   "module": "RET",
+   "title": "اعتماد المرتجع — مبلغ المرتجع يحترم خصم مستوى الفاتورة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_api.py",
+   "note": "المتوقع: المبلغ المخصوم الصحيح",
+   "sort_order": 1840
+  },
+  {
+   "id": "AB-T-RET-003",
+   "module": "RET",
+   "title": "اعتماد المرتجع — فاتورة مخصومة بالكامل لا تُسترد بقيمة سطر إجمالية",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_api.py",
+   "note": "المتوقع: رفض",
+   "sort_order": 1850
+  },
+  {
+   "id": "AB-T-RET-004",
+   "module": "RET",
+   "title": "اعتماد المرتجع — تخصيص الخصم يتصالح مع إجمالي الفاتورة الحقيقي",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_api.py + test_domain_rules.py",
+   "note": "المتوقع: تصالح حتى آخر سنت",
+   "sort_order": 1860
+  },
+  {
+   "id": "AB-T-RET-005",
+   "module": "RET",
+   "title": "اعتماد المرتجع — سطور مكررة في مرتجع واحد لا تتجاوز كمية الفاتورة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_api.py",
+   "note": "المتوقع: رفض",
+   "sort_order": 1870
+  },
+  {
+   "id": "AB-T-RET-006",
+   "module": "RET",
+   "title": "اعتماد المرتجع — اعتمادان متزامنان (PostgreSQL) لا يفرطان",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_api.py + test_postgres_financial_concurrency.py",
+   "note": "المتوقع: واحد ينجح بحد الكمية",
+   "sort_order": 1880
+  },
+  {
+   "id": "AB-T-RET-007",
+   "module": "RET",
+   "title": "اعتماد المرتجع — الاعتماد لا يعيد كتابة أرصدة الفاتورة/الدفع بصمت",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_api.py",
+   "note": "المتوقع: الأرصدة كما هي",
+   "sort_order": 1890
+  },
+  {
+   "id": "AB-T-RET-008",
+   "module": "RET",
+   "title": "اعتماد المرتجع — الموظف ينشئ ولا يعتمد المرتجع",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_api.py + test_operations.py",
+   "note": "المتوقع: إنشاء ناجح واعتماد مرفوض",
+   "sort_order": 1900
+  },
+  {
+   "id": "AB-T-RET-009",
+   "module": "RET",
+   "title": "اعتماد المرتجع — الاعتماد يرفض كمية/مبلغ فوق الأصل ويجمع السطور المكررة قبل التحقق",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_operations.py",
+   "note": "المتوقع: رفض دقيق",
+   "sort_order": 1910
+  },
+  {
+   "id": "AB-T-RET-010",
+   "module": "RET",
+   "title": "انحدار المرتجعات — الاعتماد يُرفض لو الفاتورة المصدر أُلغيت",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_sales_return_regressions.py",
+   "note": "المتوقع: رفض",
+   "sort_order": 1920
+  },
+  {
+   "id": "AB-T-RET-011",
+   "module": "RET",
+   "title": "انحدار المرتجعات — الاعتماد يعيد التحقق من الإجمالي عبر المرتجعات المعتمدة سابقًا",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_sales_return_regressions.py",
+   "note": "المتوقع: لا تجاوز تراكمي",
+   "sort_order": 1930
+  },
+  {
+   "id": "AB-T-RET-012",
+   "module": "RET",
+   "title": "إلغاء ومرتجع — إلغاء فاتورة يرفض مع مرتجع معتمد قائم",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_operations.py",
+   "note": "المتوقع: رفض",
+   "sort_order": 1940
+  },
+  {
+   "id": "AB-T-RET-013",
+   "module": "RET",
+   "title": "إشعار الدائن — المالك يصدر إشعار دائن واحدًا ثابتًا بلا آثار ذمم/نقد",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_credit_note_issuance.py",
+   "note": "المتوقع: إشعار واحد ثابت",
+   "sort_order": 1950
+  },
+  {
+   "id": "AB-T-RET-014",
+   "module": "RET",
+   "title": "إشعار الدائن — مرتجعات جزئية تخصص سنتات الخصم تراكميًا",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_credit_note_issuance.py",
+   "note": "المتوقع: تصالح تراكمي",
+   "sort_order": 1960
+  },
+  {
+   "id": "AB-T-RET-015",
+   "module": "RET",
+   "title": "إشعار الدائن — الإصدار يتطلب مرتجعًا معتمدًا والرفض لا ينشئ حدث تدقيق",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_credit_note_issuance.py",
+   "note": "المتوقع: رفض نظيف",
+   "sort_order": 1970
+  },
+  {
+   "id": "AB-T-RET-016",
+   "module": "RET",
+   "title": "إشعار الدائن — الإصدار للمالك فقط ورفض الموظف بلا أثر",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_credit_note_issuance.py",
+   "note": "المتوقع: رفض",
+   "sort_order": 1980
+  },
+  {
+   "id": "AB-T-RET-017",
+   "module": "RET",
+   "title": "إشعار الدائن — فاتورة ضريبية محظورة حتى اعتماد مرحلة الضريبة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_credit_note_issuance.py",
+   "note": "المتوقع: حظر صريح",
+   "sort_order": 1990
+  },
+  {
+   "id": "AB-T-RET-018",
+   "module": "RET",
+   "title": "إشعار الدائن — مرتجع نشاط آخر لا يُعتمد له إشعار في نشاط ثانٍ",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_credit_note_issuance.py",
+   "note": "المتوقع: رفض",
+   "sort_order": 2000
+  },
+  {
+   "id": "AB-T-RET-019",
+   "module": "RET",
+   "title": "سبب المرتجع — الاعتماد والإصدار يرفضان سببًا مفقودًا أو فارغًا (شامل الإرث)",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_credit_note_reason_required.py",
+   "note": "المتوقع: رفض",
+   "sort_order": 2010
+  },
+  {
+   "id": "AB-T-RET-020",
+   "module": "RET",
+   "title": "واجهة الإشعارات — واجهة المرحلة 1: مسودة مرتجع واعتماد مالك وإصدار مالك فقط",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/credit-note-issuance.component.spec.ts",
+   "note": "المتوقع: لا ضوابط تطبيق ذمم أو استرداد نقدي معروضة",
+   "sort_order": 2020
+  },
+  {
+   "id": "AB-T-STK-001",
+   "module": "STK",
+   "title": "رصيد المخزون — الرصيد مشتق من الحركات الموقعة والحركات الفارغة = صفر",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_domain_rules.py",
+   "note": "المتوقع: رصيد دقيق",
+   "sort_order": 2030
+  },
+  {
+   "id": "AB-T-STK-002",
+   "module": "STK",
+   "title": "رصيد المخزون — حركات المخزون تمنع المخزون السالب",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_services.py",
+   "note": "المتوقع: رفض",
+   "sort_order": 2040
+  },
+  {
+   "id": "AB-T-STK-003",
+   "module": "STK",
+   "title": "عدم تكرار الحركات — الحركة تتطلب مفتاح عدم تكرار قانونيًا بلا أثر عند الغياب",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_stock_movement_idempotency_api.py",
+   "note": "المتوقع: رفض نظيف",
+   "sort_order": 2050
+  },
+  {
+   "id": "AB-T-STK-004",
+   "module": "STK",
+   "title": "عدم تكرار الحركات — إعادة الحركة تعيد الأصل وتعارض الحمولة يُرفض والنطاق لكل نشاط",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_stock_movement_idempotency_api.py",
+   "note": "المتوقع: لا مضاعفة",
+   "sort_order": 2060
+  },
+  {
+   "id": "AB-T-STK-005",
+   "module": "STK",
+   "title": "عدم تكرار الحركات — حركة مرفوضة لا تحرق مفتاحها",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_stock_movement_idempotency_api.py",
+   "note": "المتوقع: الثانية تنجح",
+   "sort_order": 2070
+  },
+  {
+   "id": "AB-T-STK-006",
+   "module": "STK",
+   "title": "عدم تكرار الحركات — الموظف لا يسجل حركة مخزون بمفتاح أو بدونه",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_stock_movement_idempotency_api.py",
+   "note": "المتوقع: رفض",
+   "sort_order": 2080
+  },
+  {
+   "id": "AB-T-STK-007",
+   "module": "STK",
+   "title": "عدم تكرار الحركات — مخطط PostgreSQL يفرض نطاق وفرادى المفتاح",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_stock_movement_idempotency_postgres_schema.py",
+   "note": "المتوقع: قيود حية",
+   "sort_order": 2090
+  },
+  {
+   "id": "AB-T-STK-008",
+   "module": "STK",
+   "title": "عدم تكرار الحركات — إعادة محاولة يدوية تعيد التشغيل بلا مضاعفة (إعادة إنتاج)",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_stock_movement_retry_reproduction.py",
+   "note": "المتوقع: حركة واحدة",
+   "sort_order": 2100
+  },
+  {
+   "id": "AB-T-STK-009",
+   "module": "STK",
+   "title": "دفتر الحركات (T39) — دفتر حركات المخزون محصور وقابل للفلترة والترقيم",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_t39_inventory_movements_api.py",
+   "note": "المتوقع: بيانات النشاط فقط",
+   "sort_order": 2110
+  },
+  {
+   "id": "AB-T-STK-010",
+   "module": "STK",
+   "title": "دفتر الحركات (T39) — الموظف يقرأ الدفتر والقراءة بلا أثر جانبي",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_t39_inventory_movements_api.py",
+   "note": "المتوقع: نجاح بلا كتابات",
+   "sort_order": 2120
+  },
+  {
+   "id": "AB-T-STK-011",
+   "module": "STK",
+   "title": "دفتر الحركات (T39) — ترتيب تعادل مستقر وفلاتر مركبة وحدود ترقيم مرفوضة عند الحواف",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_t39_inventory_movements_api.py",
+   "note": "المتوقع: سلوك دقيق",
+   "sort_order": 2130
+  },
+  {
+   "id": "AB-T-STK-012",
+   "module": "STK",
+   "title": "دفتر الحركات (واجهة) — مكوّن دفتر قراءة فقط معزول بأنواع حركة مطابقة لقائمة الخادم",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/inventory-movement-ledger.spec.ts",
+   "note": "المتوقع: عرض مطابق للعقد",
+   "sort_order": 2140
+  },
+  {
+   "id": "AB-T-STK-013",
+   "module": "STK",
+   "title": "دفتر الحركات (واجهة) — تبديل الهوية يبطل الطلبات المعلقة ويمسح بيانات المستأجر القديم",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/inventory-movement-ledger.spec.ts",
+   "note": "المتوقع: لا بيانات قديمة",
+   "sort_order": 2150
+  },
+  {
+   "id": "AB-T-STK-014",
+   "module": "STK",
+   "title": "تزامن المخزون — بيعات متزامنة لا تفرط في سحب المخزون",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_postgres_financial_concurrency.py",
+   "note": "المتوقع: المجموع ≤ المتاح",
+   "sort_order": 2160
+  },
+  {
+   "id": "AB-T-STK-015",
+   "module": "STK",
+   "title": "جرد C5 (مستقبلي) — جلسة جرد: لقطة كمية النظام عند الفتح والعدّ يُدخل والفرق يُحسب لا يُكتب",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "خطة C5 المفصلة — جولات تفكير 85-87 على 3A-944 (T46/3A-255 — جاهز للتنفيذ)",
+   "note": "المتوقع: الفروقات محسوبة آليًا",
+   "sort_order": 2170
+  },
+  {
+   "id": "AB-T-STK-016",
+   "module": "STK",
+   "title": "جرد C5 (مستقبلي) — الفرق يُنشر كحدث تسوية قابل للتدقيق بسبب واعتماد مالك",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "خطة C5 — جولات 85-87",
+   "note": "المتوقع: حدث تسوية موثق لا تعديل صامت",
+   "sort_order": 2180
+  },
+  {
+   "id": "AB-T-STK-017",
+   "module": "STK",
+   "title": "جرد C5 (مستقبلي) — إعادة عدّ السطور المتنازع عليها فقط",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "خطة C5 — جولات 85-87",
+   "note": "المتوقع: إعادة عدّ جزئية",
+   "sort_order": 2190
+  },
+  {
+   "id": "AB-T-STK-018",
+   "module": "STK",
+   "title": "تحويلات C5 (مستقبلي) — تحويل بين مراكز: المصدر يجب أن يملك الكمية والمجموع محفوظ",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "خطة C5 — جولات 85-87",
+   "note": "المتوقع: لا إنشاء/تدمير مخزون",
+   "sort_order": 2200
+  },
+  {
+   "id": "AB-T-STK-019",
+   "module": "STK",
+   "title": "نقاط إعادة الطلب C5 (مستقبلي) — عتبة قابلة للتحرير لكل منتج وإشارة نقص قراءة فقط بلا شراء آلي",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "خطة C5 — جولات 85-87",
+   "note": "المتوقع: قائمة نقص + سطر اختياري في إيجاز الصباح",
+   "sort_order": 2210
+  },
+  {
+   "id": "AB-T-EMP-001",
+   "module": "EMP",
+   "title": "الموظفون — المالك يدير موظفًا والتعطيل موثق بالتدقيق",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_employee_payroll_api.py",
+   "note": "المتوقع: دورة كاملة موثقة",
+   "sort_order": 2220
+  },
+  {
+   "id": "AB-T-EMP-002",
+   "module": "EMP",
+   "title": "الموظفون — كود/إيميل موظف مكرر يُرفض",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_employee_payroll_api.py",
+   "note": "المتوقع: رفض",
+   "sort_order": 2230
+  },
+  {
+   "id": "AB-T-EMP-003",
+   "module": "EMP",
+   "title": "الموظفون — الموظف لا يقرأ ولا يغيّر موظفين أو رواتب وبلا صفوف مكتوبة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_employee_payroll_api.py",
+   "note": "المتوقع: رفض نظيف",
+   "sort_order": 2240
+  },
+  {
+   "id": "AB-T-EMP-004",
+   "module": "EMP",
+   "title": "الموظفون — معرّفات الموظفين/الرواتب لا تعبر حدود الأنشطة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_employee_payroll_api.py",
+   "note": "المتوقع: رفض شامل",
+   "sort_order": 2250
+  },
+  {
+   "id": "AB-T-EMP-005",
+   "module": "EMP",
+   "title": "الرواتب — حساب الراتب والاعتماد والدفع ينشئ مصروفًا مرتبطًا واحدًا",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_employee_payroll_api.py",
+   "note": "المتوقع: مصروف واحد مرتبط",
+   "sort_order": 2260
+  },
+  {
+   "id": "AB-T-EMP-006",
+   "module": "EMP",
+   "title": "الرواتب — الراتب لا يُدفع قبل الاعتماد",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_employee_payroll_api.py",
+   "note": "المتوقع: رفض",
+   "sort_order": 2270
+  },
+  {
+   "id": "AB-T-EMP-007",
+   "module": "EMP",
+   "title": "الرواتب — الخصومات لا تتجاوز الاستحقاقات",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_employee_payroll_api.py",
+   "note": "المتوقع: رفض",
+   "sort_order": 2280
+  },
+  {
+   "id": "AB-T-EMP-008",
+   "module": "EMP",
+   "title": "حالات فشل الرواتب — راتب لموظف معطّل يُرفض بلا صفوف",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_payroll_failure_states.py",
+   "note": "المتوقع: رفض نظيف",
+   "sort_order": 2290
+  },
+  {
+   "id": "AB-T-EMP-009",
+   "module": "EMP",
+   "title": "حالات فشل الرواتب — راتب معتمد لا يُحرر ولا يُعتمد ثانية والمدفوع لا يُحرر",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_payroll_failure_states.py",
+   "note": "المتوقع: رفض",
+   "sort_order": 2300
+  },
+  {
+   "id": "AB-T-EMP-010",
+   "module": "EMP",
+   "title": "الدفع الجزئي — دفع جزئي يبقي الباقي مستحقًا والسجل معتمدًا",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_payroll_partial_payment.py",
+   "note": "المتوقع: باقٍ ظاهر والسجل لا يُغلق",
+   "sort_order": 2310
+  },
+  {
+   "id": "AB-T-EMP-011",
+   "module": "EMP",
+   "title": "الدفع الجزئي — جزئي ثانٍ يكمل السجل والمصروف يُضبط عند الإكمال فقط",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_payroll_partial_payment.py",
+   "note": "المتوقع: إكمال صحيح",
+   "sort_order": 2320
+  },
+  {
+   "id": "AB-T-EMP-012",
+   "module": "EMP",
+   "title": "الدفع الجزئي — دفع كامل بعد جزئي يسوي الباقي فقط وحراس الدفع والدفع محصور بالمستأجر",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_payroll_partial_payment.py",
+   "note": "المتوقع: تسويات دقيقة",
+   "sort_order": 2330
+  },
+  {
+   "id": "AB-T-EMP-013",
+   "module": "EMP",
+   "title": "الدفع الجزئي (واجهة) — قسيمة الراتب تظهر تقدم المدفوع/الباقي بعد حركة المال فقط",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/payroll-partial-payment.spec.ts",
+   "note": "المتوقع: تقدم صحيح",
+   "sort_order": 2340
+  },
+  {
+   "id": "AB-T-EMP-014",
+   "module": "EMP",
+   "title": "لقطات مسارات الرواتب — رفض مسارات رواتب المستأجر يحفظ كل صفوف النشاط وأحداثه",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_tenant_payroll_route_snapshots.py",
+   "note": "المتوقع: لا حذف ولا تعديل ضمني",
+   "sort_order": 2350
+  },
+  {
+   "id": "AB-T-EMP-015",
+   "module": "EMP",
+   "title": "خصوصية الرواتب — رؤية مصروف الراتب محصورة بنشاطه عبر التقارير والمساعد",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_financial_report_tenant_privacy.py",
+   "note": "المتوقع: لا تسرب",
+   "sort_order": 2360
+  },
+  {
+   "id": "AB-T-EMP-016",
+   "module": "EMP",
+   "title": "واجهة الموظفين — واجهة موظفين/رواتب موصولة بتبويب مالك فقط وبحياة كاملة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/employee-payroll-ui.spec.ts",
+   "note": "المتوقع: وصول صحيح",
+   "sort_order": 2370
+  },
+  {
+   "id": "AB-T-EMP-017",
+   "module": "EMP",
+   "title": "واجهة الموظفين — الدليل والرواتب لا يعرضان قيم الراتب الأساسي أبدًا",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/employee-payroll-ui.spec.ts",
+   "note": "المتوقع: لا أرقام أساسية مكشوفة",
+   "sort_order": 2380
+  },
+  {
+   "id": "AB-T-EMP-018",
+   "module": "EMP",
+   "title": "واجهة الموظفين — صياغة الدفع تصف سجلًا داخل التطبيق ولا توحي بتحويل بنكي",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/employee-payroll-ui.spec.ts",
+   "note": "المتوقع: صياغة صادقة",
+   "sort_order": 2390
+  },
+  {
+   "id": "AB-T-CASH-001",
+   "module": "CASH",
+   "title": "الخزينة — مبالغ موقعة ورصيد خزينة صحيح",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_cashbox.py",
+   "note": "المتوقع: رصيد دقيق",
+   "sort_order": 2400
+  },
+  {
+   "id": "AB-T-CASH-002",
+   "module": "CASH",
+   "title": "الخزينة — تدفق ورصيد وسحب فوق الرصيد وإقفال",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_cashbox.py",
+   "note": "المتوقع: رفض السحب الزائد وإقفال صحيح",
+   "sort_order": 2410
+  },
+  {
+   "id": "AB-T-CASH-003",
+   "module": "CASH",
+   "title": "الخزينة — الموظف يسجل ولا يقفل والغرباء مرفوضون",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_cashbox.py",
+   "note": "المتوقع: صلاحيات دقيقة",
+   "sort_order": 2420
+  },
+  {
+   "id": "AB-T-TAX-001",
+   "module": "TAX",
+   "title": "الضرائب (واجهة) — أرقام ضريبية مجمعة لكل عملة بلا إجمالي مختلط",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/taxes-ui.spec.ts",
+   "note": "المتوقع: فصل كامل",
+   "sort_order": 2430
+  },
+  {
+   "id": "AB-T-TAX-002",
+   "module": "TAX",
+   "title": "الضرائب (واجهة) — القيم المخزنة لا تُعاد حسابها في القشرة والطابع التشغيلي ظاهر باللغتين",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/taxes-ui.spec.ts",
+   "note": "المتوقع: عرض أمين",
+   "sort_order": 2440
+  },
+  {
+   "id": "AB-T-TAX-003",
+   "module": "TAX",
+   "title": "الضرائب (واجهة) — المساحة خلف بوابة المالك والقشرة لا تحمل الملخص بنفسها",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/taxes-ui.spec.ts",
+   "note": "المتوقع: لا وصول",
+   "sort_order": 2450
+  },
+  {
+   "id": "AB-T-RPT-001",
+   "module": "RPT",
+   "title": "تقادم الذمم — حدود دلاء التقادم وتاريخ استحقاق مفقود يبقى صريحًا",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_receivables_aging.py",
+   "note": "المتوقع: دلاء دقيقة",
+   "sort_order": 2460
+  },
+  {
+   "id": "AB-T-RPT-002",
+   "module": "RPT",
+   "title": "تقادم الذمم — فائض تخصيص يُعلّم دون إخفاء الفرق",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_receivables_aging.py",
+   "note": "المتوقع: تعليم واضح",
+   "sort_order": 2470
+  },
+  {
+   "id": "AB-T-RPT-003",
+   "module": "RPT",
+   "title": "تقادم الذمم — التقادم محصور بالنشاط وآمن عملاتيًا وللمالك",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_api.py + test_business_tenant_boundaries.py",
+   "note": "المتوقع: أمان كامل",
+   "sort_order": 2480
+  },
+  {
+   "id": "AB-T-RPT-004",
+   "module": "RPT",
+   "title": "تقادم الديون — تصنيف الديون بالحالة وفائض الدفع مُعلّم",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_payables_aging.py",
+   "note": "المتوقع: تصنيف دقيق",
+   "sort_order": 2490
+  },
+  {
+   "id": "AB-T-RPT-005",
+   "module": "RPT",
+   "title": "تقادم الديون — المجاميع لكل مورد وتستبعد المسودات والملغاة ومحصورة بالمستأجر",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_payables_aging.py",
+   "note": "المتوقع: مجاميع صحيحة",
+   "sort_order": 2500
+  },
+  {
+   "id": "AB-T-RPT-006",
+   "module": "RPT",
+   "title": "الربح والخسارة — الربح والخسارة تعلن الإيراد الإجمالي صراحة مع مرتجع معتمد",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_business_timezone_reporting.py",
+   "note": "المتوقع: إعلان صادق",
+   "sort_order": 2510
+  },
+  {
+   "id": "AB-T-RPT-007",
+   "module": "RPT",
+   "title": "الربح والخسارة — كل الأوقات أو تواريخ مخصصة إلزامية",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_core_features_api.py",
+   "note": "المتوقع: سلوك صحيح",
+   "sort_order": 2520
+  },
+  {
+   "id": "AB-T-RPT-008",
+   "module": "RPT",
+   "title": "فهارس التقارير — فهارس تجميع التقارير موجودة في الميتاداتا والربح والخسارة دقيقة عند الحجم عبر الأنشطة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_report_indexes.py",
+   "note": "المتوقع: دقة كاملة",
+   "sort_order": 2530
+  },
+  {
+   "id": "AB-T-RPT-009",
+   "module": "RPT",
+   "title": "تقارير (واجهة) — أرقام الربح والخسارة لكل عملة وتحذير تكلفة البضاعة وأساس التحصيل ظاهر",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/reports-ui.spec.ts",
+   "note": "المتوقع: عرض أمين كامل",
+   "sort_order": 2540
+  },
+  {
+   "id": "AB-T-RPT-010",
+   "module": "RPT",
+   "title": "تقارير (واجهة) — زر سؤال المساعد عن التقرير المحمّل",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/reports-ui.spec.ts",
+   "note": "المتوقع: السياق ينتقل للمساعد",
+   "sort_order": 2550
+  },
+  {
+   "id": "AB-T-RPT-011",
+   "module": "RPT",
+   "title": "حقن صيغ CSV — تصدير المالك يحيّد صيغ جداول مخفية بمسافات بادئة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_csv_export_formula_injection_api.py + test_data_exchange.py",
+   "note": "المتوقع: ملف آمن",
+   "sort_order": 2560
+  },
+  {
+   "id": "AB-T-AST-001",
+   "module": "AST",
+   "title": "قراءات المساعد — تفاصيل فاتورة بالرقم ورقم مفقود بأمانة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_assistant_reads.py",
+   "note": "المتوقع: إجابة من بيانات حقيقية أو أمانة صريحة",
+   "sort_order": 2570
+  },
+  {
+   "id": "AB-T-AST-002",
+   "module": "AST",
+   "title": "قراءات المساعد — المستحقات والمتأخرات بالتقادم والسؤال الرائد بالعربية",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_assistant_reads.py",
+   "note": "المتوقع: إجابة دقيقة بالتقادم",
+   "sort_order": 2580
+  },
+  {
+   "id": "AB-T-AST-003",
+   "module": "AST",
+   "title": "قراءات المساعد — نسبة المدفوع ومقارنة فترات المبيعات وملخص الشهر بالمرتجعات منفصلة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_assistant_reads.py",
+   "note": "المتوقع: أرقام صحيحة بمرتجعات معلنة",
+   "sort_order": 2590
+  },
+  {
+   "id": "AB-T-AST-004",
+   "module": "AST",
+   "title": "قراءات المساعد — كشف عميل مع تحذير إشعار الدائن وبحث عملاء ومشتريات موردين",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_assistant_reads.py",
+   "note": "المتوقع: إجابات موثقة بتحذيراتها",
+   "sort_order": 2600
+  },
+  {
+   "id": "AB-T-AST-005",
+   "module": "AST",
+   "title": "قراءات المساعد — مخزون منخفض بالعتبة ومخزون منتج بأيام التغطية وغير المتعقّب بأمانة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_assistant_reads.py",
+   "note": "المتوقع: حالات صادقة",
+   "sort_order": 2610
+  },
+  {
+   "id": "AB-T-AST-006",
+   "module": "AST",
+   "title": "قراءات المساعد — تحصيلات اليوم والشهر وتخصيصات بالمرجع ومصروفات بالفئة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_assistant_reads.py",
+   "note": "المتوقع: أرقام من السجلات",
+   "sort_order": 2620
+  },
+  {
+   "id": "AB-T-AST-007",
+   "module": "AST",
+   "title": "قراءات المساعد — رصيد الخزينة وحركات اليوم بالعربية والإنجليزية",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_assistant_reads.py",
+   "note": "المتوقع: رصيد حقيقي",
+   "sort_order": 2630
+  },
+  {
+   "id": "AB-T-AST-008",
+   "module": "AST",
+   "title": "قراءات المساعد — تقرير رواتب للمالك فقط ورفض الموظف",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_assistant_reads.py",
+   "note": "المتوقع: رفض ثم إجابة",
+   "sort_order": 2640
+  },
+  {
+   "id": "AB-T-AST-009",
+   "module": "AST",
+   "title": "قراءات المساعد — حالة مرتجعات ومتكررة وإشعارات ونتيجة تشغيلية بتحذيراتها",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_assistant_reads.py",
+   "note": "المتوقع: إجابات بتحذيرات صريحة (COGS/العامل)",
+   "sort_order": 2650
+  },
+  {
+   "id": "AB-T-AST-010",
+   "module": "AST",
+   "title": "قراءات المساعد — استعلام تدقيق للمالك ورفض الموظف وسلامة بيانات ونظافة/عدم تطابق",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_assistant_reads.py",
+   "note": "المتوقع: صلاحيات وإجابات دقيقة",
+   "sort_order": 2660
+  },
+  {
+   "id": "AB-T-AST-011",
+   "module": "AST",
+   "title": "قراءات المساعد — نشاط فارغ = إجابات أمينة والمحادثة لا تستدعي المزوّد للقراءات الحتمية",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_assistant_reads.py",
+   "note": "المتوقع: أمانة بلا اختراع وبلا استدعاء مزوّد",
+   "sort_order": 2670
+  },
+  {
+   "id": "AB-T-AST-012",
+   "module": "AST",
+   "title": "عدّ مقابل مال — عدّ الفواتير (إنجليزي/عربي/كم) يعيد عددًا لا مبلغًا",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_assistant_fallback_count.py",
+   "note": "المتوقع: عدد صحيح",
+   "sort_order": 2680
+  },
+  {
+   "id": "AB-T-AST-013",
+   "module": "AST",
+   "title": "عدّ مقابل مال — عدّ المسودات/المصدرة مفلتر بالحالة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_assistant_fallback_count.py",
+   "note": "المتوقع: أعداد مفلترة",
+   "sort_order": 2690
+  },
+  {
+   "id": "AB-T-AST-014",
+   "module": "AST",
+   "title": "عدّ مقابل مال — إجمالي المبيعات/الأرباح/الخصومات لا تُختطف لعدّ",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_assistant_fallback_count.py",
+   "note": "المتوقع: مبالغ لا أعداد",
+   "sort_order": 2700
+  },
+  {
+   "id": "AB-T-AST-015",
+   "module": "AST",
+   "title": "عدّ مقابل مال — أسماء العملاء/المنتجات/الموردين العارية تعيد ملخصات الدليل",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_assistant_fallback_count.py",
+   "note": "المتوقع: ملخصات صحيحة",
+   "sort_order": 2710
+  },
+  {
+   "id": "AB-T-AST-016",
+   "module": "AST",
+   "title": "عدّ مقابل مال — كمّية/حكم/بكم بالعربية لا تُختطف وصيغ العدّ الصريحة تُعدّ",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_assistant_fallback_count.py",
+   "note": "المتوقع: تصنيف صحيح",
+   "sort_order": 2720
+  },
+  {
+   "id": "AB-T-AST-017",
+   "module": "AST",
+   "title": "نوايا ق-2 — إنشاء عميل/مورد/منتج (عربي/إنجليزي) يعيد مقترحًا والغموض يوضح والناقص أمين",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_assistant_intent.py",
+   "note": "المتوقع: مقترحات أو توضيحات أو أمانة",
+   "sort_order": 2730
+  },
+  {
+   "id": "AB-T-AST-018",
+   "module": "AST",
+   "title": "نوايا ق-2 — مسودة فاتورة من المحادثة: عميل غامض يوضح وبلا رقم يوضح وموجود أمين",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_assistant_intent.py",
+   "note": "المتوقع: سلوك دقيق",
+   "sort_order": 2740
+  },
+  {
+   "id": "AB-T-AST-019",
+   "module": "AST",
+   "title": "نوايا ق-2 — دفع على فاتورة: مقترح صحيح ومسودة/ملغاة بأمانة وموظف يحتاج مالكًا",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_assistant_intent.py",
+   "note": "المتوقع: مقترحات/أمانة صحيحة",
+   "sort_order": 2750
+  },
+  {
+   "id": "AB-T-AST-020",
+   "module": "AST",
+   "title": "نوايا ق-2 — مصروف وإضافة/إزالة مخزون كمقترحات",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_assistant_intent.py",
+   "note": "المتوقع: مقترحات مربوطة بالهاش",
+   "sort_order": 2760
+  },
+  {
+   "id": "AB-T-AST-021",
+   "module": "AST",
+   "title": "نوايا ق-2 — تحديث عميل (تملّكي/متعدد الحقول/عربي) كمقترح",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_assistant_intent.py",
+   "note": "المتوقع: مقترحات دقيقة",
+   "sort_order": 2770
+  },
+  {
+   "id": "AB-T-AST-022",
+   "module": "AST",
+   "title": "نوايا ق-2 — تكرار فاتورة وأمر شراء وإنشاء مرتجع مبيعات كمقترحات بحدود الباقي",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_assistant_intent.py",
+   "note": "المتوقع: مقترحات بحد أقصى الباقي بالضبط",
+   "sort_order": 2780
+  },
+  {
+   "id": "AB-T-AST-023",
+   "module": "AST",
+   "title": "نوايا ق-2 — تحرير مسودة فاتورة (كمية/سطر/خصم/عميل) كمقترح مدمج والمصدرة أمينة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_assistant_intent.py",
+   "note": "المتوقع: مقترحات مدمجة صحيحة",
+   "sort_order": 2790
+  },
+  {
+   "id": "AB-T-AST-024",
+   "module": "AST",
+   "title": "نوايا ق-2 — المزوّد لا يُستدعى أبدًا للنوايا الحتمية والمقترح يُحفظ مربوطًا بالهاش",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_assistant_intent.py",
+   "note": "المتوقع: صفر استدعاءات مزوّد",
+   "sort_order": 2800
+  },
+  {
+   "id": "AB-T-AST-025",
+   "module": "AST",
+   "title": "نوايا ق-3 — إصدار/إلغاء فاتورة كمقترح 🟡 والحالات الخاطئة أمينة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_assistant_intents3.py",
+   "note": "المتوقع: مقترحات أو أمانة",
+   "sort_order": 2810
+  },
+  {
+   "id": "AB-T-AST-026",
+   "module": "AST",
+   "title": "نوايا ق-3 — اعتماد/استلام/إلغاء أمر شراء كمقترحات 🟡",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_assistant_intents3.py",
+   "note": "المتوقع: مقترحات بكميات باقية صحيحة",
+   "sort_order": 2820
+  },
+  {
+   "id": "AB-T-AST-027",
+   "module": "AST",
+   "title": "نوايا ق-3 — اعتماد مرتجع وإصدار إشعار دائن بتحذيراتهما",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_assistant_intents3.py",
+   "note": "المتوقع: مقترحات بتحذير صريح",
+   "sort_order": 2830
+  },
+  {
+   "id": "AB-T-AST-028",
+   "module": "AST",
+   "title": "نوايا ق-3 — جدولة متكررة وتسعير/ضريبة/خصم كمقترحات",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_assistant_intents3.py",
+   "note": "المتوقع: مقترحات صحيحة",
+   "sort_order": 2840
+  },
+  {
+   "id": "AB-T-AST-029",
+   "module": "AST",
+   "title": "نوايا ق-3 — رواتب: إنشاء/اعتماد/دفع/تحديث كمقترحات والمكرر/المدفوع أمين",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_assistant_intents3.py",
+   "note": "المتوقع: مقترحات أو أمانة",
+   "sort_order": 2850
+  },
+  {
+   "id": "AB-T-AST-030",
+   "module": "AST",
+   "title": "نوايا ق-3 — إشعارات كمقترحات وأفعال المالك فقط للموظف = يحتاج مالكًا",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_assistant_intents3.py",
+   "note": "المتوقع: سلوك دقيق",
+   "sort_order": 2860
+  },
+  {
+   "id": "AB-T-AST-031",
+   "module": "AST",
+   "title": "تغطية الجرد §٩ — جرد القدرات مكتمل الحساب بالكامل والعائلات المحظورة بلا مقترحات",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_assistant_inventory_coverage.py",
+   "note": "المتوقع: كل فعل مصنّف ومحسوب",
+   "sort_order": 2870
+  },
+  {
+   "id": "AB-T-AST-032",
+   "module": "AST",
+   "title": "رفض الأفعال — طلب إصدار/دفع/استرداد/إنشاء فاتورة مباشر يُرفض ولا يغيّر شيئًا",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_assistant_action_refusal.py",
+   "note": "المتوقع: رفض بلا أي تغيير",
+   "sort_order": 2880
+  },
+  {
+   "id": "AB-T-AST-033",
+   "module": "AST",
+   "title": "رفض الأفعال — طلب إلغاء يصيغ مقترحًا ولا يغيّر شيئًا",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_assistant_action_refusal.py",
+   "note": "المتوقع: مقترح فقط",
+   "sort_order": 2890
+  },
+  {
+   "id": "AB-T-AST-034",
+   "module": "AST",
+   "title": "رفض الأفعال — المزوّد لا يُستدعى للأفعال المرفوضة والأسئلة القرائية لا تُرفض",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_assistant_action_refusal.py",
+   "note": "المتوقع: سلوك دقيق",
+   "sort_order": 2900
+  },
+  {
+   "id": "AB-T-AST-035",
+   "module": "AST",
+   "title": "رفض الأفعال — حالات المنسق: مرفوضة تُرفض ومصوغة لا تُرفض و«كيف» تُجاب",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_assistant_action_refusal.py",
+   "note": "المتوقع: تصنيف مطابق",
+   "sort_order": 2910
+  },
+  {
+   "id": "AB-T-AST-036",
+   "module": "AST",
+   "title": "رفض الأفعال — أفعال جمع عارية توضح القدرة بالعربية/الإنجليزية والمفرد يبقى مرفوضًا",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_assistant_action_refusal.py",
+   "note": "المتوقع: توضيح أو رفض صحيح",
+   "sort_order": 2920
+  },
+  {
+   "id": "AB-T-AST-037",
+   "module": "AST",
+   "title": "تنفيذ المقترحات — إنشاء مقترح مسموح يربط هاش الحمولة ومحظور/مجهول/فاسد يُرفض",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_assistant_execution.py",
+   "note": "المتوقع: قبول/رفض دقيق",
+   "sort_order": 2930
+  },
+  {
+   "id": "AB-T-AST-038",
+   "module": "AST",
+   "title": "تنفيذ المقترحات — الموظف لا يطلب فعل مالك فقط والمقترح العابر للمستأجر غير موجود",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_assistant_execution.py",
+   "note": "المتوقع: رفض/404",
+   "sort_order": 2940
+  },
+  {
+   "id": "AB-T-AST-039",
+   "module": "AST",
+   "title": "تنفيذ المقترحات — التنفيذ يدقق والتنفيذ المزدوج تعارض والمطالبة ذرّية وتُحرر",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_assistant_execution.py",
+   "note": "المتوقع: تنفيذ واحد فقط",
+   "sort_order": 2950
+  },
+  {
+   "id": "AB-T-AST-040",
+   "module": "AST",
+   "title": "تنفيذ المقترحات — الإلغاء يسحب المقترح ويمنع تنفيذه",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_assistant_execution.py",
+   "note": "المتوقع: رفض",
+   "sort_order": 2960
+  },
+  {
+   "id": "AB-T-AST-041",
+   "module": "AST",
+   "title": "تنفيذ المقترحات — فعل حساس يحتاج اعتمادًا قبل التنفيذ والاعتماد الذاتي مرفوض والهاش الخاطئ مرفوض",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_assistant_execution.py",
+   "note": "المتوقع: حراس دقيقة",
+   "sort_order": 2970
+  },
+  {
+   "id": "AB-T-AST-042",
+   "module": "AST",
+   "title": "تنفيذ المقترحات — فشل الإرسال لا يحرق الاعتماد",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_assistant_execution.py",
+   "note": "المتوقع: الاعتماد باقٍ",
+   "sort_order": 2980
+  },
+  {
+   "id": "AB-T-AST-043",
+   "module": "AST",
+   "title": "تنفيذ المقترحات — تحرير مسودة ينفذ بلا اعتماد ثانٍ وتحرير مصدرة يحتاج اعتمادًا ويفشل مغلقًا",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_assistant_execution.py",
+   "note": "المتوقع: سلوك دقيق",
+   "sort_order": 2990
+  },
+  {
+   "id": "AB-T-AST-044",
+   "module": "AST",
+   "title": "تنفيذ المقترحات — إعفاء الاعتماد الثاني (opt-out) للمالك عن طلبه فقط ولا يشمل الموظف ويُلغى فيعيد السؤال",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_assistant_execution.py",
+   "note": "المتوقع: نطاق دقيق",
+   "sort_order": 3000
+  },
+  {
+   "id": "AB-T-AST-045",
+   "module": "AST",
+   "title": "تنفيذ المقترحات — مقترح منتهٍ يُبلّغ منتهيًا ولا يُعتمد ولا يُنفذ ولا يعدّل الصف المخزن",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_assistant_execution.py",
+   "note": "المتوقع: رفض أمين",
+   "sort_order": 3010
+  },
+  {
+   "id": "AB-T-AST-046",
+   "module": "AST",
+   "title": "تنفيذ المقترحات — نقطة المحادثة تصيغ ولا تنفذ أبدًا طلبات الأفعال",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_assistant_execution.py",
+   "note": "المتوقع: مقترح فقط",
+   "sort_order": 3020
+  },
+  {
+   "id": "AB-T-AST-047",
+   "module": "AST",
+   "title": "سياسة الكتابة — كل فعل في السياسة يطابق مسارًا حقيقيًا والقوائم بلا تكرار/تداخل",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_assistant_write_policy.py",
+   "note": "المتوقع: تطابق كامل",
+   "sort_order": 3030
+  },
+  {
+   "id": "AB-T-AST-048",
+   "module": "AST",
+   "title": "سياسة الكتابة — راوتر المساعد يعرض فقط مسارات التنفيذ المحكومة بالسياسة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_assistant_write_policy.py",
+   "note": "المتوقع: لا مسار خارج السياسة",
+   "sort_order": 3040
+  },
+  {
+   "id": "AB-T-AST-049",
+   "module": "AST",
+   "title": "سياسة الكتابة — المسموح يمر للموظف والمالك-فقط يُرفض له ويحتاج-اعتماد يتطلب الثاني والمحظور مغلق افتراضيًا",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_assistant_write_policy.py",
+   "note": "المتوقع: تصنيف دقيق",
+   "sort_order": 3050
+  },
+  {
+   "id": "AB-T-AST-050",
+   "module": "AST",
+   "title": "أمن المساعد — غياب مفتاح المزوّد = بديل محلي موسوم",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_assistant_security.py",
+   "note": "المتوقع: إجابة محلية موسومة كمصدر",
+   "sort_order": 3060
+  },
+  {
+   "id": "AB-T-AST-051",
+   "module": "AST",
+   "title": "أمن المساعد — رفض مستأجر أجنبي بلا أثر مزوّد/حفظ ودور نظام من العميل مرفوض",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_assistant_security.py",
+   "note": "المتوقع: رفض نظيف",
+   "sort_order": 3070
+  },
+  {
+   "id": "AB-T-AST-052",
+   "module": "AST",
+   "title": "أمن المساعد — تاريخ مفرط ومدخلات غير صالحة/ضخمة تُرفض",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_assistant_security.py",
+   "note": "المتوقع: رفض",
+   "sort_order": 3080
+  },
+  {
+   "id": "AB-T-AST-053",
+   "module": "AST",
+   "title": "أمن المساعد — مصادر المزوّد خارج المساحة تُهمل ومهلة/ردود مشوهة = أخطاء آمنة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_assistant_security.py",
+   "note": "المتوقع: أخطاء آمنة بلا تسريب",
+   "sort_order": 3090
+  },
+  {
+   "id": "AB-T-AST-054",
+   "module": "AST",
+   "title": "حمولة المزوّد — البديل المحلي لا يستدعي المزوّد والاستدعاء يمرر التاريخ حرفيًا بالأدوار",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_assistant_provider_payload.py",
+   "note": "المتوقع: سلوك دقيق",
+   "sort_order": 3100
+  },
+  {
+   "id": "AB-T-AST-055",
+   "module": "AST",
+   "title": "مرونة المزوّد — إعادة محاولة واحدة لخطأ خادم عابر/حد معدل ولا إعادة لخطأ عميل دائم",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_assistant_resilience.py",
+   "note": "المتوقع: سياسة إعادة دقيقة",
+   "sort_order": 3110
+  },
+  {
+   "id": "AB-T-AST-056",
+   "module": "AST",
+   "title": "مرونة المزوّد — أخطاء الاتصال/المهلة النهائية تُرسم لـunavailable/gateway timeout",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_assistant_resilience.py",
+   "note": "المتوقع: أخطاء مرسومة آمنة",
+   "sort_order": 3120
+  },
+  {
+   "id": "AB-T-AST-057",
+   "module": "AST",
+   "title": "حفظ المحادثات — إنشاء وسرد محادثات واستمرار الأدوار واستئنافها",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_assistant_persistence.py",
+   "note": "المتوقع: استئناف كامل",
+   "sort_order": 3130
+  },
+  {
+   "id": "AB-T-AST-058",
+   "module": "AST",
+   "title": "حفظ المحادثات — المحادثات محصورة بالمستأجر ومقترح مستأنف يقرأ الحالة الحالية (منتهٍ)",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_assistant_persistence.py",
+   "note": "المتوقع: سلوك دقيق",
+   "sort_order": 3140
+  },
+  {
+   "id": "AB-T-AST-059",
+   "module": "AST",
+   "title": "إيجاز الصباح — إيجاز من بيانات حقيقية وبلهجة واعية ومفتاح إطفاء ونشاط فارغ وموظف قارئ",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_assistant_brief.py",
+   "note": "المتوقع: إيجاز أمين دائمًا",
+   "sort_order": 3150
+  },
+  {
+   "id": "AB-T-AST-060",
+   "module": "AST",
+   "title": "إعدادات المساعد — مفاتيح مالية مُعلّمة ومقترح يحمل معاينة وحارسًا وارتدادًا",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_assistant_settings.py",
+   "note": "المتوقع: حراس كاملة",
+   "sort_order": 3160
+  },
+  {
+   "id": "AB-T-AST-061",
+   "module": "AST",
+   "title": "إعدادات المساعد — مفتاح شبيه بالسر يُرفض وقيمة فارغة تُرفض ومقترح مالي يتطلب تأكيدًا",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_assistant_settings.py",
+   "note": "المتوقع: رفض",
+   "sort_order": 3170
+  },
+  {
+   "id": "AB-T-AST-062",
+   "module": "AST",
+   "title": "اقتراحات الإعداد — المحادثة تعيد اقتراحات موثقة بمعاينة وحارس والبديل المحلي يعيد فراغًا",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_assistant_setup_suggestions.py + test_assistant_settings.py",
+   "note": "المتوقع: حد أقصى 3 وصحيحة فقط",
+   "sort_order": 3180
+  },
+  {
+   "id": "AB-T-AST-063",
+   "module": "AST",
+   "title": "واجهة التنفيذ — بطاقات مقترح/تأكيد/اقتراح/رفض/إيقاف تُعرض وعدّاد صلاحية 5 دقائق",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/assistant-execution-ui.spec.ts",
+   "note": "المتوقع: بطاقات كاملة",
+   "sort_order": 3190
+  },
+  {
+   "id": "AB-T-AST-064",
+   "module": "AST",
+   "title": "واجهة التنفيذ — الاعتماد يمر بالإعفاء ثم الاعتماد مربوطًا بالهاش والتحرير يلغي القديم",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/assistant-execution-ui.spec.ts",
+   "note": "المتوقع: سلوك دقيق",
+   "sort_order": 3200
+  },
+  {
+   "id": "AB-T-AST-065",
+   "module": "AST",
+   "title": "واجهة التنفيذ — أزرار البطاقات جنبًا إلى جنب وتناسب 375px ولا سطر إصدار في فوتر المساعد",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/assistant-execution-ui.spec.ts",
+   "note": "المتوقع: تخطيط صحيح",
+   "sort_order": 3210
+  },
+  {
+   "id": "AB-T-AST-066",
+   "module": "AST",
+   "title": "واجهة الحفظ — حالات دورة المقترح وعناوين المحادثات وتواريخها باللغة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/assistant-persistence.spec.ts",
+   "note": "المتوقع: سلوك دقيق",
+   "sort_order": 3220
+  },
+  {
+   "id": "AB-T-WA-001",
+   "module": "WA",
+   "title": "المزوّد الوهمي — المزوّد الوهمي يحلل حمولة Meta ويتحقق من التوقيعات",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_whatsapp_channel.py",
+   "note": "المتوقع: قبول/رفض دقيق",
+   "sort_order": 3230
+  },
+  {
+   "id": "AB-T-WA-002",
+   "module": "WA",
+   "title": "مصنع المزوّد — المصنع يفشل مغلقًا للمزوّدين غير المنفذين",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_whatsapp_channel.py",
+   "note": "المتوقع: رفض صريح لا صامت",
+   "sort_order": 3240
+  },
+  {
+   "id": "AB-T-WA-003",
+   "module": "WA",
+   "title": "أكواد الربط — إنشاء/إكمال/سرد/إلغاء كود ربط",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_whatsapp_channel.py",
+   "note": "المتوقع: ربط ناجح موثق",
+   "sort_order": 3250
+  },
+  {
+   "id": "AB-T-WA-004",
+   "module": "WA",
+   "title": "أكواد الربط — نقاط الربط تتطلب عضوية",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_whatsapp_channel.py",
+   "note": "المتوقع: رفض",
+   "sort_order": 3260
+  },
+  {
+   "id": "AB-T-WA-005",
+   "module": "WA",
+   "title": "حالة القناة — الحالة افتراضيًا مطفأة وتعكس مفتاح الإيقاف العام",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_whatsapp_channel.py",
+   "note": "المتوقع: انعكاس دقيق",
+   "sort_order": 3270
+  },
+  {
+   "id": "AB-T-WA-006",
+   "module": "WA",
+   "title": "أكواد الربط — كود منتهٍ لا يربط ومستخدم لا يربط ثانيًا وكود جديد يبطل السابق",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_whatsapp_channel.py",
+   "note": "المتوقع: رفض دقيق",
+   "sort_order": 3280
+  },
+  {
+   "id": "AB-T-WA-007",
+   "module": "WA",
+   "title": "أكواد الربط — رقم مأخوذ: التعارض يبقي الكود حيًا",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_whatsapp_channel.py",
+   "note": "المتوقع: تعارض والكود صالح",
+   "sort_order": 3290
+  },
+  {
+   "id": "AB-T-WA-008",
+   "module": "WA",
+   "title": "إلغاء الربط — صلاحيات الإلغاء: مالك لأي وموظف لنفسه فقط",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_whatsapp_channel.py",
+   "note": "المتوقع: نطاق دقيق",
+   "sort_order": 3300
+  },
+  {
+   "id": "AB-T-WA-009",
+   "module": "WA",
+   "title": "الويب هوك — توقيع فاسد يُرفض ولا يُسجل وبلا سر = 503 وبمزوّد غير منفذ = 503",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_whatsapp_channel.py",
+   "note": "المتوقع: رفض نظيف",
+   "sort_order": 3310
+  },
+  {
+   "id": "AB-T-WA-010",
+   "module": "WA",
+   "title": "القناة مطفأة — القناة المعطلة تتجاهل الوارد تمامًا",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_whatsapp_channel.py",
+   "note": "المتوقع: صفر معالجة",
+   "sort_order": 3320
+  },
+  {
+   "id": "AB-T-WA-011",
+   "module": "WA",
+   "title": "رسائل واردة — رقم غير مرتبط يستلم تعريفًا واحدًا بالضبط وwamid مكرر يُعالج مرة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_whatsapp_channel.py",
+   "note": "المتوقع: سلوك دقيق",
+   "sort_order": 3330
+  },
+  {
+   "id": "AB-T-WA-012",
+   "module": "WA",
+   "title": "رسائل واردة — رسالة مرتبطة تشغّل خط المساعد بهوية الربط وتُحفظ وغير النصية تُجاب نصيًا",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_whatsapp_channel.py",
+   "note": "المتوقع: معالجة كاملة",
+   "sort_order": 3340
+  },
+  {
+   "id": "AB-T-WA-013",
+   "module": "WA",
+   "title": "رسائل واردة — رقم ملغي الربط يُعامل كغير مرتبط",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_whatsapp_channel.py",
+   "note": "المتوقع: تعريف من جديد",
+   "sort_order": 3350
+  },
+  {
+   "id": "AB-T-WA-014",
+   "module": "WA",
+   "title": "واجهة الربط — لوحة الإعدادات تعرض كتلة ربط واتساب ومطفأة تعرض حالة «قريبًا» المصممة لا إجراء الربط",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/assistant-whatsapp.spec.ts",
+   "note": "المتوقع: حالة مصممة بلا خطأ خام",
+   "sort_order": 3360
+  },
+  {
+   "id": "AB-T-WA-015",
+   "module": "WA",
+   "title": "مزوّد Meta الحقيقي (فجوة) — مزوّد MetaCloud الحقيقي + مصافحة GET hub.challenge — غير منفذ",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "تصميم قناة واتساب W2 — سطر شات تنفيذ المساعد (مسبوق بأساسيات W0 المنفذة)",
+   "note": "المتوقع: يفشل مغلقًا حاليًا حتى التنفيذ",
+   "sort_order": 3370
+  },
+  {
+   "id": "AB-T-WA-016",
+   "module": "WA",
+   "title": "سطح القناة بالإدارة (فجوة) — سطح قناة واتساب بلوحة إدارة المنصة (رقم/مزوّد/تفعيل/سقوف إنفاق ديناميكية) — غير مبني",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "تصحيح المالك 2026-11-26: القناة ديناميكية من لوحة الإدارة — بند بناء مصاحب لأساسيات W2",
+   "note": "المتوقع: يتطلب بناء السطح أولًا",
+   "sort_order": 3380
+  },
+  {
+   "id": "AB-T-VOICE-001",
+   "module": "VOICE",
+   "title": "مصنع الصوت — المصنع يخدم الوهمي فقط ويفشل مغلقًا لغير المنفذين",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_voice_transcription.py",
+   "note": "المتوقع: سلوك دقيق",
+   "sort_order": 3390
+  },
+  {
+   "id": "AB-T-VOICE-002",
+   "module": "VOICE",
+   "title": "التفريغ الوهمي — جولة وهمية كاملة وصوت مجهول",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_voice_transcription.py",
+   "note": "المتوقع: نص أو رفض أمين",
+   "sort_order": 3400
+  },
+  {
+   "id": "AB-T-VOICE-003",
+   "module": "VOICE",
+   "title": "التفريغ — نص واضح يُقبل وثقة منخفضة تُرفض وفراغ/فشل يُرفض",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_voice_transcription.py",
+   "note": "المتوقع: قبول/رفض دقيق",
+   "sort_order": 3410
+  },
+  {
+   "id": "AB-T-VOICE-004",
+   "module": "VOICE",
+   "title": "التفريغ — صوت بمزوّد يقترح كنص وثقة منخفضة تطلب الكتابة وبلا مزوّد الرد النصي مطابق بايتًا",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_voice_transcription.py",
+   "note": "المتوقع: لا تغيير سلوك بلا مزوّد",
+   "sort_order": 3420
+  },
+  {
+   "id": "AB-T-VOICE-005",
+   "module": "VOICE",
+   "title": "التفريغ — حزام نوايا مجموعة الاختبار المصرية",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_voice_transcription.py",
+   "note": "المتوقع: نوايا صحيحة",
+   "sort_order": 3430
+  },
+  {
+   "id": "AB-T-VOICE-006",
+   "module": "VOICE",
+   "title": "الميكروفون (واجهة) — الميك يستخدم Web Speech API ببديل رشيق وبلدية عربية",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/assistant-execution-ui.spec.ts",
+   "note": "المتوقع: سلوك رشيق",
+   "sort_order": 3440
+  },
+  {
+   "id": "AB-T-VOICE-007",
+   "module": "VOICE",
+   "title": "مزوّد STT حقيقي (فجوة) — مزوّد تفريغ صوتي حقيقي — غير منفذ (وهمي فقط)",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "أساس الصوت (مرحلة ص) — التنفيذ الحقيقي بند لاحق",
+   "note": "المتوقع: يفشل مغلقًا حاليًا",
+   "sort_order": 3450
+  },
+  {
+   "id": "AB-T-TRANS-001",
+   "module": "TRANS",
+   "title": "مفتاح النقل — افتراضي مطفأ بلا صفوف وتحليل التفعيل واسم الوحدة من المخزن",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_transport_settings.py",
+   "note": "المتوقع: مطفأ واسم افتراضي «توصيلة»",
+   "sort_order": 3460
+  },
+  {
+   "id": "AB-T-TRANS-002",
+   "module": "TRANS",
+   "title": "مفتاح النقل — اسم وحدة فارغ/طويل يرتد للافتراضي وعزل مستأجر وجولة عبر نقطة الإعدادات",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_transport_settings.py",
+   "note": "المتوقع: سلوك دقيق",
+   "sort_order": 3470
+  },
+  {
+   "id": "AB-T-TRANS-003",
+   "module": "TRANS",
+   "title": "مفتاح النقل — غير المالك لا يكتب المفتاح",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_transport_settings.py",
+   "note": "المتوقع: رفض",
+   "sort_order": 3480
+  },
+  {
+   "id": "AB-T-TRANS-004",
+   "module": "TRANS",
+   "title": "قسّام اليومية — افتراضي 30 وتحليل وارتداد وعزل وجولة كاملة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_transport_settings.py",
+   "note": "المتوقع: قيم صحيحة دائمًا (1-31)",
+   "sort_order": 3490
+  },
+  {
+   "id": "AB-T-TRANS-005",
+   "module": "TRANS",
+   "title": "الوحدة الثانية (منتج) — إنشاء بلا وحدة ثانية افتراضيًا وإنشاؤها يتطلب المفتاح والزوج متطابق",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_product_second_unit.py",
+   "note": "المتوقع: حراس كاملة",
+   "sort_order": 3500
+  },
+  {
+   "id": "AB-T-TRANS-006",
+   "module": "TRANS",
+   "title": "الوحدة الثانية (منتج) — تعديل الوحدة محكوم بالمفتاح ومدمج وللمالك فقط والقراءة تعيد الحقول",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_product_second_unit.py",
+   "note": "المتوقع: سلوك دقيق",
+   "sort_order": 3510
+  },
+  {
+   "id": "AB-T-TRANS-007",
+   "module": "TRANS",
+   "title": "الوحدة الثانية (فاتورة) — سطر وحدة ثانية يُسعّر ويخصم بالوحدات الأساسية",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_invoice_second_unit.py",
+   "note": "المتوقع: خصم أساسي صحيح",
+   "sort_order": 3520
+  },
+  {
+   "id": "AB-T-TRANS-008",
+   "module": "TRANS",
+   "title": "الوحدة الثانية (فاتورة) — بيع وحدة ثانية مرفوض والمفتاح مطفأ ووحدة مجهولة/يدوية مرفوضة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_invoice_second_unit.py",
+   "note": "المتوقع: رفض",
+   "sort_order": 3530
+  },
+  {
+   "id": "AB-T-TRANS-009",
+   "module": "TRANS",
+   "title": "الوحدة الثانية (فاتورة) — الإصدار يفحص المخزون بالوحدات الأساسية والمرتجع يحوّل بمعامل السطر",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_invoice_second_unit.py",
+   "note": "المتوقع: تحويلات دقيقة",
+   "sort_order": 3540
+  },
+  {
+   "id": "AB-T-TRANS-010",
+   "module": "TRANS",
+   "title": "الوحدة الثانية (فاتورة) — تغيير المعامل لا يعيد كتابة السطور القديمة والتكرار/الاستبدال يحمل الوحدة المباعة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_invoice_second_unit.py",
+   "note": "المتوقع: لقطات ثابتة",
+   "sort_order": 3550
+  },
+  {
+   "id": "AB-T-TRANS-011",
+   "module": "TRANS",
+   "title": "وسم السائق — إنشاء افتراضي غير سائق والوسم يتطلب المفتاح",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_employee_driver_flag.py",
+   "note": "المتوقع: حراس المفتاح",
+   "sort_order": 3560
+  },
+  {
+   "id": "AB-T-TRANS-012",
+   "module": "TRANS",
+   "title": "وسم السائق — المسمى الوظيفي وحده لا يلحق سائقًا أبدًا والمطفأ يحفظ الوسم المخزن",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_employee_driver_flag.py",
+   "note": "المتوقع: لا إلحاق ضمني وحفظ كامل",
+   "sort_order": 3570
+  },
+  {
+   "id": "AB-T-TRANS-013",
+   "module": "TRANS",
+   "title": "وسم السائق — الموظف لا يعيّن الوسم وnull مرفوض",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_employee_driver_flag.py",
+   "note": "المتوقع: رفض",
+   "sort_order": 3580
+  },
+  {
+   "id": "AB-T-TRANS-014",
+   "module": "TRANS",
+   "title": "أساس الأجر — افتراضي شهري وبالتوصيلة يتطلب المفتاح والتعديل محكوم",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_employee_wage_basis.py",
+   "note": "المتوقع: حراس كاملة",
+   "sort_order": 3590
+  },
+  {
+   "id": "AB-T-TRANS-015",
+   "module": "TRANS",
+   "title": "أساس الأجر — حساب بالتوصيلة يتطلب توصيلات وأجرًا وحساب اليومية بقسّام الشركة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_employee_wage_basis.py",
+   "note": "المتوقع: حسابات دقيقة",
+   "sort_order": 3600
+  },
+  {
+   "id": "AB-T-TRANS-016",
+   "module": "TRANS",
+   "title": "أساس الأجر — الشهري ثابت ويرفض الوحدات وفترة مغلقة لا تتغير أبدًا ورقم أجر التوصيلة خامل والمفتاح مطفأ",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_employee_wage_basis.py",
+   "note": "المتوقع: ثبات كامل",
+   "sort_order": 3610
+  },
+  {
+   "id": "AB-T-TRANS-017",
+   "module": "TRANS",
+   "title": "كتلة النقل (فاتورة) — الكتلة مرفوضة والمفتاح مطفأ وتتحقق من الزوج والسائق",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_invoice_transport_block.py",
+   "note": "المتوقع: حراس كاملة",
+   "sort_order": 3620
+  },
+  {
+   "id": "AB-T-TRANS-018",
+   "module": "TRANS",
+   "title": "كتلة النقل (فاتورة) — الإصدار يرفع مقترحًا بلقطة أجر والتأكيد ينشئ مسودة راتب",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_invoice_transport_block.py",
+   "note": "المتوقع: مقترح ثم مسودة راتب عادية",
+   "sort_order": 3630
+  },
+  {
+   "id": "AB-T-TRANS-019",
+   "module": "TRANS",
+   "title": "كتلة النقل (فاتورة) — تأكيد بفترة صريحة وتعارض فترة وتغير الأساس يحظر التأكيد",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_invoice_transport_block.py",
+   "note": "المتوقع: حراس دقيقة",
+   "sort_order": 3640
+  },
+  {
+   "id": "AB-T-TRANS-020",
+   "module": "TRANS",
+   "title": "كتلة النقل (فاتورة) — تجاهل المقترح وإلغاء الفاتورة يلغي المقترح والراتب المؤكد يبقى",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_invoice_transport_block.py",
+   "note": "المتوقع: سلوك دقيق",
+   "sort_order": 3650
+  },
+  {
+   "id": "AB-T-TRANS-021",
+   "module": "TRANS",
+   "title": "كتلة النقل (فاتورة) — سرية الأجر عن الموظف والإطفاء بعد الاستخدام يحفظ البيانات والقائمة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_invoice_transport_block.py",
+   "note": "المتوقع: لا تسريب وحفظ كامل",
+   "sort_order": 3660
+  },
+  {
+   "id": "AB-T-TRANS-022",
+   "module": "TRANS",
+   "title": "كتلة النقل (فاتورة) — التكرار لا يحمل الكتلة واستبدال المسودة يضبط ويمسح",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_invoice_transport_block.py",
+   "note": "المتوقع: سلوك دقيق",
+   "sort_order": 3670
+  },
+  {
+   "id": "AB-T-TRANS-023",
+   "module": "TRANS",
+   "title": "جدول التوصيلات — جدول توصيلات السائق: أثر مالي وحالات ومسودات وحراس",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_driver_trips_table.py",
+   "note": "المتوقع: صفوف صحيحة بمالها",
+   "sort_order": 3680
+  },
+  {
+   "id": "AB-T-TRANS-024",
+   "module": "TRANS",
+   "title": "قبول النقل — دورة كاملة استخدام ← إطفاء ← تشغيل (acceptance)",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_transport_acceptance_cycle.py",
+   "note": "المتوقع: الإطفاء يخفي ولا يمحو والتشغيل يعيد كل شيء",
+   "sort_order": 3690
+  },
+  {
+   "id": "AB-T-TRANS-025",
+   "module": "TRANS",
+   "title": "واجهة النقل — لوحة الإعدادات تعرض قسم النقل (مالك فقط) والمفاتيح متفق عليها أمامي/خلفي",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/assistant-transport.spec.ts",
+   "note": "المتوقع: قسم كامل متطابق",
+   "sort_order": 3700
+  },
+  {
+   "id": "AB-T-TRANS-026",
+   "module": "TRANS",
+   "title": "واجهة النقل — نموذج الموظف يحمل خانة السائق وأساس الأجر والتوصيلة فقط والمفتاح يعمل",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/employee-driver-tag.spec.ts + employee-wage-basis.spec.ts",
+   "note": "المتوقع: حقول مشروطة صحيحة",
+   "sort_order": 3710
+  },
+  {
+   "id": "AB-T-TRANS-027",
+   "module": "TRANS",
+   "title": "واجهة النقل — جدول التوصيلات محكوم بالمفتاح وبسائق موسوم ويعرض الأثر المالي",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/driver-trips-table.spec.ts",
+   "note": "المتوقع: جدول صحيح",
+   "sort_order": 3720
+  },
+  {
+   "id": "AB-T-TRANS-028",
+   "module": "TRANS",
+   "title": "واجهة النقل — محرر الفاتورة/المنتج يعرض الوحدة الثانية وكتلة النقل فقط والمفتاح يعمل",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/product-second-unit.spec.ts + invoice-second-unit.spec.ts + invoice-transport-block.spec.ts",
+   "note": "المتوقع: حقول مشروطة",
+   "sort_order": 3730
+  },
+  {
+   "id": "AB-T-TRANS-029",
+   "module": "TRANS",
+   "title": "واجهة النقل — دفع الراتب الجزئي وواجهته متاحة بلا نقل (قلب رواتب لا بوابة نقل)",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/payroll-partial-payment.spec.ts",
+   "note": "المتوقع: يعمل طبيعيًا",
+   "sort_order": 3740
+  },
+  {
+   "id": "AB-T-PLAT-001",
+   "module": "PLAT",
+   "title": "إدارة المنصة — رفض افتراضي بلا قائمة سماح ومالك/موظف مساحة لا يتصاعدان",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_platform_admin_api.py",
+   "note": "المتوقع: رفض شامل",
+   "sort_order": 3750
+  },
+  {
+   "id": "AB-T-PLAT-002",
+   "module": "PLAT",
+   "title": "إدارة المنصة — متحقق هوية غير مهيأ يفشل مغلقًا",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_platform_admin_api.py",
+   "note": "المتوقع: رفض",
+   "sort_order": 3760
+  },
+  {
+   "id": "AB-T-PLAT-003",
+   "module": "PLAT",
+   "title": "إدارة المنصة — نظرة عامة بعدّات حقيقية ومجاميع عملات منفصلة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_platform_admin_api.py",
+   "note": "المتوقع: أرقام حقيقية",
+   "sort_order": 3770
+  },
+  {
+   "id": "AB-T-PLAT-004",
+   "module": "PLAT",
+   "title": "إدارة المنصة — بحث الأنشطة وحالتها وترقيمها محدودة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_platform_admin_api.py",
+   "note": "المتوقع: حدود مطبقة",
+   "sort_order": 3780
+  },
+  {
+   "id": "AB-T-PLAT-005",
+   "module": "PLAT",
+   "title": "إدارة المنصة — تفاصيل نشاط تعرض عضوياته المطلوبة فقط",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_platform_admin_api.py",
+   "note": "المتوقع: لا تسرب عضويات أخرى",
+   "sort_order": 3790
+  },
+  {
+   "id": "AB-T-PLAT-006",
+   "module": "PLAT",
+   "title": "إدارة المنصة — تغيير الحالة يتطلب سببًا ويضيف حدث تدقيق",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_platform_admin_api.py",
+   "note": "المتوقع: رفض ثم نجاح موثق",
+   "sort_order": 3800
+  },
+  {
+   "id": "AB-T-PLAT-007",
+   "module": "PLAT",
+   "title": "إدارة المنصة — تدقيق المنصة قراءة فقط بفلتر أفعال وحالة نظام آمنة الميتاداتا",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_platform_admin_api.py",
+   "note": "المتوقع: سلوك دقيق بلا تسريب أخطاء قاعدة",
+   "sort_order": 3810
+  },
+  {
+   "id": "AB-T-PLAT-008",
+   "module": "PLAT",
+   "title": "إدارة المنصة — رفض/نجاح إدارة يبث حدث أمن منظمًا محررًا",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_platform_admin_api.py",
+   "note": "المتوقع: أحداث منظمة بلا أسرار",
+   "sort_order": 3820
+  },
+  {
+   "id": "AB-T-PLAT-009",
+   "module": "PLAT",
+   "title": "إدارة المنصة — دليل مستخدمين بلا عضويات وبحث دقيق بـFirebase لا ترقيم",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_platform_admin_api.py",
+   "note": "المتوقع: نتائج دقيقة بالمؤشر",
+   "sort_order": 3830
+  },
+  {
+   "id": "AB-T-PLAT-010",
+   "module": "PLAT",
+   "title": "إدارة المنصة — الأدوار المفوضة: مدير مستخدمين يقرأ ولا يغيّر حالة ووحده المشرف الجذري يمنح",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_platform_admin_api.py",
+   "note": "المتوقع: مصفوفة دقيقة",
+   "sort_order": 3840
+  },
+  {
+   "id": "AB-T-PLAT-011",
+   "module": "PLAT",
+   "title": "إدارة المنصة — حساب Firebase معطّل لا يستلم أدوارًا ومنح بدور جذري مزيف مرفوض",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_platform_admin_api.py",
+   "note": "المتوقع: رفض",
+   "sort_order": 3850
+  },
+  {
+   "id": "AB-T-PLAT-012",
+   "module": "PLAT",
+   "title": "إدارة المنصة — منح دور لحساب مفقود 404 بلا حفظ وفشل دليل Firebase يفشل مغلقًا",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_platform_admin_api.py",
+   "note": "المتوقع: سلوك دقيق",
+   "sort_order": 3860
+  },
+  {
+   "id": "AB-T-PLAT-013",
+   "module": "PLAT",
+   "title": "إدارة المنصة — تصدير تدقيق CSV محيّد الصيغ ومحدود ويتطلب صلاحية",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_platform_admin_api.py",
+   "note": "المتوقع: ملف آمن أو رفض",
+   "sort_order": 3870
+  },
+  {
+   "id": "AB-T-PLAT-014",
+   "module": "PLAT",
+   "title": "إدارة المنصة — تغيير دور/حالة يرتد لو فشل كوميت التدقيق والمنح معًا وسحب دور غائب عدم-تكراري",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_platform_admin_api.py",
+   "note": "المتوقع: ارتداد كامل بلا تدقيق كاذب",
+   "sort_order": 3880
+  },
+  {
+   "id": "AB-T-PLAT-015",
+   "module": "PLAT",
+   "title": "تصدير المنصة — تصدير تدقيق محدود ومحرر ومسجل ويرفض غير الأدمن والمديات الفاسدة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_platform_admin_export.py",
+   "note": "المتوقع: سلوك دقيق",
+   "sort_order": 3890
+  },
+  {
+   "id": "AB-T-PLAT-016",
+   "module": "PLAT",
+   "title": "واجهة الإدارة — دليل مستخدمين عالمي منفصل عن العضويات والمنح بسسب وبلا إدارة ذاتية",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/platform-admin-user-management.spec.ts",
+   "note": "المتوقع: فصل كامل",
+   "sort_order": 3900
+  },
+  {
+   "id": "AB-T-PLAT-017",
+   "module": "PLAT",
+   "title": "واجهة الإدارة — جداول الإدارة بطاقات موسومة على الهاتف وإعلان تنقل SPA",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/platform-admin-user-management.spec.ts",
+   "note": "المتوقع: عرض سليم",
+   "sort_order": 3910
+  },
+  {
+   "id": "AB-T-PLAT-018",
+   "module": "PLAT",
+   "title": "واجهة الإدارة — رموز تصميم الإدارة عبر الأساس الدلالي المشترك وحالات إشعار محفوظة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/platform-admin-design-tokens.spec.ts",
+   "note": "المتوقع: تطابق",
+   "sort_order": 3920
+  },
+  {
+   "id": "AB-T-PLAT-019",
+   "module": "PLAT",
+   "title": "واجهة الإدارة — مساعدات الإدارة: سبب قصير مرفوض و3+ أحرف مقبول",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/platform-admin-helpers.spec.ts",
+   "note": "المتوقع: تحقق دقيق",
+   "sort_order": 3930
+  },
+  {
+   "id": "AB-T-AUD-001",
+   "module": "AUD",
+   "title": "شذوذ التدقيق — لا أحداث/أحداث روتينية = لا نتائج",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_audit_anomaly.py",
+   "note": "المتوقع: فراغ صحيح",
+   "sort_order": 3940
+  },
+  {
+   "id": "AB-T-AUD-002",
+   "module": "AUD",
+   "title": "شذوذ التدقيق — R1: دفقة تدميرية تُكشف والمتباعدة لا",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_audit_anomaly.py",
+   "note": "المتوقع: كشف دقيق",
+   "sort_order": 3950
+  },
+  {
+   "id": "AB-T-AUD-003",
+   "module": "AUD",
+   "title": "شذوذ التدقيق — R2: تصدير جماعي يُكشف",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_audit_anomaly.py",
+   "note": "المتوقع: كشف",
+   "sort_order": 3960
+  },
+  {
+   "id": "AB-T-AUD-004",
+   "module": "AUD",
+   "title": "شذوذ التدقيق — R3: خارج الساعات بمنطقة النشاط الزمنية والنهار ليس خارجًا",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_audit_anomaly.py",
+   "note": "المتوقع: تصنيف دقيق",
+   "sort_order": 3970
+  },
+  {
+   "id": "AB-T-AUD-005",
+   "module": "AUD",
+   "title": "شذوذ التدقيق — R4: فاعل واحد في 3 أنشطة وR5: دوّار إعدادات (9 ليست دوّارًا)",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_audit_anomaly.py",
+   "note": "المتوقع: كشف بالعتبات الصحيحة",
+   "sort_order": 3980
+  },
+  {
+   "id": "AB-T-AUD-006",
+   "module": "AUD",
+   "title": "أحداث الإعدادات — إنشاء/تحديث إعداد يكتب حدثًا بلا القيمة وحذف للمالك فقط",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_settings_audit_events.py",
+   "note": "المتوقع: أحداث بلا قيم سرية",
+   "sort_order": 3990
+  },
+  {
+   "id": "AB-T-AUD-007",
+   "module": "AUD",
+   "title": "أحداث الإعدادات — كتابات مرفوضة/ممنوعة لا تترك حدث تدقيق",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_settings_audit_events.py",
+   "note": "المتوقع: صفر أحداث",
+   "sort_order": 4000
+  },
+  {
+   "id": "AB-T-AUD-008",
+   "module": "AUD",
+   "title": "واجهة التدقيق — مساحة تدقيق مستقلة بحالة مقسمة من الأب وفلاتر محفوظة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/audit-events-workspace.component.spec.ts",
+   "note": "المتوقع: عرض كامل",
+   "sort_order": 4010
+  },
+  {
+   "id": "AB-T-AUD-009",
+   "module": "AUD",
+   "title": "واجهة التدقيق — تسميات الأفعال/الأهداف من القاموس والمجهول المستقبلي يبقى ظاهرًا",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/audit-labels.spec.ts",
+   "note": "المتوقع: لا إخفاء",
+   "sort_order": 4020
+  },
+  {
+   "id": "AB-T-AUD-010",
+   "module": "AUD",
+   "title": "سلامة البيانات (واجهة) — مراجعة السلامة للمالك وقراءة فقط وتُمسح عند تبديل المساحة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/data-integrity-ui.spec.ts",
+   "note": "المتوقع: سلوك دقيق",
+   "sort_order": 4030
+  },
+  {
+   "id": "AB-T-DATA-001",
+   "module": "DATA",
+   "title": "تبادل البيانات — استيراد عملاء يقبل حقول القائمة البيضاء فقط",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_data_exchange.py",
+   "note": "المتوقع: رفض الزائد",
+   "sort_order": 4040
+  },
+  {
+   "id": "AB-T-DATA-002",
+   "module": "DATA",
+   "title": "تبادل البيانات — استيراد يرفض أعمدة مجهولة/مكررة/مفقودة/زائدة وكيانًا غير مدعوم ومحتوى ضخمًا",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_data_exchange.py",
+   "note": "المتوقع: رفض شامل",
+   "sort_order": 4050
+  },
+  {
+   "id": "AB-T-DATA-003",
+   "module": "DATA",
+   "title": "تبادل البيانات — تصدير يقتبس CSV ويحيّد صيغ الجداول شامل المخفية بمسافات",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_data_exchange.py",
+   "note": "المتوقع: ملف آمن",
+   "sort_order": 4060
+  },
+  {
+   "id": "AB-T-DATA-004",
+   "module": "DATA",
+   "title": "حذف وتصدير النشاط (B3) — التصدير كامل وقابل للتحقق وموثق",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_business_deletion_export.py",
+   "note": "المتوقع: حزمة كاملة ببصمة تحقق",
+   "sort_order": 4070
+  },
+  {
+   "id": "AB-T-DATA-005",
+   "module": "DATA",
+   "title": "حذف وتصدير النشاط (B3) — التصدير للمالك فقط",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_business_deletion_export.py",
+   "note": "المتوقع: رفض",
+   "sort_order": 4080
+  },
+  {
+   "id": "AB-T-DATA-006",
+   "module": "DATA",
+   "title": "حذف وتصدير النشاط (B3) — حذف النشاط يحتاج الاسم الدقيق ويقطع الوصول",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_business_deletion_export.py",
+   "note": "المتوقع: رفض ثم قطع كامل",
+   "sort_order": 4090
+  },
+  {
+   "id": "AB-T-DATA-007",
+   "module": "DATA",
+   "title": "حذف وتصدير النشاط (B3) — حذف حساب مالك وحيد محظور وبوجود مالك ثانٍ يزيل كل شيء",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_business_deletion_export.py",
+   "note": "المتوقع: حظر أو إزالة كاملة",
+   "sort_order": 4100
+  },
+  {
+   "id": "AB-T-REC-001",
+   "module": "REC",
+   "title": "الجدولة المتكررة — عميل غير نشط (بتاريخ فواتير أو بدونه) يُرفض للجدولة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_recurring_schedule_customer_active.py + test_recurring_schedule_customer_state.py",
+   "note": "المتوقع: رفض",
+   "sort_order": 4110
+  },
+  {
+   "id": "AB-T-REC-002",
+   "module": "REC",
+   "title": "الجدولة المتكررة — عميل نشط يُقبل وعميل مجهول يُرفض",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_recurring_schedule_customer_active.py",
+   "note": "المتوقع: سلوك دقيق",
+   "sort_order": 4120
+  },
+  {
+   "id": "AB-T-REC-003",
+   "module": "REC",
+   "title": "الإشعارات — عدم تكرار الإشعارات وملخص منفصل العملات",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_operations.py + test_domain_models.py",
+   "note": "المتوقع: واحد لكل حدث ومجاميع منفصلة",
+   "sort_order": 4130
+  },
+  {
+   "id": "AB-T-REC-004",
+   "module": "REC",
+   "title": "الإشعارات — قراءات الإشعارات محصورة بالعضو ومعزولة بالمستأجر بلا أثر",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_extended_route_snapshot_matrix.py",
+   "note": "المتوقع: عزل كامل",
+   "sort_order": 4140
+  },
+  {
+   "id": "AB-T-REC-005",
+   "module": "REC",
+   "title": "واجهة المتكررة — نموذج يفتح عند الطلب وتحذير عامل الجدولة ظاهر دائمًا",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/recurring-ui.spec.ts",
+   "note": "المتوقع: تحذير واضح",
+   "sort_order": 4150
+  },
+  {
+   "id": "AB-T-UI-001",
+   "module": "UI",
+   "title": "الترجمة — قاموسا العربية والإنجليزية بنفس المفاتيح غير الفارغة وبدائل متطابقة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/localization.spec.ts",
+   "note": "المتوقع: تكافؤ كامل (مفاتيح بالمئات)",
+   "sort_order": 4160
+  },
+  {
+   "id": "AB-T-UI-002",
+   "module": "UI",
+   "title": "الترجمة — لا نص عربي مضمّن في مصادر الواجهة ولا مساعدات ثنائية قديمة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/localization.spec.ts",
+   "note": "المتوقع: صفر عربي خارج ar.json",
+   "sort_order": 4170
+  },
+  {
+   "id": "AB-T-UI-003",
+   "module": "UI",
+   "title": "الترجمة — كل مفتاح مستخدم فعليًا في مكوّن موجود في القاموسين",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/localization.spec.ts",
+   "note": "المتوقع: لا مفتاح مفقود",
+   "sort_order": 4180
+  },
+  {
+   "id": "AB-T-UI-004",
+   "module": "UI",
+   "title": "نظام التصميم — رموز دلالية معرّفة مرة واحدة وتباين WCAG AA للنصوص والتركيز 3:1",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/design-tokens.spec.ts + accessibility-colors.spec.ts",
+   "note": "المتوقع: امتثال AA",
+   "sort_order": 4190
+  },
+  {
+   "id": "AB-T-UI-005",
+   "module": "UI",
+   "title": "نظام التصميم — اتجاه بصري نهائي كامل وهدف لمس 44px وحركة مخفضة محترمة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/design-system.spec.ts",
+   "note": "المتوقع: سلوك مطابق",
+   "sort_order": 4200
+  },
+  {
+   "id": "AB-T-UI-006",
+   "module": "UI",
+   "title": "مكونات مشتركة — حقل بحث وبار فلترة وشريط تاريخ وجدول سجلات وأيقونات وهياكل — عقود موحدة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/aba-search-field.spec.ts + aba-filter-bar.spec.ts + aba-date-range.spec.ts + aba-record-table.spec.ts + aba-icon.spec.ts + aba-skeleton.spec.ts",
+   "note": "المتوقع: عقود دقيقة لكل مكوّن",
+   "sort_order": 4210
+  },
+  {
+   "id": "AB-T-UI-007",
+   "module": "UI",
+   "title": "مؤشر التحميل — عدّاد تحميل: تزامن وإلغاء وإعادة وتحرير عند الخطأ/المغادرة ولا سالب أبدًا",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/aba-loading-logo.spec.ts + loading-counter-overlap.spec.ts",
+   "note": "المتوقع: سلوك دقيق",
+   "sort_order": 4220
+  },
+  {
+   "id": "AB-T-UI-008",
+   "module": "UI",
+   "title": "مؤشر التحميل — التحميل العام طبقة وسطية والشعار يتحرك بتوقيت النموذج والحركة المخفضة ثابتة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/aba-loading-logo.spec.ts",
+   "note": "المتوقع: سلوك مطابق",
+   "sort_order": 4230
+  },
+  {
+   "id": "AB-T-UI-009",
+   "module": "UI",
+   "title": "حوار التأكيد — حوار تأكيد مشترك: دلالات ميسّرة وإدارة تركيز وأفعال صريحة قابلة للإلغاء",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/confirmation-dialog.spec.ts",
+   "note": "المتوقع: سلوك ميسّر كامل",
+   "sort_order": 4240
+  },
+  {
+   "id": "AB-T-UI-010",
+   "module": "UI",
+   "title": "رأس الهاتف — رأس هاتف: قائمة حساب بلوحة مفاتيح وEscape يعيد التركيز وأهداف 44px",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/mobile-app-header.spec.ts + aba-mobile-app-header-accessibility.spec.ts",
+   "note": "المتوقع: سلوك ميسّر",
+   "sort_order": 4250
+  },
+  {
+   "id": "AB-T-UI-011",
+   "module": "UI",
+   "title": "تنقل الهاتف — شريط سفلي 4 خانات والإدارة في «المزيد» وتسميات أيقونة فقط تحت 220px",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/mobile-navigation.spec.ts",
+   "note": "المتوقع: لا قص عند 200% زوم",
+   "sort_order": 4260
+  },
+  {
+   "id": "AB-T-UI-012",
+   "module": "UI",
+   "title": "CSS — أوراق الأنماط صالحة بلا var() بذيول سداسية فاسدة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/css-validity.spec.ts",
+   "note": "المتوقع: نظافة كاملة",
+   "sort_order": 4270
+  },
+  {
+   "id": "AB-T-UI-013",
+   "module": "UI",
+   "title": "CSS — حزمة CSS العامة لا تُسلّم أبدًا بنمط media-print onload في الإنتاج",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/global-css-delivery.spec.ts",
+   "note": "المتوقع: لا نمط محظور",
+   "sort_order": 4280
+  },
+  {
+   "id": "AB-T-UI-014",
+   "module": "UI",
+   "title": "حقول النماذج — قواعد حقول موحدة: ارتفاع 44px ونصف قطر 11px واستثناءات موثقة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/form-fields.spec.ts",
+   "note": "المتوقع: توحيد كامل",
+   "sort_order": 4290
+  },
+  {
+   "id": "AB-T-UI-015",
+   "module": "UI",
+   "title": "استيراد بمهلة (واجهة) — مهلة استيراد تعرض رسالة «نتيجة غير مؤكدة» وتحدّث القائمة ولا تعيد الإرسال الأعمى",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/app.component-import-timeout.spec.ts",
+   "note": "المتوقع: رسالة صادقة وتحديث",
+   "sort_order": 4300
+  },
+  {
+   "id": "AB-T-UI-016",
+   "module": "UI",
+   "title": "أخطاء API (واجهة) — رفض التحقق/التفويض = لا-كتابة قاطع والتعارضات تبقى غير مؤكدة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/api-request-error.spec.ts",
+   "note": "المتوقع: سلوك دقيق",
+   "sort_order": 4310
+  },
+  {
+   "id": "AB-T-UI-017",
+   "module": "UI",
+   "title": "نقل API (واجهة) — طلبات Blob/CSV تجهض عند 15 ثانية بلا تعليق أبدي",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/api.service-transport.spec.ts",
+   "note": "المتوقع: إجهاض نظيف",
+   "sort_order": 4320
+  },
+  {
+   "id": "AB-T-LEDG-001",
+   "module": "LEDG",
+   "title": "دفتر الأستاذ — خريطة الترحيل: إصدار فاتورة ← مدين ذمم / دائن إيراد مبيعات (4000)",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "مسودة سياسة الترحيل المعتمدة داخليًا 2026-11-27 — c1-posting-policy.md (تنفيذ C1 محظور قبل اعتماد المراجعة)",
+   "note": "المتوقع: قيد متوازن في الدفتر الموازي",
+   "sort_order": 4330
+  },
+  {
+   "id": "AB-T-LEDG-002",
+   "module": "LEDG",
+   "title": "دفتر الأستاذ — ترحيل دفعة مسجلة شامل الباقي غير المخصص لحساب 1150",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "c1-posting-policy.md",
+   "note": "المتوقع: الباقي في 1150 لا يضيع",
+   "sort_order": 4340
+  },
+  {
+   "id": "AB-T-LEDG-003",
+   "module": "LEDG",
+   "title": "دفتر الأستاذ — تخصيص لاحق لدفعة: نقل من 1150 للذمم",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "c1-posting-policy.md",
+   "note": "المتوقع: قيد نقل متوازن",
+   "sort_order": 4350
+  },
+  {
+   "id": "AB-T-LEDG-004",
+   "module": "LEDG",
+   "title": "دفتر الأستاذ — إشعار دائن معتمد ← قيد بحساب 4100 مقابل الإيراد",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "c1-posting-policy.md",
+   "note": "المتوقع: قيد صحيح",
+   "sort_order": 4360
+  },
+  {
+   "id": "AB-T-LEDG-005",
+   "module": "LEDG",
+   "title": "دفتر الأستاذ — إلغاء فاتورة = قيد عكسي مرتبط لا حذف صامت",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "c1-posting-policy.md",
+   "note": "المتوقع: عكس مرتبط قابل للتتبع",
+   "sort_order": 4370
+  },
+  {
+   "id": "AB-T-LEDG-006",
+   "module": "LEDG",
+   "title": "دفتر الأستاذ — ثوابت الترحيل الثمانية: توازن كل قيد وعدم كتابة فوق المحفوظ وعدم تخمين الإرث",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "c1-posting-policy.md + c1-self-review.md (8/8 في المراجعة الذاتية الورقية)",
+   "note": "المتوقع: 8/8 محققة",
+   "sort_order": 4380
+  },
+  {
+   "id": "AB-T-LEDG-007",
+   "module": "LEDG",
+   "title": "دفتر الأستاذ — ميزان مراجعة لكل عملة على حدة بلا خلط ولا تحويل FX",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "قرار مدير 2026-11-27 (قرار 5) — c1-chart-of-accounts.md",
+   "note": "المتوقع: ميزانات منفصلة متوازنة",
+   "sort_order": 4390
+  },
+  {
+   "id": "AB-T-LEDG-008",
+   "module": "LEDG",
+   "title": "دفتر الأستاذ — العلم مطفأ: محاولة ترحيل لا تكتب شيئًا (تحقق ما قبل أي تفعيل)",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "خطة القطع c1-cutover-plan.md خطوات 2-3 (الشريحة الأولى بعد الاعتماد)",
+   "note": "المتوقع: صفر قيود",
+   "sort_order": 4400
+  },
+  {
+   "id": "AB-T-LEDG-009",
+   "module": "LEDG",
+   "title": "دفتر الأستاذ — ترحيل المصروفات معطّل في القالب (5000 موجود والترحيل محظور)",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "c1-chart-of-accounts.md — فجوة Expense بلا حالة دفع موثقة في ACCOUNTING_INTEGRITY_AUDIT.md",
+   "note": "المتوقع: رفض صريح",
+   "sort_order": 4410
+  },
+  {
+   "id": "AB-T-LEDG-010",
+   "module": "LEDG",
+   "title": "دفتر الأستاذ — تقرير تشغيل تجريبي (dry-run): قيود متوقعة ومجاميع ميزان لكل عملة بلا ترحيل فعلي",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "c1-cutover-plan.md خطوات 4+6",
+   "note": "المتوقع: تقرير متصالح مع المصدر",
+   "sort_order": 4420
+  },
+  {
+   "id": "AB-T-LEDG-011",
+   "module": "LEDG",
+   "title": "دفتر الأستاذ — أي فرق غير مفسّر في المطابقة يوقف التقدم",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "c1-cutover-plan.md خطوة 7",
+   "note": "المتوقع: توقف موثق لا تجاوز",
+   "sort_order": 4430
+  },
+  {
+   "id": "AB-T-LEDG-012",
+   "module": "LEDG",
+   "title": "دفتر الأستاذ — التراجع = إطفاء العلم فقط بلا هجرة عكسية مدمرة",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "c1-cutover-plan.md — خطة التراجع",
+   "note": "المتوقع: العلم OFF والبيانات كما هي",
+   "sort_order": 4440
+  },
+  {
+   "id": "AB-T-GUARD-001",
+   "module": "GUARD",
+   "title": "حراس التأكيد — حذف حساب/نشاط (B3): الحارس يرفض NULL/فراغ صراحة قبل المقارنة — لا coalesce ل''",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "تدقيق إجراءات التدمير — جولات تفكير 88/91/92 (درس مستر #71 ونونو verify_pickup_code) — التدقيق نفسه لم يُنفذ بعد",
+   "note": "المتوقع: رفض قاطع (لا تجاوز صامت)",
+   "sort_order": 4450
+  },
+  {
+   "id": "AB-T-GUARD-002",
+   "module": "GUARD",
+   "title": "حراس التأكيد — إلغاء فاتورة: تأكيد/سبب فارغ أو NULL لا يتجاوز الحارس",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "تدقيق حراس التأكيد — جولات 88/91",
+   "note": "المتوقع: رفض",
+   "sort_order": 4460
+  },
+  {
+   "id": "AB-T-GUARD-003",
+   "module": "GUARD",
+   "title": "حراس التأكيد — إصدار إشعار دائن: حارس السبب يرفض NULL صراحة (الحالي يغطي الفارغ/المفقود)",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "تدقيق حراس التأكيد — جولات 88/91 (التغطية الحالية: test_credit_note_reason_required.py للفارغ/المفقود)",
+   "note": "المتوقع: رفض",
+   "sort_order": 4470
+  },
+  {
+   "id": "AB-T-GUARD-004",
+   "module": "GUARD",
+   "title": "حراس التأكيد — عكس/إبطال راتب: حارس التأكيد ضد NULL/فراغ",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "تدقيق حراس التأكيد — جولات 88/91",
+   "note": "المتوقع: رفض",
+   "sort_order": 4480
+  },
+  {
+   "id": "AB-T-GUARD-005",
+   "module": "GUARD",
+   "title": "حراس التأكيد — عمليات جماعية (C8): تأكيد الدفعة ضد NULL/فراغ قبل أي تنفيذ جزئي",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "تدقيق حراس التأكيد — جولات 88/91",
+   "note": "المتوقع: رفض قبل أي أثر",
+   "sort_order": 4490
+  },
+  {
+   "id": "AB-T-GUARD-006",
+   "module": "GUARD",
+   "title": "حراس التأكيد — حذف مساحة/نشاط من الواجهة: مصفوفة NULL/فراغ/خطأ/صحيح لكل إجراء تدميري",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "تدقيق حراس التأكيد — جولات 88/91/92 (أولوية أولى: حذف B3)",
+   "note": "المتوقع: الصحيح فقط يمر",
+   "sort_order": 4500
+  },
+  {
+   "id": "AB-T-SYS-001",
+   "module": "SYS",
+   "title": "الصحة — نقطة الصحة تبلغ عن حيوية العملية ومعرّف طلب مولّد خادميًا",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_main.py + test_api.py",
+   "note": "المتوقع: 200 + request id",
+   "sort_order": 4510
+  },
+  {
+   "id": "AB-T-SYS-002",
+   "module": "SYS",
+   "title": "الصحة — سياسة CORS تشمل مسار PUT الإعدادات",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_main.py",
+   "note": "المتوقع: طريقة مسموحة",
+   "sort_order": 4520
+  },
+  {
+   "id": "AB-T-SYS-003",
+   "module": "SYS",
+   "title": "نهايات بلا قاعدة — نقاط النشاط تفشل مغلقة بلا قاعدة بيانات أو هوية موثقة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_api.py",
+   "note": "المتوقع: رفض آمن",
+   "sort_order": 4530
+  },
+  {
+   "id": "AB-T-SYS-004",
+   "module": "SYS",
+   "title": "توثيق API — التوثيق مفعّل محليًا ومعطّل 404 في البيئات المنشورة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_api_docs_gating.py",
+   "note": "المتوقع: سلوك دقيق",
+   "sort_order": 4540
+  },
+  {
+   "id": "AB-T-SYS-005",
+   "module": "SYS",
+   "title": "المهاجرات — سكربت تطبيق المهاجرات يرفض غياب DATABASE_URL أو رابط غير PostgreSQL",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_apply_migrations_script.py",
+   "note": "المتوقع: رفض قبل أي تطبيق",
+   "sort_order": 4550
+  },
+  {
+   "id": "AB-T-SYS-006",
+   "module": "SYS",
+   "title": "حد المعدل — نافذة ثابتة تسمح حتى الحد ثم تحظر حتى الانقلاب وإنشاء النشاط محدود بالدقيقة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_rate_limiting.py",
+   "note": "المتوقع: حظر مؤقت دقيق",
+   "sort_order": 4560
+  },
+  {
+   "id": "AB-T-SYS-007",
+   "module": "SYS",
+   "title": "المراقبة — Sentry مطفأ بلا DSN أو بفراغ ويهيأ بلا PII افتراضي وبيئة ترتد لمحلي",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_monitoring.py + sentry-monitoring.spec.ts",
+   "note": "المتوقع: سلوك آمن",
+   "sort_order": 4570
+  },
+  {
+   "id": "AB-T-SYS-008",
+   "module": "SYS",
+   "title": "إعداد التشغيل (واجهة) — إعداد تشغيل كامل صالح يُقبل والفاسد يُرفض بلا صدى قيم غير موثقة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/runtime-config.spec.ts",
+   "note": "المتوقع: تطبيع/رفض دقيق",
+   "sort_order": 4580
+  },
+  {
+   "id": "AB-T-SYS-009",
+   "module": "SYS",
+   "title": "إعداد المعاينة (واجهة) — بنايات المعاينة ترفض تجاوزات جزئية وتقبل HTTPS كاملة صريحة فقط",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/preview-runtime-config.spec.ts",
+   "note": "المتوقع: سلوك دقيق",
+   "sort_order": 4590
+  },
+  {
+   "id": "AB-T-SYS-010",
+   "module": "SYS",
+   "title": "عامل الخدمة (واجهة) — تخزين قشرة التطبيق قبل التفعيل وتفعيل ناقص لا يحدث وفشل تحديث يحفظ السابق",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/service-worker-cache.spec.ts",
+   "note": "المتوقع: سلوك دقيق",
+   "sort_order": 4600
+  },
+  {
+   "id": "AB-T-SYS-011",
+   "module": "SYS",
+   "title": "عامل الخدمة (واجهة) — ترجمة مخزنة عند الخطأ/الانقطاع وإشعار تحديث PWA صريح بلا تفعيل صامت",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/service-worker-cache.spec.ts + sw-update-3a650.spec.ts + app.component-template-safety.spec.ts",
+   "note": "المتوقع: سلوك دقيق",
+   "sort_order": 4610
+  },
+  {
+   "id": "AB-T-SYS-012",
+   "module": "SYS",
+   "title": "دليل الإصدار — كتالوج فيتشرز فريد الأقسام وثنائي وتاريخ إصدارات دلالي أحدث-أولًا",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/release-guide.spec.ts",
+   "note": "المتوقع: اتساق كامل",
+   "sort_order": 4620
+  },
+  {
+   "id": "AB-T-SYS-013",
+   "module": "SYS",
+   "title": "دليل الإصدار — بيانات الإصدار الأمامية والخلفية متسقة حسب نطاق الإصدار",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "frontend/src/app/release-guide.spec.ts",
+   "note": "المتوقع: محاذاة",
+   "sort_order": 4630
+  },
+  {
+   "id": "AB-T-SYS-014",
+   "module": "SYS",
+   "title": "سطر الإصدار — سطر «الإصدار X — نُشر [وقت]» من بيانات البناء في القشرة والسبلاش وقائمة المزيد",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "PR #485 (دمج ef3aaa7) + فحص 375px الموثق لدفعات C4/Shouna/Clean Code — قاعدة مالك 2026-11-25",
+   "note": "المتوقع: سطر واحد محسوب لا يدوي",
+   "sort_order": 4640
+  },
+  {
+   "id": "AB-T-SYS-015",
+   "module": "SYS",
+   "title": "تسجيل المسارات الموسعة — كل مسار GET موسّع مسجل مرة واحدة بالضبط",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_extended_api_route_registration.py",
+   "note": "المتوقع: لا تكرار",
+   "sort_order": 4650
+  },
+  {
+   "id": "AB-T-SYS-016",
+   "module": "SYS",
+   "title": "لقطات المسارات الموسعة — مصفوفات غير العضو/الموظف تحفظ كل صفوف النشاط لكل طلب",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_extended_route_snapshot_matrix.py",
+   "note": "المتوقع: حفظ كامل",
+   "sort_order": 4660
+  },
+  {
+   "id": "AB-T-GATE-001",
+   "module": "GATE",
+   "title": "قبول دائم — سيناريوهات القبول الدائمة قبل أي نشر: الدخول + إنشاء نشاط + فاتورة من الإنشاء للإصدار + دفعة + مرتجع",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "docs/ACCEPTANCE_MATRIX_402.md + REFERENCE-TESTING قسم 3 — تُنفذ عند كل دفعة نشر مجمعة",
+   "note": "المتوقع: كلها خضراء",
+   "sort_order": 4670
+  },
+  {
+   "id": "AB-T-GATE-002",
+   "module": "GATE",
+   "title": "بوابة 375px — فحص 375px موثق باللقطات لكل دفعة واجهة (UI3 + Shouna + Clean Code + C4)",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "aiba-phase2-plan/{ui3,shouna,clean-code,c4}-batch-*/ لقطات 375px",
+   "note": "المتوقع: لقطات موثقة في مجلد كل دفعة",
+   "sort_order": 4680
+  },
+  {
+   "id": "AB-T-GATE-003",
+   "module": "GATE",
+   "title": "دخان الإنتاج — فحص حي بعد النشر: /version + /health + /readyz + حزمة الويب وسطر الإصدار المرئي",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "تقارير دفعتي الاستثناء 2026-11-26 و2026-11-27 على 3A-392",
+   "note": "المتوقع: إصدار وبناء متوقعان ظاهرين",
+   "sort_order": 4690
+  },
+  {
+   "id": "AB-T-GATE-004",
+   "module": "GATE",
+   "title": "تدريب النسخ الاحتياطي (A2) — تدريب نسخ/استعادة/ارتداد موثق",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "docs/BACKUP_RESTORE_DRILL.md + docs/BACKUP_RESTORE.md (الإنتاجي عند المدير)",
+   "note": "المتوقع: استعادة ناجحة موثقة",
+   "sort_order": 4700
+  },
+  {
+   "id": "AB-T-GATE-005",
+   "module": "GATE",
+   "title": "اختبار اختراق (B2) — جولة اختبار اختراق موثقة 2026-11-24",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "docs/PENTEST_ROUND_2026-11-24.md + docs/PENTEST_PROGRAM.md",
+   "note": "المتوقع: تقرير بلا حرج مفتوح",
+   "sort_order": 4710
+  },
+  {
+   "id": "AB-T-GATE-006",
+   "module": "GATE",
+   "title": "تدقيق إتاحة — تدقيق إتاحة 2026-11-22: دخول/تسجيل بالعربية والإنجليزية على سطح و640px بلا مخالفات axe",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "docs/ACCESSIBILITY_AUDIT_2026-11-22.md",
+   "note": "المتوقع: صفر مخالفات",
+   "sort_order": 4720
+  },
+  {
+   "id": "AB-T-GATE-007",
+   "module": "GATE",
+   "title": "فحوص A4 المؤرخة — فحوص نشر Vercel الأصلية (native deployment checks) — مستحقة 30 نوفمبر",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "A4 في خطة فيز 2 — الموعد العملي صباح 29 نوفمبر (قرار مدير: استثناء تحقق مبكر أو قبول مخاطرة)",
+   "note": "المتوقع: فحوص ظاهرة على النشرات",
+   "sort_order": 4730
+  },
+  {
+   "id": "AB-T-GATE-008",
+   "module": "GATE",
+   "title": "فحوص A4 المؤرخة — حارس تأكيد Claude Code (التحقق من سلوك التأكيد قبل الأوامر الحساسة)",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "A4 — خطة فيز 2",
+   "note": "المتوقع: سلوك موثق",
+   "sort_order": 4740
+  },
+  {
+   "id": "AB-T-GATE-009",
+   "module": "GATE",
+   "title": "فحوص A4 المؤرخة — جاهزية ريبو بأسلوب ScBee (فحص استعداد شامل)",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "A4 — خطة فيز 2",
+   "note": "المتوقع: تقرير جاهزية",
+   "sort_order": 4750
+  },
+  {
+   "id": "AB-T-GATE-010",
+   "module": "GATE",
+   "title": "بوابة خروج فيز 2 — قائمة البوابة الثمانية قبل أي إقفال: حزمة مرجع محدثة + كود نظيف + سطر إصدار + 375px + لا خطأ خام لنائم + صلاحيات لكل نقطة جديدة + لا أسرار + حزمة صلاحيات خضراء على نفس SHA",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "أمر مالك 2026-11-27 عبر بوس — مطبقة في مراجعات C4 (PR #504)",
+   "note": "المتوقع: 8/8 أو رفض",
+   "sort_order": 4760
+  },
+  {
+   "id": "AB-T-GATE-011",
+   "module": "GATE",
+   "title": "فيتشر نائم — أي فيتشر غير حي يعرض «قريبًا»/رسالة مهذبة — صفر خطأ خام (بوابة QA)",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "دفعة الأسطح النائمة 3A-906 (PR #498) + assistant-whatsapp.spec.ts — قاعدة مالك 2026-11-26",
+   "note": "المتوقع: حالة مصممة فقط",
+   "sort_order": 4770
+  },
+  {
+   "id": "AB-T-GAP-001",
+   "module": "GAP",
+   "title": "C6 (T47) — نطاق اختبار C6 غير محدد حتى حسم قرار قناة الإرسال (نقطة قرار 9 في الخطة)",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "3A-256 Backlog — بوابة: قرار قناة الإرسال عند المدير",
+   "note": "المتوقع: كتالوج C6 يُكتب مع بند تنفيذه",
+   "sort_order": 4780
+  },
+  {
+   "id": "AB-T-GAP-002",
+   "module": "GAP",
+   "title": "C7 (T48) — نطاق اختبار C7 غير محدد حتى سياسات المالك + T51 (3A-260)",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "3A-257 Backlog — بوابة: سياسات مالك + اعتماد T51",
+   "note": "المتوقع: كتالوج C7 يُكتب مع بند تنفيذه",
+   "sort_order": 4790
+  },
+  {
+   "id": "AB-T-GAP-003",
+   "module": "GAP",
+   "title": "عدّ فيز 2 — طيّ دفعات 3A-919/920/921 في عدّ فيز 2 المنسّق (17/35 ← 20/35) قرار عدّ عند المدير لا حالة اختبار",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "مقترح جولة 85/4 — بانتظار قرار المدير",
+   "note": "المتوقع: العدّ يُحدّث في الخطة المنشورة",
+   "sort_order": 4800
+  }
+ ],
+ "runs": [
+  {
+   "id": "AB-RUN-GATES-20261128",
+   "label": "البوابات اليدوية الموثقة — قبول دائم + 375px + دخان إنتاج + نسخ احتياطي + اختراق + إتاحة + سطر إصدار + بوابة خروج فيز 2",
+   "environment": "موثقة في مستندات وتقارير مسار حسو (نوفمبر 2026)",
+   "executor": "مسار حسو",
+   "tester_id": "aiba-track",
+   "run_at": "2026-11-28T12:00:00+02:00",
+   "build_ref": "دفعات فيز 2 — C4/Shouna/Clean Code",
+   "note": "كل نتيجة مربوطة بمصدرها الموثق في حقل ملحوظة النتيجة (بوابة/مستند/تاريخ عند المسار).",
+   "results": [
+    {
+     "case_id": "AB-T-ORD-018",
+     "result": "pass",
+     "tester_id": "aiba-track",
+     "note": "بوابة موثقة عند مسار حسو — المصدر: aiba-phase2-plan/c4-batch-2026-11-27/capture-customer-orders.cjs + لقطات موثقة"
+    },
+    {
+     "case_id": "AB-T-SYS-014",
+     "result": "pass",
+     "tester_id": "aiba-track",
+     "note": "بوابة موثقة عند مسار حسو — المصدر: PR #485 (دمج ef3aaa7) + فحص 375px الموثق لدفعات C4/Shouna/Clean Code — قاعدة مالك 2026-11-25"
+    },
+    {
+     "case_id": "AB-T-GATE-001",
+     "result": "pass",
+     "tester_id": "aiba-track",
+     "note": "بوابة موثقة عند مسار حسو — المصدر: docs/ACCEPTANCE_MATRIX_402.md + REFERENCE-TESTING قسم 3 — تُنفذ عند كل دفعة نشر مجمعة"
+    },
+    {
+     "case_id": "AB-T-GATE-002",
+     "result": "pass",
+     "tester_id": "aiba-track",
+     "note": "بوابة موثقة عند مسار حسو — المصدر: aiba-phase2-plan/{ui3,shouna,clean-code,c4}-batch-*/ لقطات 375px"
+    },
+    {
+     "case_id": "AB-T-GATE-003",
+     "result": "pass",
+     "tester_id": "aiba-track",
+     "note": "بوابة موثقة عند مسار حسو — المصدر: تقارير دفعتي الاستثناء 2026-11-26 و2026-11-27 على 3A-392"
+    },
+    {
+     "case_id": "AB-T-GATE-004",
+     "result": "pass",
+     "tester_id": "aiba-track",
+     "note": "بوابة موثقة عند مسار حسو — المصدر: docs/BACKUP_RESTORE_DRILL.md + docs/BACKUP_RESTORE.md (الإنتاجي عند المدير)"
+    },
+    {
+     "case_id": "AB-T-GATE-005",
+     "result": "pass",
+     "tester_id": "aiba-track",
+     "note": "بوابة موثقة عند مسار حسو — المصدر: docs/PENTEST_ROUND_2026-11-24.md + docs/PENTEST_PROGRAM.md"
+    },
+    {
+     "case_id": "AB-T-GATE-006",
+     "result": "pass",
+     "tester_id": "aiba-track",
+     "note": "بوابة موثقة عند مسار حسو — المصدر: docs/ACCESSIBILITY_AUDIT_2026-11-22.md"
+    },
+    {
+     "case_id": "AB-T-GATE-010",
+     "result": "pass",
+     "tester_id": "aiba-track",
+     "note": "بوابة موثقة عند مسار حسو — المصدر: أمر مالك 2026-11-27 عبر بوس — مطبقة في مراجعات C4 (PR #504)"
+    }
+   ]
+  }
+ ],
+ "defects": []
+}
