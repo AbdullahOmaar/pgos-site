@@ -1,1 +1,2751 @@
-{"cases":[{"case_state":"gap","id":"ST-T-GAP-001","kind":"manual","module":"فجوات","note":"أول ما الكتالوج يوصل يتبذر بنفس الباذر الموحّد ويظهر في /os/testing — الفجوة دي بتتقفل بوصوله","source":"تكليف مدير 2026-11-28 — مسار المتجر يبني الكتالوج من حزمة مرجعه ويسلّمه لمسؤول اوس للبذر بالصيغة الموحّدة (docs/TESTING-CATALOG-FORMAT.md)","title":"كتالوج اختبار المتجر الكامل من حزمة مرجعه — لسه ما اتسلّمش"}],"defects":[],"project_name":"المتجر — 3A Store","project_ref":"3a-store","runs":[]}
+{
+ "project_ref": "3a-store",
+ "project_name": "المتجر — 3A Store",
+ "testers": [
+  {
+   "id": "store-track",
+   "display_name": "مسار المتجر",
+   "kind": "track",
+   "role": "tester",
+   "note": "مسار تنفيذ المتجر — بينفذ جولات القبول الموثقة ويسلّم الكتالوجات."
+  }
+ ],
+ "cases": [
+  {
+   "id": "ST-T-CAT-001",
+   "module": "CAT",
+   "title": "الرئيسية والبحث — الرئيسية 375px بلا كسر أفقي",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_e2e (حزمة ٧: سيناريوهات القبول)",
+   "note": "المتوقع: لا تمرير أفقي — overflow=0px",
+   "sort_order": 10
+  },
+  {
+   "id": "ST-T-CAT-002",
+   "module": "CAT",
+   "title": "الرئيسية والبحث — بحث «تيشيرت» = «تي شيرت»",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_e2e (حزمة ٧: سيناريوهات القبول)",
+   "note": "المتوقع: نفس النتائج في البحثين (تطبيع الهمزات والمسافات)",
+   "sort_order": 20
+  },
+  {
+   "id": "ST-T-CAT-003",
+   "module": "CAT",
+   "title": "الرئيسية والبحث — بحث بلا نتيجة بيعرض بدائل مش صفحة فاضية",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_e2e (حزمة ٧: سيناريوهات القبول)",
+   "note": "المتوقع: رسالة «مفيش نتيجة» + اقتراحات + الأكثر مبيعًا",
+   "sort_order": 30
+  },
+  {
+   "id": "ST-T-PROD-001",
+   "module": "PROD",
+   "title": "صفحة المنتج — مقاس نافد مشطوب ومقفول بعد اختيار اللون",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_e2e (حزمة ٧: سيناريوهات القبول)",
+   "note": "المتوقع: XL مشطوب ومعطّل (مخزونه 0)",
+   "sort_order": 40
+  },
+  {
+   "id": "ST-T-PROD-002",
+   "module": "PROD",
+   "title": "صفحة المنتج — شراء من غير مقاس/لون مرفوض برسالة",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_e2e (حزمة ٧: سيناريوهات القبول)",
+   "note": "المتوقع: رسالة «اختار اللون الأول»/«اختار المقاس الأول» وتمرير لخانة المقاسات",
+   "sort_order": 50
+  },
+  {
+   "id": "ST-T-PROD-003",
+   "module": "PROD",
+   "title": "صفحة المنتج — مقاس نافد مشطوب ومقفول (زر معطّل موجود)",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_e2e (حزمة ٧: سيناريوهات القبول)",
+   "note": "المتوقع: زر المقاس النافد موجود لكن معطّل ومشطوب",
+   "sort_order": 60
+  },
+  {
+   "id": "ST-T-PROD-004",
+   "module": "PROD",
+   "title": "صفحة المنتج — صفحة المنتج 375px بلا كسر أفقي",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_e2e (حزمة ٧: سيناريوهات القبول)",
+   "note": "المتوقع: overflow=0px",
+   "sort_order": 70
+  },
+  {
+   "id": "ST-T-PROD-005",
+   "module": "PROD",
+   "title": "صفحة المنتج — جدول المقاسات بيظهر (مودال)",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_e2e (حزمة ٧: سيناريوهات القبول)",
+   "note": "المتوقع: مودال شبه ملء الشاشة بقياسات بالسم",
+   "sort_order": 80
+  },
+  {
+   "id": "ST-T-CAT-004",
+   "module": "CAT",
+   "title": "الرئيسية والبحث — «اعرف مقاسك» بيقترح مقاس + جملة تقريبي",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_e2e (حزمة ٧: سيناريوهات القبول)",
+   "note": "المتوقع: اقتراح مقاس + «ده اقتراح تقريبي» + زرار اختيار بيحدد المقاس",
+   "sort_order": 90
+  },
+  {
+   "id": "ST-T-CART-001",
+   "module": "CART",
+   "title": "سلة الشراء — السلة اتفتحت بعد الإضافة",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_e2e (حزمة ٧: سيناريوهات القبول)",
+   "note": "المتوقع: دراور السلة بيفتح وفيه السطر",
+   "sort_order": 100
+  },
+  {
+   "id": "ST-T-CART-002",
+   "module": "CART",
+   "title": "سلة الشراء — حساب السلة (فرعي = سعر × كمية) ظاهر في الدراور",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_e2e (حزمة ٧: سيناريوهات القبول)",
+   "note": "المتوقع: الإجمالي الفرعي = 299×2 = 598 ج.م",
+   "sort_order": 110
+  },
+  {
+   "id": "ST-T-CHK-001",
+   "module": "CHK",
+   "title": "التشيك أوت والدفع عند الاستلام — التشيك أوت 375px بلا كسر أفقي",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_e2e (حزمة ٧: سيناريوهات القبول)",
+   "note": "المتوقع: overflow=0px",
+   "sort_order": 120
+  },
+  {
+   "id": "ST-T-CHK-002",
+   "module": "CHK",
+   "title": "التشيك أوت والدفع عند الاستلام — موبايل غلط (6 أرقام) مرفوض برسالة مصرية",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_e2e (حزمة ٧: سيناريوهات القبول)",
+   "note": "المتوقع: رفض برسالة «رقم الموبايل لازم يكون ١١ رقم» وبلا طلب",
+   "sort_order": 130
+  },
+  {
+   "id": "ST-T-CHK-003",
+   "module": "CHK",
+   "title": "التشيك أوت والدفع عند الاستلام — صفحة نجاح برقم طلب بعد الضغطة المزدوجة",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_e2e (حزمة ٧: سيناريوهات القبول)",
+   "note": "المتوقع: صفحة نجاح برقم طلب واحد + إجمالي الكاش",
+   "sort_order": 140
+  },
+  {
+   "id": "ST-T-CHK-004",
+   "module": "CHK",
+   "title": "التشيك أوت والدفع عند الاستلام — الضغطة المزدوجة = طلب واحد بس (idempotency)",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_e2e (حزمة ٧: سيناريوهات القبول)",
+   "note": "المتوقع: طلب واحد بس بمفتاح idempotency واحد",
+   "sort_order": 150
+  },
+  {
+   "id": "ST-T-TRK-001",
+   "module": "TRK",
+   "title": "التتبع وصفحات الثقة — تتبع بموبايل غلط = رسالة مبهمة واحدة",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_e2e (حزمة ٧: سيناريوهات القبول)",
+   "note": "المتوقع: رسالة واحدة مبهمة «البيانات دي مش متطابقة مع أي طلب»",
+   "sort_order": 160
+  },
+  {
+   "id": "ST-T-TRK-002",
+   "module": "TRK",
+   "title": "التتبع وصفحات الثقة — تتبع بالبيانات الصح = خط زمني بالحالة «جديد»",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_e2e (حزمة ٧: سيناريوهات القبول)",
+   "note": "المتوقع: خط زمني بالحالات والتوقيتات والحالة الحالية مظللة",
+   "sort_order": 170
+  },
+  {
+   "id": "ST-T-CAT-005",
+   "module": "CAT",
+   "title": "الرئيسية والبحث — «طلباتي» للضيف بتوجّه للتتبع مش «مفيش طلبات»",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_e2e (حزمة ٧: سيناريوهات القبول)",
+   "note": "المتوقع: دعوة دخول/تتبع بروابط — لا قايمة فاضية وهمية",
+   "sort_order": 180
+  },
+  {
+   "id": "ST-T-CAT-006",
+   "module": "CAT",
+   "title": "الرئيسية والبحث — صفحة الاسترجاع: 14 يوم + استثناءات + واتساب",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_e2e (حزمة ٧: سيناريوهات القبول)",
+   "note": "المتوقع: 14 يوم من الإعدادات + الشروط + الاستثناءات + زرار واتساب",
+   "sort_order": 190
+  },
+  {
+   "id": "ST-T-CAT-007",
+   "module": "CAT",
+   "title": "الرئيسية والبحث — صفحة الشحن: جدول 27 محافظة + مجاني فوق 1000",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_e2e (حزمة ٧: سيناريوهات القبول)",
+   "note": "المتوقع: جدول 27 محافظة بنفس رسوم التشيك أوت + سطر الشحن المجاني فوق 1000",
+   "sort_order": 200
+  },
+  {
+   "id": "ST-T-CAT-008",
+   "module": "CAT",
+   "title": "الرئيسية والبحث — صفحة التواصل 375px بلا كسر أفقي",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_e2e (حزمة ٧: سيناريوهات القبول)",
+   "note": "المتوقع: overflow=0px",
+   "sort_order": 210
+  },
+  {
+   "id": "ST-T-TRK-003",
+   "module": "TRK",
+   "title": "التتبع وصفحات الثقة — رسالة تواصل < 20 حرف مرفوضة",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_e2e (حزمة ٧: سيناريوهات القبول)",
+   "note": "المتوقع: رفض برسالة «اكتب رسالتك — ٢٠ حرف على الأقل»",
+   "sort_order": 220
+  },
+  {
+   "id": "ST-T-CHK-005",
+   "module": "CHK",
+   "title": "التشيك أوت والدفع عند الاستلام — الدفع عند الاستلام هو الخيار الوحيد (مفيش زرار دفع تاني)",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_e2e (حزمة ٧: سيناريوهات القبول)",
+   "note": "المتوقع: «الدفع عند الاستلام (كاش)» بس — لا بطاقة ولا محافظ",
+   "sort_order": 230
+  },
+  {
+   "id": "ST-T-CAT-009",
+   "module": "CAT",
+   "title": "الرئيسية والبحث — مفيش أخطاء JS في الصفحة أثناء الجولة",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_e2e (حزمة ٧: سيناريوهات القبول)",
+   "note": "المتوقع: صفر أخطاء JS",
+   "sort_order": 240
+  },
+  {
+   "id": "ST-T-CHK-006",
+   "module": "CHK",
+   "title": "التشيك أوت والدفع عند الاستلام — الشحن المجاني فوق الحد بيتلغي تلقائيًا",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_freeship (حزمة ٧)",
+   "note": "المتوقع: الشحن «مجاني» والإجمالي 1196 (الحد 1000 من الإعدادات)",
+   "sort_order": 250
+  },
+  {
+   "id": "ST-T-CHK-007",
+   "module": "CHK",
+   "title": "التشيك أوت والدفع عند الاستلام — الشحن بيتحسب فور اختيار المحافظة والإجمالي ظاهر قبل التأكيد",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_freeship (حزمة ٧)",
+   "note": "المتوقع: الإجمالي 598+50=648 ظاهر قبل ضغطة «أكّد الطلب»",
+   "sort_order": 260
+  },
+  {
+   "id": "ST-T-ADM-001",
+   "module": "ADM",
+   "title": "لوحة التحكم (حزمة ٤) — داشبورد: أرقام + محتاج شغلك",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_admin.py (دفعة ٥)",
+   "note": "المتوقع: كروت: طلبات النهاردة/جديد مستني تأكيد/مبيعات الشهر (مسلّمة بس)/نافد وقليل + قايمة «محتاج شغلك دلوقتي» فيها الطلبات الجديدة",
+   "sort_order": 270
+  },
+  {
+   "id": "ST-T-ADM-002",
+   "module": "ADM",
+   "title": "لوحة التحكم (حزمة ٤) — داشبورد 375px بلا كسر",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_admin.py (دفعة ٥)",
+   "note": "المتوقع: overflow=0px",
+   "sort_order": 280
+  },
+  {
+   "id": "ST-T-ADM-003",
+   "module": "ADM",
+   "title": "لوحة التحكم (حزمة ٤) — قايمة الطلبات: عدّاد الجديد + الطلبات",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_admin.py (دفعة ٥)",
+   "note": "المتوقع: شريط «طلبات جديدة محتاجة تأكيد» بالعدد + كروت الطلبات برقم وحالة وإجمالي",
+   "sort_order": 290
+  },
+  {
+   "id": "ST-T-ADM-004",
+   "module": "ADM",
+   "title": "لوحة التحكم (حزمة ٤) — بحث برقم الطلب",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_admin.py (دفعة ٥)",
+   "note": "المتوقع: يظهر #7002 بس ويختفي #7001",
+   "sort_order": 300
+  },
+  {
+   "id": "ST-T-ADM-005",
+   "module": "ADM",
+   "title": "لوحة التحكم (حزمة ٤) — تفاصيل: منتجات وعميل ونسخ شحن",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_admin.py (دفعة ٥)",
+   "note": "المتوقع: المنتجات بأسعار متجمدة + بيانات العميل والعنوان + زرار «انسخ بيانات الشحن»",
+   "sort_order": 310
+  },
+  {
+   "id": "ST-T-ADM-006",
+   "module": "ADM",
+   "title": "لوحة التحكم (حزمة ٤) — زرار «تم التأكيد» مقفول قبل توثيق التأكيد",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_admin.py (دفعة ٥)",
+   "note": "المتوقع: الزرار معطّل لحد توثيق التأكيد مع العميل",
+   "sort_order": 320
+  },
+  {
+   "id": "ST-T-ADM-007",
+   "module": "ADM",
+   "title": "لوحة التحكم (حزمة ٤) — بعد التوثيق الزرار اتفتح",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_admin.py (دفعة ٥)",
+   "note": "المتوقع: زرار الانتقال لـ«تم التأكيد» بقى مفعّل",
+   "sort_order": 330
+  },
+  {
+   "id": "ST-T-ADM-008",
+   "module": "ADM",
+   "title": "لوحة التحكم (حزمة ٤) — الانتقال لتم التأكيد اتسجل",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_admin.py (دفعة ٥)",
+   "note": "المتوقع: الحالة بقت «تم التأكيد» وزرار «بيجهّز» ظهر",
+   "sort_order": 340
+  },
+  {
+   "id": "ST-T-ADM-009",
+   "module": "ADM",
+   "title": "لوحة التحكم (حزمة ٤) — شحن برقم شحنة + سجل تغييرات",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_admin.py (دفعة ٥)",
+   "note": "المتوقع: الحالة «اتشحن» ورقم الشحنة ظاهر وكل خطوة في سجل التغييرات",
+   "sort_order": 350
+  },
+  {
+   "id": "ST-T-ADM-010",
+   "module": "ADM",
+   "title": "لوحة التحكم (حزمة ٤) — بعد التسليم: الحركة الوحيدة الباقية هي الاسترجاع",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_admin.py (دفعة ٥)",
+   "note": "المتوقع: زرار «مرتجع» بس — لا شحن ولا تجهيز",
+   "sort_order": 360
+  },
+  {
+   "id": "ST-T-ADM-011",
+   "module": "ADM",
+   "title": "لوحة التحكم (حزمة ٤) — إلغاء من غير سبب بيترفض",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_admin.py (دفعة ٥)",
+   "note": "المتوقع: رفض برسالة «اختار سبب الإلغاء الأول»",
+   "sort_order": 370
+  },
+  {
+   "id": "ST-T-ADM-012",
+   "module": "ADM",
+   "title": "لوحة التحكم (حزمة ٤) — إلغاء بسبب «طلب العميل» بيعدي وبيتسجل",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_admin.py (دفعة ٥)",
+   "note": "المتوقع: الحالة «ملغي» والسبب ظاهر في سجل التغييرات",
+   "sort_order": 380
+  },
+  {
+   "id": "ST-T-ADM-013",
+   "module": "ADM",
+   "title": "لوحة التحكم (حزمة ٤) — تفاصيل الطلب 375px بلا كسر",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_admin.py (دفعة ٥)",
+   "note": "المتوقع: overflow=0px",
+   "sort_order": 390
+  },
+  {
+   "id": "ST-T-ADM-014",
+   "module": "ADM",
+   "title": "لوحة التحكم (حزمة ٤) — فورم منتج فاضي بيترفض",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_admin.py (دفعة ٥)",
+   "note": "المتوقع: رفض برسالة «اسم المنتج لازم يكون ٣ حروف على الأقل»",
+   "sort_order": 400
+  },
+  {
+   "id": "ST-T-ADM-015",
+   "module": "ADM",
+   "title": "لوحة التحكم (حزمة ٤) — مصفوفة المتغيرات والمخزون",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_admin.py (دفعة ٥)",
+   "note": "المتوقع: صفوف مقاس×لون بالمخزون الحالي + سجل الحركات",
+   "sort_order": 410
+  },
+  {
+   "id": "ST-T-ADM-016",
+   "module": "ADM",
+   "title": "لوحة التحكم (حزمة ٤) — رسم القاهرة الجديد (55) ظهر في صفحة الشحن",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_admin.py (دفعة ٥)",
+   "note": "المتوقع: جدول الشحن يعرض 55 للقاهرة (مصدر واحد للأرقام)",
+   "sort_order": 420
+  },
+  {
+   "id": "ST-T-ADM-017",
+   "module": "ADM",
+   "title": "لوحة التحكم (حزمة ٤) — أيام الاسترجاع الجديدة (10) ظهرت في صفحة الاسترجاع",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_admin.py (دفعة ٥)",
+   "note": "المتوقع: صفحة الاسترجاع تعرض 10 أيام",
+   "sort_order": 430
+  },
+  {
+   "id": "ST-T-ADM-018",
+   "module": "ADM",
+   "title": "لوحة التحكم (حزمة ٤) — إعدادات 375px بلا كسر",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_admin.py (دفعة ٥)",
+   "note": "المتوقع: overflow=0px",
+   "sort_order": 440
+  },
+  {
+   "id": "ST-T-ADM-019",
+   "module": "ADM",
+   "title": "لوحة التحكم (حزمة ٤) — مفيش أخطاء JS في الجولة",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_admin.py (دفعة ٥)",
+   "note": "المتوقع: صفر أخطاء JS",
+   "sort_order": 450
+  },
+  {
+   "id": "ST-T-RPT-001",
+   "module": "RPT",
+   "title": "التقارير (P1) — المبيعات: 4 كروت KPI",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_reports (دفعة ٨)",
+   "note": "",
+   "sort_order": 460
+  },
+  {
+   "id": "ST-T-RPT-002",
+   "module": "RPT",
+   "title": "التقارير (P1) — المبيعات: مقارنة بالفترة اللي قبلها",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_reports (دفعة ٨)",
+   "note": "",
+   "sort_order": 470
+  },
+  {
+   "id": "ST-T-RPT-003",
+   "module": "RPT",
+   "title": "التقارير (P1) — المبيعات: رسم أعمدة يومي",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_reports (دفعة ٨)",
+   "note": "",
+   "sort_order": 480
+  },
+  {
+   "id": "ST-T-RPT-004",
+   "module": "RPT",
+   "title": "التقارير (P1) — المبيعات: ضغطة عمود = تفصيل اليوم",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_reports (دفعة ٨)",
+   "note": "",
+   "sort_order": 490
+  },
+  {
+   "id": "ST-T-RPT-005",
+   "module": "RPT",
+   "title": "التقارير (P1) — المبيعات: تقسيم المحافظات + نسبة فشل",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_reports (دفعة ٨)",
+   "note": "",
+   "sort_order": 500
+  },
+  {
+   "id": "ST-T-RPT-006",
+   "module": "RPT",
+   "title": "التقارير (P1) — المبيعات 375px بلا كسر",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_reports (دفعة ٨)",
+   "note": "",
+   "sort_order": 510
+  },
+  {
+   "id": "ST-T-RPT-007",
+   "module": "RPT",
+   "title": "التقارير (P1) — الأعلى مبيعًا: منتجات + قطع + أعلى متغير",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_reports (دفعة ٨)",
+   "note": "",
+   "sort_order": 520
+  },
+  {
+   "id": "ST-T-RPT-008",
+   "module": "RPT",
+   "title": "التقارير (P1) — الأعلى مبيعًا: تبويب «ماباعتش»",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_reports (دفعة ٨)",
+   "note": "",
+   "sort_order": 530
+  },
+  {
+   "id": "ST-T-RPT-009",
+   "module": "RPT",
+   "title": "التقارير (P1) — الأعلى مبيعًا 375px بلا كسر",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_reports (دفعة ٨)",
+   "note": "",
+   "sort_order": 540
+  },
+  {
+   "id": "ST-T-RPT-010",
+   "module": "RPT",
+   "title": "التقارير (P1) — الكوبونات: WELCOME10 + استخدام + خصم",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_reports (دفعة ٨)",
+   "note": "",
+   "sort_order": 550
+  },
+  {
+   "id": "ST-T-RPT-011",
+   "module": "RPT",
+   "title": "التقارير (P1) — الكوبونات: شارة «مش مستخدم» لكود قديم بلا استخدام",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_reports (دفعة ٨)",
+   "note": "",
+   "sort_order": 560
+  },
+  {
+   "id": "ST-T-RPT-012",
+   "module": "RPT",
+   "title": "التقارير (P1) — الكوبونات: متوسط مع الكود مقابل من غيره",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_reports (دفعة ٨)",
+   "note": "",
+   "sort_order": 570
+  },
+  {
+   "id": "ST-T-RPT-013",
+   "module": "RPT",
+   "title": "التقارير (P1) — الكوبونات 375px بلا كسر",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_reports (دفعة ٨)",
+   "note": "",
+   "sort_order": 580
+  },
+  {
+   "id": "ST-T-RPT-014",
+   "module": "RPT",
+   "title": "التقارير (P1) — المخزون: 3 أقسام نافد/قليل/متاح",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_reports (دفعة ٨)",
+   "note": "",
+   "sort_order": 590
+  },
+  {
+   "id": "ST-T-RPT-015",
+   "module": "RPT",
+   "title": "التقارير (P1) — المخزون: آخر مرة اتباع",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_reports (دفعة ٨)",
+   "note": "",
+   "sort_order": 600
+  },
+  {
+   "id": "ST-T-RPT-016",
+   "module": "RPT",
+   "title": "التقارير (P1) — المخزون: فلتر «نافد»",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_reports (دفعة ٨)",
+   "note": "",
+   "sort_order": 610
+  },
+  {
+   "id": "ST-T-RPT-017",
+   "module": "RPT",
+   "title": "التقارير (P1) — المخزون 375px بلا كسر",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_reports (دفعة ٨)",
+   "note": "",
+   "sort_order": 620
+  },
+  {
+   "id": "ST-T-RPT-018",
+   "module": "RPT",
+   "title": "التقارير (P1) — إعادة الطلب: قايمة تلقائية + أيام متبقية",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_reports (دفعة ٨)",
+   "note": "",
+   "sort_order": 630
+  },
+  {
+   "id": "ST-T-RPT-019",
+   "module": "RPT",
+   "title": "التقارير (P1) — إعادة الطلب: «تم الطلب» بيخفي السطر وبيسجّل القرار",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_reports (دفعة ٨)",
+   "note": "",
+   "sort_order": 640
+  },
+  {
+   "id": "ST-T-RPT-020",
+   "module": "RPT",
+   "title": "التقارير (P1) — إعادة الطلب: القرارات السابقة ظاهرة",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_reports (دفعة ٨)",
+   "note": "",
+   "sort_order": 650
+  },
+  {
+   "id": "ST-T-RPT-021",
+   "module": "RPT",
+   "title": "التقارير (P1) — إعادة الطلب 375px بلا كسر",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_reports (دفعة ٨)",
+   "note": "",
+   "sort_order": 660
+  },
+  {
+   "id": "ST-T-RPT-022",
+   "module": "RPT",
+   "title": "التقارير (P1) — فلتر التاريخ: نهاية قبل البداية مرفوضة",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_reports (دفعة ٨)",
+   "note": "",
+   "sort_order": 670
+  },
+  {
+   "id": "ST-T-RPT-023",
+   "module": "RPT",
+   "title": "التقارير (P1) — مفيش أخطاء JS في الجولة",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_reports (دفعة ٨)",
+   "note": "",
+   "sort_order": 680
+  },
+  {
+   "id": "ST-T-CPN-001",
+   "module": "CPN",
+   "title": "الكوبونات (P1-أ) — كود تحت الحد الأدنى مرفوض بالرسالة الصح",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_coupons.py (دفعة ٩)",
+   "note": "",
+   "sort_order": 690
+  },
+  {
+   "id": "ST-T-CPN-002",
+   "module": "CPN",
+   "title": "الكوبونات (P1-أ) — كود مش موجود مرفوض",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_coupons.py (دفعة ٩)",
+   "note": "",
+   "sort_order": 700
+  },
+  {
+   "id": "ST-T-CPN-003",
+   "module": "CPN",
+   "title": "الكوبونات (P1-أ) — تطبيق WELCOME10: سطر خصم −60 ج",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_coupons.py (دفعة ٩)",
+   "note": "",
+   "sort_order": 710
+  },
+  {
+   "id": "ST-T-CPN-004",
+   "module": "CPN",
+   "title": "الكوبونات (P1-أ) — التشيك أوت: سطر خصم الكود ظاهر",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_coupons.py (دفعة ٩)",
+   "note": "",
+   "sort_order": 720
+  },
+  {
+   "id": "ST-T-CPN-005",
+   "module": "CPN",
+   "title": "الكوبونات (P1-أ) — الطلب اتعمل بالكود",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_coupons.py (دفعة ٩)",
+   "note": "",
+   "sort_order": 730
+  },
+  {
+   "id": "ST-T-CPN-006",
+   "module": "CPN",
+   "title": "الكوبونات (P1-أ) — الخصم متجمّد في الطلب (كود + قيمة)",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_coupons.py (دفعة ٩)",
+   "note": "",
+   "sort_order": 740
+  },
+  {
+   "id": "ST-T-CPN-007",
+   "module": "CPN",
+   "title": "الكوبونات (P1-أ) — استخدام الكود اتسجّل",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_coupons.py (دفعة ٩)",
+   "note": "",
+   "sort_order": 750
+  },
+  {
+   "id": "ST-T-CPN-008",
+   "module": "CPN",
+   "title": "الكوبونات (P1-أ) — كود مطبق قبل كده على نفس الموبايل = مرفوض عند التأكيد",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_coupons.py (دفعة ٩)",
+   "note": "",
+   "sort_order": 760
+  },
+  {
+   "id": "ST-T-CPN-009",
+   "module": "CPN",
+   "title": "الكوبونات (P1-أ) — الأدمن: قايمة الكوبونات (3 أكواد)",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_coupons.py (دفعة ٩)",
+   "note": "",
+   "sort_order": 770
+  },
+  {
+   "id": "ST-T-CPN-010",
+   "module": "CPN",
+   "title": "الكوبونات (P1-أ) — الأدمن 375px بلا كسر",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_coupons.py (دفعة ٩)",
+   "note": "",
+   "sort_order": 780
+  },
+  {
+   "id": "ST-T-CPN-011",
+   "module": "CPN",
+   "title": "الكوبونات (P1-أ) — الأدمن: كود مكرر مرفوض",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_coupons.py (دفعة ٩)",
+   "note": "",
+   "sort_order": 790
+  },
+  {
+   "id": "ST-T-CPN-012",
+   "module": "CPN",
+   "title": "الكوبونات (P1-أ) — الأدمن: نسبة 95٪ مرفوضة",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_coupons.py (دفعة ٩)",
+   "note": "",
+   "sort_order": 800
+  },
+  {
+   "id": "ST-T-CPN-013",
+   "module": "CPN",
+   "title": "الكوبونات (P1-أ) — الأدمن: إنشاء NEW20 ناجح وظهر في القايمة",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_coupons.py (دفعة ٩)",
+   "note": "",
+   "sort_order": 810
+  },
+  {
+   "id": "ST-T-CPN-014",
+   "module": "CPN",
+   "title": "الكوبونات (P1-أ) — الأدمن: إيقاف SALE15 غيّر حالته لموقوف",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_coupons.py (دفعة ٩)",
+   "note": "",
+   "sort_order": 820
+  },
+  {
+   "id": "ST-T-CPN-015",
+   "module": "CPN",
+   "title": "الكوبونات (P1-أ) — كود موقوف مرفوض عند العميل",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_coupons.py (دفعة ٩)",
+   "note": "",
+   "sort_order": 830
+  },
+  {
+   "id": "ST-T-CPN-016",
+   "module": "CPN",
+   "title": "الكوبونات (P1-أ) — مفيش أخطاء JS في الجولة",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_coupons.py (دفعة ٩)",
+   "note": "",
+   "sort_order": 840
+  },
+  {
+   "id": "ST-T-ABN-001",
+   "module": "ABN",
+   "title": "السلة المتروكة (P1-ب) — القايمة: 5 سلال بأسماء العملاء",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_abandoned.py (دفعة ١٠)",
+   "note": "",
+   "sort_order": 850
+  },
+  {
+   "id": "ST-T-ABN-002",
+   "module": "ABN",
+   "title": "السلة المتروكة (P1-ب) — المدة بالمصري «من ٣ ساعات»",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_abandoned.py (دفعة ١٠)",
+   "note": "",
+   "sort_order": 860
+  },
+  {
+   "id": "ST-T-ABN-003",
+   "module": "ABN",
+   "title": "السلة المتروكة (P1-ب) — سلة 8 أيام = مقفولة تلقائيًا",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_abandoned.py (دفعة ١٠)",
+   "note": "",
+   "sort_order": 870
+  },
+  {
+   "id": "ST-T-ABN-004",
+   "module": "ABN",
+   "title": "السلة المتروكة (P1-ب) — سلة محوّلة = «رجعت واشترت»",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_abandoned.py (دفعة ١٠)",
+   "note": "",
+   "sort_order": 880
+  },
+  {
+   "id": "ST-T-ABN-005",
+   "module": "ABN",
+   "title": "السلة المتروكة (P1-ب) — إجمالي كل سلة ظاهر",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_abandoned.py (دفعة ١٠)",
+   "note": "",
+   "sort_order": 890
+  },
+  {
+   "id": "ST-T-ABN-006",
+   "module": "ABN",
+   "title": "السلة المتروكة (P1-ب) — 375px بلا كسر",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_abandoned.py (دفعة ١٠)",
+   "note": "",
+   "sort_order": 900
+  },
+  {
+   "id": "ST-T-ABN-007",
+   "module": "ABN",
+   "title": "السلة المتروكة (P1-ب) — رابط واتساب دولي + رسالة جاهزة بالاسم",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_abandoned.py (دفعة ١٠)",
+   "note": "",
+   "sort_order": 910
+  },
+  {
+   "id": "ST-T-ABN-008",
+   "module": "ABN",
+   "title": "السلة المتروكة (P1-ب) — بعد التذكير: الحالة «اتبعت تذكير» والزرار اختفى",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_abandoned.py (دفعة ١٠)",
+   "note": "",
+   "sort_order": 920
+  },
+  {
+   "id": "ST-T-ABN-009",
+   "module": "ABN",
+   "title": "السلة المتروكة (P1-ب) — التذكير محفوظ بعد إعادة التحميل",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_abandoned.py (دفعة ١٠)",
+   "note": "",
+   "sort_order": 930
+  },
+  {
+   "id": "ST-T-ABN-010",
+   "module": "ABN",
+   "title": "السلة المتروكة (P1-ب) — زرار التذكير فاضل للسلال الجديدة بس",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_abandoned.py (دفعة ١٠)",
+   "note": "",
+   "sort_order": 940
+  },
+  {
+   "id": "ST-T-ABN-011",
+   "module": "ABN",
+   "title": "السلة المتروكة (P1-ب) — فلتر «مقفولة» بيوري المقفولة بس",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_abandoned.py (دفعة ١٠)",
+   "note": "",
+   "sort_order": 950
+  },
+  {
+   "id": "ST-T-ABN-012",
+   "module": "ABN",
+   "title": "السلة المتروكة (P1-ب) — مفيش أخطاء JS في الجولة",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_abandoned.py (دفعة ١٠)",
+   "note": "",
+   "sort_order": 960
+  },
+  {
+   "id": "ST-T-REV-001",
+   "module": "REV",
+   "title": "التقييمات (P1-ج) — ملخص: متوسط 4.7 وعدد 3",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_reviews.py (دفعة ١١)",
+   "note": "",
+   "sort_order": 970
+  },
+  {
+   "id": "ST-T-REV-002",
+   "module": "REV",
+   "title": "التقييمات (P1-ج) — الأسماء الأولى بس (خصوصية)",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_reviews.py (دفعة ١١)",
+   "note": "",
+   "sort_order": 980
+  },
+  {
+   "id": "ST-T-REV-003",
+   "module": "REV",
+   "title": "التقييمات (P1-ج) — توزيع النجوم ظاهر",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_reviews.py (دفعة ١١)",
+   "note": "",
+   "sort_order": 990
+  },
+  {
+   "id": "ST-T-REV-004",
+   "module": "REV",
+   "title": "التقييمات (P1-ج) — صفحة المنتج 375px بلا كسر",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_reviews.py (دفعة ١١)",
+   "note": "",
+   "sort_order": 1000
+  },
+  {
+   "id": "ST-T-REV-005",
+   "module": "REV",
+   "title": "التقييمات (P1-ج) — منتج بلا تقييمات: الرسالة المحددة",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_reviews.py (دفعة ١١)",
+   "note": "",
+   "sort_order": 1010
+  },
+  {
+   "id": "ST-T-REV-006",
+   "module": "REV",
+   "title": "التقييمات (P1-ج) — من غير طلب مسلّم: التقييم مرفوض",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_reviews.py (دفعة ١١)",
+   "note": "",
+   "sort_order": 1020
+  },
+  {
+   "id": "ST-T-REV-007",
+   "module": "REV",
+   "title": "التقييمات (P1-ج) — صاحب طلب مسلّم: فورم التقييم بيفتح",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_reviews.py (دفعة ١١)",
+   "note": "",
+   "sort_order": 1030
+  },
+  {
+   "id": "ST-T-REV-008",
+   "module": "REV",
+   "title": "التقييمات (P1-ج) — من غير نجوم: مرفوض",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_reviews.py (دفعة ١١)",
+   "note": "",
+   "sort_order": 1040
+  },
+  {
+   "id": "ST-T-REV-009",
+   "module": "REV",
+   "title": "التقييمات (P1-ج) — النشر: رسالة الشكر + التقييم ظهر",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_reviews.py (دفعة ١١)",
+   "note": "",
+   "sort_order": 1050
+  },
+  {
+   "id": "ST-T-REV-010",
+   "module": "REV",
+   "title": "التقييمات (P1-ج) — نفس العميل: «عدّل تقييمك» جاهز بالتقييم القديم",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_reviews.py (دفعة ١١)",
+   "note": "",
+   "sort_order": 1060
+  },
+  {
+   "id": "ST-T-REV-011",
+   "module": "REV",
+   "title": "التقييمات (P1-ج) — تقييم واحد لكل عميل لكل منتج (اتعدّل مش اتكرر)",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_reviews.py (دفعة ١١)",
+   "note": "",
+   "sort_order": 1070
+  },
+  {
+   "id": "ST-T-REV-012",
+   "module": "REV",
+   "title": "التقييمات (P1-ج) — الأدمن: التقييم مربوط برقم الطلب المسلّم",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_reviews.py (دفعة ١١)",
+   "note": "",
+   "sort_order": 1080
+  },
+  {
+   "id": "ST-T-REV-013",
+   "module": "REV",
+   "title": "التقييمات (P1-ج) — الأدمن 375px بلا كسر",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_reviews.py (دفعة ١١)",
+   "note": "",
+   "sort_order": 1090
+  },
+  {
+   "id": "ST-T-REV-014",
+   "module": "REV",
+   "title": "التقييمات (P1-ج) — الإخفاء: شارة مخفي + سجل مين وإمتى",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_reviews.py (دفعة ١١)",
+   "note": "",
+   "sort_order": 1100
+  },
+  {
+   "id": "ST-T-REV-015",
+   "module": "REV",
+   "title": "التقييمات (P1-ج) — المخفي اختفى من صفحة المنتج",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_reviews.py (دفعة ١١)",
+   "note": "",
+   "sort_order": 1110
+  },
+  {
+   "id": "ST-T-REV-016",
+   "module": "REV",
+   "title": "التقييمات (P1-ج) — مفيش أخطاء JS في الجولة",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "قبول حي — test_reviews.py (دفعة ١١)",
+   "note": "",
+   "sort_order": 1120
+  },
+  {
+   "id": "ST-T-TRK-004",
+   "module": "TRK",
+   "title": "التتبع وطلباتي — رجوع: بعد تشيك أوت حقيقي على الجهاز، «طلباتي» والتتبع يشتغلوا (عيب مفاتيح التخزين المساعدة)",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "عيب معروف — اتصلح في 96d8213 واتغطى في جولة القبول",
+   "note": "المتوقع: الصفحتان تعملان — لا صفحة بيضاء (العيب: loadOrders كانت بتقرأ مفاتيح order-key/order-number كطلبات)",
+   "sort_order": 1130
+  },
+  {
+   "id": "ST-T-REV-017",
+   "module": "REV",
+   "title": "التقييمات (P1-ج) — رجوع: بعد حفظ تقييم، زرار التقييم/التعديل يفضل ظاهر (عيب اختفاء الزرار بعد الحفظ)",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "عيب معروف — اتكشف واتصلح في دفعة ١١",
+   "note": "المتوقع: رسالة الشكر ظاهرة وزرار إدخال الموبايل لسه موجود للتعديل",
+   "sort_order": 1140
+  },
+  {
+   "id": "ST-T-SEC-001",
+   "module": "SEC",
+   "title": "RLS — قراءات الضيف — ضيف يقرأ منتج ظاهر",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "حزمة صلاحيات — supabase/tests/authz_suite.py (دفعة ٢)",
+   "note": "مكتوبة في حزمة الصلاحيات — لسه ما اتنفذتش: محجوبة بتوكن مشروع المتجر الحي عند المالك؛ بتتشغل أول ما المشروع يتفتح.",
+   "sort_order": 1150
+  },
+  {
+   "id": "ST-T-SEC-002",
+   "module": "SEC",
+   "title": "RLS — قراءات الضيف — ضيف مايشوفش أي طلبات",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "حزمة صلاحيات — supabase/tests/authz_suite.py (دفعة ٢)",
+   "note": "مكتوبة في حزمة الصلاحيات — لسه ما اتنفذتش: محجوبة بتوكن مشروع المتجر الحي عند المالك؛ بتتشغل أول ما المشروع يتفتح.",
+   "sort_order": 1160
+  },
+  {
+   "id": "ST-T-SEC-003",
+   "module": "SEC",
+   "title": "RLS — قراءات الضيف — ضيف مايشوفش حركات المخزون",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "حزمة صلاحيات — supabase/tests/authz_suite.py (دفعة ٢)",
+   "note": "مكتوبة في حزمة الصلاحيات — لسه ما اتنفذتش: محجوبة بتوكن مشروع المتجر الحي عند المالك؛ بتتشغل أول ما المشروع يتفتح.",
+   "sort_order": 1170
+  },
+  {
+   "id": "ST-T-SEC-004",
+   "module": "SEC",
+   "title": "RLS — قراءات الضيف — ضيف مايشوفش الكوبونات",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "حزمة صلاحيات — supabase/tests/authz_suite.py (دفعة ٢)",
+   "note": "مكتوبة في حزمة الصلاحيات — لسه ما اتنفذتش: محجوبة بتوكن مشروع المتجر الحي عند المالك؛ بتتشغل أول ما المشروع يتفتح.",
+   "sort_order": 1180
+  },
+  {
+   "id": "ST-T-SEC-005",
+   "module": "SEC",
+   "title": "RLS — كتابات الضيف — ضيف مايقدرش يضيف منتج",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "حزمة صلاحيات — supabase/tests/authz_suite.py (دفعة ٢)",
+   "note": "مكتوبة في حزمة الصلاحيات — لسه ما اتنفذتش: محجوبة بتوكن مشروع المتجر الحي عند المالك؛ بتتشغل أول ما المشروع يتفتح.",
+   "sort_order": 1190
+  },
+  {
+   "id": "ST-T-SEC-006",
+   "module": "SEC",
+   "title": "RLS — كتابات الضيف — ضيف مايقدرش يعدّل الإعدادات",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "حزمة صلاحيات — supabase/tests/authz_suite.py (دفعة ٢)",
+   "note": "مكتوبة في حزمة الصلاحيات — لسه ما اتنفذتش: محجوبة بتوكن مشروع المتجر الحي عند المالك؛ بتتشغل أول ما المشروع يتفتح.",
+   "sort_order": 1200
+  },
+  {
+   "id": "ST-T-SEC-007",
+   "module": "SEC",
+   "title": "RLS — عزل العملاء — عميل يشوف بروفايله بس",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "حزمة صلاحيات — supabase/tests/authz_suite.py (دفعة ٢)",
+   "note": "مكتوبة في حزمة الصلاحيات — لسه ما اتنفذتش: محجوبة بتوكن مشروع المتجر الحي عند المالك؛ بتتشغل أول ما المشروع يتفتح.",
+   "sort_order": 1210
+  },
+  {
+   "id": "ST-T-SEC-008",
+   "module": "SEC",
+   "title": "RLS — عزل العملاء — عميل عادي مايقدرش يعدّل سعر منتج",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "حزمة صلاحيات — supabase/tests/authz_suite.py (دفعة ٢)",
+   "note": "مكتوبة في حزمة الصلاحيات — لسه ما اتنفذتش: محجوبة بتوكن مشروع المتجر الحي عند المالك؛ بتتشغل أول ما المشروع يتفتح.",
+   "sort_order": 1220
+  },
+  {
+   "id": "ST-T-SEC-009",
+   "module": "SEC",
+   "title": "create_order — إنشاء وحساب خادمي — طلب عميل مسجل بيتنشئ",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "حزمة صلاحيات — supabase/tests/authz_suite.py (دفعة ٢)",
+   "note": "مكتوبة في حزمة الصلاحيات — لسه ما اتنفذتش: محجوبة بتوكن مشروع المتجر الحي عند المالك؛ بتتشغل أول ما المشروع يتفتح.",
+   "sort_order": 1230
+  },
+  {
+   "id": "ST-T-SEC-010",
+   "module": "SEC",
+   "title": "create_order — إنشاء وحساب خادمي — الإجمالي من الخادم (598+50=648)",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "حزمة صلاحيات — supabase/tests/authz_suite.py (دفعة ٢)",
+   "note": "مكتوبة في حزمة الصلاحيات — لسه ما اتنفذتش: محجوبة بتوكن مشروع المتجر الحي عند المالك؛ بتتشغل أول ما المشروع يتفتح.",
+   "sort_order": 1240
+  },
+  {
+   "id": "ST-T-SEC-011",
+   "module": "SEC",
+   "title": "create_order — إنشاء وحساب خادمي — المخزون اتخصم فورًا (5→3)",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "حزمة صلاحيات — supabase/tests/authz_suite.py (دفعة ٢)",
+   "note": "مكتوبة في حزمة الصلاحيات — لسه ما اتنفذتش: محجوبة بتوكن مشروع المتجر الحي عند المالك؛ بتتشغل أول ما المشروع يتفتح.",
+   "sort_order": 1250
+  },
+  {
+   "id": "ST-T-SEC-012",
+   "module": "SEC",
+   "title": "create_order — حدود المخزون — طلب أكبر من المخزون بيترفض",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "حزمة صلاحيات — supabase/tests/authz_suite.py (دفعة ٢)",
+   "note": "مكتوبة في حزمة الصلاحيات — لسه ما اتنفذتش: محجوبة بتوكن مشروع المتجر الحي عند المالك؛ بتتشغل أول ما المشروع يتفتح.",
+   "sort_order": 1260
+  },
+  {
+   "id": "ST-T-SEC-013",
+   "module": "SEC",
+   "title": "create_order — حدود المخزون — المخزون زي ما هو بعد الرفض",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "حزمة صلاحيات — supabase/tests/authz_suite.py (دفعة ٢)",
+   "note": "مكتوبة في حزمة الصلاحيات — لسه ما اتنفذتش: محجوبة بتوكن مشروع المتجر الحي عند المالك؛ بتتشغل أول ما المشروع يتفتح.",
+   "sort_order": 1270
+  },
+  {
+   "id": "ST-T-SEC-014",
+   "module": "SEC",
+   "title": "create_order — idempotency — ضغطة مزدوجة = طلب واحد بنفس الرقم",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "حزمة صلاحيات — supabase/tests/authz_suite.py (دفعة ٢)",
+   "note": "مكتوبة في حزمة الصلاحيات — لسه ما اتنفذتش: محجوبة بتوكن مشروع المتجر الحي عند المالك؛ بتتشغل أول ما المشروع يتفتح.",
+   "sort_order": 1280
+  },
+  {
+   "id": "ST-T-SEC-015",
+   "module": "SEC",
+   "title": "create_order — idempotency — الخصم مرة واحدة بس (3→2)",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "حزمة صلاحيات — supabase/tests/authz_suite.py (دفعة ٢)",
+   "note": "مكتوبة في حزمة الصلاحيات — لسه ما اتنفذتش: محجوبة بتوكن مشروع المتجر الحي عند المالك؛ بتتشغل أول ما المشروع يتفتح.",
+   "sort_order": 1290
+  },
+  {
+   "id": "ST-T-SEC-016",
+   "module": "SEC",
+   "title": "create_order — إنشاء وحساب خادمي — سعر مزيف من المتصفح بيتجاهل (299 مش 1)",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "حزمة صلاحيات — supabase/tests/authz_suite.py (دفعة ٢)",
+   "note": "مكتوبة في حزمة الصلاحيات — لسه ما اتنفذتش: محجوبة بتوكن مشروع المتجر الحي عند المالك؛ بتتشغل أول ما المشروع يتفتح.",
+   "sort_order": 1300
+  },
+  {
+   "id": "ST-T-SEC-017",
+   "module": "SEC",
+   "title": "create_order — تحقق المدخلات — موبايل غلط بيترفض",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "حزمة صلاحيات — supabase/tests/authz_suite.py (دفعة ٢)",
+   "note": "مكتوبة في حزمة الصلاحيات — لسه ما اتنفذتش: محجوبة بتوكن مشروع المتجر الحي عند المالك؛ بتتشغل أول ما المشروع يتفتح.",
+   "sort_order": 1310
+  },
+  {
+   "id": "ST-T-SEC-018",
+   "module": "SEC",
+   "title": "create_order — الكوبونات — كوبون 10% بيخصم من المنتجات بس (خصم 29.9)",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "حزمة صلاحيات — supabase/tests/authz_suite.py (دفعة ٢)",
+   "note": "مكتوبة في حزمة الصلاحيات — لسه ما اتنفذتش: محجوبة بتوكن مشروع المتجر الحي عند المالك؛ بتتشغل أول ما المشروع يتفتح.",
+   "sort_order": 1320
+  },
+  {
+   "id": "ST-T-SEC-019",
+   "module": "SEC",
+   "title": "create_order — الكوبونات — نفس العميل مايستخدمش الكوبون مرتين",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "حزمة صلاحيات — supabase/tests/authz_suite.py (دفعة ٢)",
+   "note": "مكتوبة في حزمة الصلاحيات — لسه ما اتنفذتش: محجوبة بتوكن مشروع المتجر الحي عند المالك؛ بتتشغل أول ما المشروع يتفتح.",
+   "sort_order": 1330
+  },
+  {
+   "id": "ST-T-SEC-020",
+   "module": "SEC",
+   "title": "create_order — الشحن — شحن مجاني فوق الحد (1200 ≥ 1000)",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "حزمة صلاحيات — supabase/tests/authz_suite.py (دفعة ٢)",
+   "note": "مكتوبة في حزمة الصلاحيات — لسه ما اتنفذتش: محجوبة بتوكن مشروع المتجر الحي عند المالك؛ بتتشغل أول ما المشروع يتفتح.",
+   "sort_order": 1340
+  },
+  {
+   "id": "ST-T-SEC-021",
+   "module": "SEC",
+   "title": "RLS — عزل العملاء — عميل 2 يشوف طلبه بس",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "حزمة صلاحيات — supabase/tests/authz_suite.py (دفعة ٢)",
+   "note": "مكتوبة في حزمة الصلاحيات — لسه ما اتنفذتش: محجوبة بتوكن مشروع المتجر الحي عند المالك؛ بتتشغل أول ما المشروع يتفتح.",
+   "sort_order": 1350
+  },
+  {
+   "id": "ST-T-SEC-022",
+   "module": "SEC",
+   "title": "RLS — عزل العملاء — عميل 1 مايشوفش طلبات غيره",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "حزمة صلاحيات — supabase/tests/authz_suite.py (دفعة ٢)",
+   "note": "مكتوبة في حزمة الصلاحيات — لسه ما اتنفذتش: محجوبة بتوكن مشروع المتجر الحي عند المالك؛ بتتشغل أول ما المشروع يتفتح.",
+   "sort_order": 1360
+  },
+  {
+   "id": "ST-T-SEC-023",
+   "module": "SEC",
+   "title": "آلة الحالات — انتقالات ممنوعة — قفز من جديد لشحن بيترفض",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "حزمة صلاحيات — supabase/tests/authz_suite.py (دفعة ٢)",
+   "note": "مكتوبة في حزمة الصلاحيات — لسه ما اتنفذتش: محجوبة بتوكن مشروع المتجر الحي عند المالك؛ بتتشغل أول ما المشروع يتفتح.",
+   "sort_order": 1370
+  },
+  {
+   "id": "ST-T-SEC-024",
+   "module": "SEC",
+   "title": "آلة الحالات — انتقالات مسموحة — جديد → تم التأكيد بيعدي",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "حزمة صلاحيات — supabase/tests/authz_suite.py (دفعة ٢)",
+   "note": "مكتوبة في حزمة الصلاحيات — لسه ما اتنفذتش: محجوبة بتوكن مشروع المتجر الحي عند المالك؛ بتتشغل أول ما المشروع يتفتح.",
+   "sort_order": 1380
+  },
+  {
+   "id": "ST-T-SEC-025",
+   "module": "SEC",
+   "title": "آلة الحالات — بوابة التأكيد — تجهيز من غير تأكيد عميل بيترفض",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "حزمة صلاحيات — supabase/tests/authz_suite.py (دفعة ٢)",
+   "note": "مكتوبة في حزمة الصلاحيات — لسه ما اتنفذتش: محجوبة بتوكن مشروع المتجر الحي عند المالك؛ بتتشغل أول ما المشروع يتفتح.",
+   "sort_order": 1390
+  },
+  {
+   "id": "ST-T-SEC-026",
+   "module": "SEC",
+   "title": "آلة الحالات — بوابة التأكيد — بعد توثيق التأكيد التجهيز بيعدي",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "حزمة صلاحيات — supabase/tests/authz_suite.py (دفعة ٢)",
+   "note": "مكتوبة في حزمة الصلاحيات — لسه ما اتنفذتش: محجوبة بتوكن مشروع المتجر الحي عند المالك؛ بتتشغل أول ما المشروع يتفتح.",
+   "sort_order": 1400
+  },
+  {
+   "id": "ST-T-SEC-027",
+   "module": "SEC",
+   "title": "آلة الحالات — انتقالات مسموحة — تجهيز → شحن بيعدي",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "حزمة صلاحيات — supabase/tests/authz_suite.py (دفعة ٢)",
+   "note": "مكتوبة في حزمة الصلاحيات — لسه ما اتنفذتش: محجوبة بتوكن مشروع المتجر الحي عند المالك؛ بتتشغل أول ما المشروع يتفتح.",
+   "sort_order": 1410
+  },
+  {
+   "id": "ST-T-SEC-028",
+   "module": "SEC",
+   "title": "آلة الحالات — انتقالات مسموحة — شحن → تسليم بيعدي",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "حزمة صلاحيات — supabase/tests/authz_suite.py (دفعة ٢)",
+   "note": "مكتوبة في حزمة الصلاحيات — لسه ما اتنفذتش: محجوبة بتوكن مشروع المتجر الحي عند المالك؛ بتتشغل أول ما المشروع يتفتح.",
+   "sort_order": 1420
+  },
+  {
+   "id": "ST-T-SEC-029",
+   "module": "SEC",
+   "title": "سجل التغييرات — كل انتقال متسجل في سجل التغييرات",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "حزمة صلاحيات — supabase/tests/authz_suite.py (دفعة ٢)",
+   "note": "مكتوبة في حزمة الصلاحيات — لسه ما اتنفذتش: محجوبة بتوكن مشروع المتجر الحي عند المالك؛ بتتشغل أول ما المشروع يتفتح.",
+   "sort_order": 1430
+  },
+  {
+   "id": "ST-T-SEC-030",
+   "module": "SEC",
+   "title": "سجل التغييرات — ممنوع كتابة سجل التغييرات يدويًا",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "حزمة صلاحيات — supabase/tests/authz_suite.py (دفعة ٢)",
+   "note": "مكتوبة في حزمة الصلاحيات — لسه ما اتنفذتش: محجوبة بتوكن مشروع المتجر الحي عند المالك؛ بتتشغل أول ما المشروع يتفتح.",
+   "sort_order": 1440
+  },
+  {
+   "id": "ST-T-SEC-031",
+   "module": "SEC",
+   "title": "آلة الحالات — الإلغاء — إلغاء من غير سبب بيترفض",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "حزمة صلاحيات — supabase/tests/authz_suite.py (دفعة ٢)",
+   "note": "مكتوبة في حزمة الصلاحيات — لسه ما اتنفذتش: محجوبة بتوكن مشروع المتجر الحي عند المالك؛ بتتشغل أول ما المشروع يتفتح.",
+   "sort_order": 1450
+  },
+  {
+   "id": "ST-T-SEC-032",
+   "module": "SEC",
+   "title": "آلة الحالات — الإلغاء — إلغاء بسبب مرمّز بيعدي",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "حزمة صلاحيات — supabase/tests/authz_suite.py (دفعة ٢)",
+   "note": "مكتوبة في حزمة الصلاحيات — لسه ما اتنفذتش: محجوبة بتوكن مشروع المتجر الحي عند المالك؛ بتتشغل أول ما المشروع يتفتح.",
+   "sort_order": 1460
+  },
+  {
+   "id": "ST-T-SEC-033",
+   "module": "SEC",
+   "title": "المخزون — استرجاع الإلغاء — مخزون الإلغاء رجع (قبل الشحن)",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "حزمة صلاحيات — supabase/tests/authz_suite.py (دفعة ٢)",
+   "note": "مكتوبة في حزمة الصلاحيات — لسه ما اتنفذتش: محجوبة بتوكن مشروع المتجر الحي عند المالك؛ بتتشغل أول ما المشروع يتفتح.",
+   "sort_order": 1470
+  },
+  {
+   "id": "ST-T-SEC-034",
+   "module": "SEC",
+   "title": "المخزون — استرجاع الإلغاء — حركة استرجاع المخزون متسجلة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "حزمة صلاحيات — supabase/tests/authz_suite.py (دفعة ٢)",
+   "note": "مكتوبة في حزمة الصلاحيات — لسه ما اتنفذتش: محجوبة بتوكن مشروع المتجر الحي عند المالك؛ بتتشغل أول ما المشروع يتفتح.",
+   "sort_order": 1480
+  },
+  {
+   "id": "ST-T-SEC-035",
+   "module": "SEC",
+   "title": "التقييمات — الربط بطلب مسلّم — تقييم من غير طلب مسلّم بيترفض",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "حزمة صلاحيات — supabase/tests/authz_suite.py (دفعة ٢)",
+   "note": "مكتوبة في حزمة الصلاحيات — لسه ما اتنفذتش: محجوبة بتوكن مشروع المتجر الحي عند المالك؛ بتتشغل أول ما المشروع يتفتح.",
+   "sort_order": 1490
+  },
+  {
+   "id": "ST-T-SEC-036",
+   "module": "SEC",
+   "title": "التقييمات — الربط بطلب مسلّم — تقييم صاحب الطلب المسلّم بيعدي",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "حزمة صلاحيات — supabase/tests/authz_suite.py (دفعة ٢)",
+   "note": "مكتوبة في حزمة الصلاحيات — لسه ما اتنفذتش: محجوبة بتوكن مشروع المتجر الحي عند المالك؛ بتتشغل أول ما المشروع يتفتح.",
+   "sort_order": 1500
+  },
+  {
+   "id": "ST-T-SEC-037",
+   "module": "SEC",
+   "title": "التقييمات — الربط بطلب مسلّم — تقييم واحد لكل عميل لكل منتج (بيتعدّل)",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "حزمة صلاحيات — supabase/tests/authz_suite.py (دفعة ٢)",
+   "note": "مكتوبة في حزمة الصلاحيات — لسه ما اتنفذتش: محجوبة بتوكن مشروع المتجر الحي عند المالك؛ بتتشغل أول ما المشروع يتفتح.",
+   "sort_order": 1510
+  },
+  {
+   "id": "ST-T-SEC-038",
+   "module": "SEC",
+   "title": "التقييمات — الظهور — التقييم الظاهر بيبان للعامة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "حزمة صلاحيات — supabase/tests/authz_suite.py (دفعة ٢)",
+   "note": "مكتوبة في حزمة الصلاحيات — لسه ما اتنفذتش: محجوبة بتوكن مشروع المتجر الحي عند المالك؛ بتتشغل أول ما المشروع يتفتح.",
+   "sort_order": 1520
+  },
+  {
+   "id": "ST-T-SEC-039",
+   "module": "SEC",
+   "title": "التقييمات — الظهور — المخفي بيختفي من العامة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "حزمة صلاحيات — supabase/tests/authz_suite.py (دفعة ٢)",
+   "note": "مكتوبة في حزمة الصلاحيات — لسه ما اتنفذتش: محجوبة بتوكن مشروع المتجر الحي عند المالك؛ بتتشغل أول ما المشروع يتفتح.",
+   "sort_order": 1530
+  },
+  {
+   "id": "ST-T-SEC-040",
+   "module": "SEC",
+   "title": "صلاحيات الأدمن — الأدمن يعدّل الإعدادات",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "حزمة صلاحيات — supabase/tests/authz_suite.py (دفعة ٢)",
+   "note": "مكتوبة في حزمة الصلاحيات — لسه ما اتنفذتش: محجوبة بتوكن مشروع المتجر الحي عند المالك؛ بتتشغل أول ما المشروع يتفتح.",
+   "sort_order": 1540
+  },
+  {
+   "id": "ST-T-SEC-041",
+   "module": "SEC",
+   "title": "صلاحيات الأدمن — adjust_stock للأدمن بس",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "حزمة صلاحيات — supabase/tests/authz_suite.py (دفعة ٢)",
+   "note": "مكتوبة في حزمة الصلاحيات — لسه ما اتنفذتش: محجوبة بتوكن مشروع المتجر الحي عند المالك؛ بتتشغل أول ما المشروع يتفتح.",
+   "sort_order": 1550
+  },
+  {
+   "id": "ST-T-SEC-042",
+   "module": "SEC",
+   "title": "صلاحيات الأدمن — الأدمن يحرّك المخزون بسجل",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "حزمة صلاحيات — supabase/tests/authz_suite.py (دفعة ٢)",
+   "note": "مكتوبة في حزمة الصلاحيات — لسه ما اتنفذتش: محجوبة بتوكن مشروع المتجر الحي عند المالك؛ بتتشغل أول ما المشروع يتفتح.",
+   "sort_order": 1560
+  },
+  {
+   "id": "ST-T-CAT-010",
+   "module": "CAT",
+   "title": "صفحة القسم — «حمّل المزيد» بيجيب 20 منتج في المرة من غير pagination",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "حزمة ٥",
+   "note": "فجوة كتابة",
+   "sort_order": 1570
+  },
+  {
+   "id": "ST-T-CAT-011",
+   "module": "CAT",
+   "title": "فلتر وسورت — درج الفلاتر: عدّاد حي على زرار «عرض النتائج (N منتج)» + chips قابلة للإزالة + الفلاتر في URL قابلة للمشاركة",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "حزمة ٥",
+   "note": "فجوة كتابة",
+   "sort_order": 1580
+  },
+  {
+   "id": "ST-T-CAT-012",
+   "module": "CAT",
+   "title": "صفحة القسم — chips الأقسام الفرعية بتفلتر في نفس الصفحة من غير تنقّل",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "حزمة ٥",
+   "note": "فجوة كتابة",
+   "sort_order": 1590
+  },
+  {
+   "id": "ST-T-CAT-013",
+   "module": "CAT",
+   "title": "الرئيسية — قسم العروض بيختفي بالكامل لو مفيش منتجات عليها خصم",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "حزمة ٥",
+   "note": "فجوة كتابة",
+   "sort_order": 1600
+  },
+  {
+   "id": "ST-T-CAT-014",
+   "module": "CAT",
+   "title": "الرئيسية — «الأكثر مبيعًا» محسوب من عناصر الطلبات المسلّمة بس",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "حزمة ٥ + تقرير قبول 2026-11-25",
+   "note": "فجوة تنفيذ (محجوبة بربط القاعدة الحية) — النوع في كتالوج المتجر: غير محدد (فجوة).",
+   "sort_order": 1610
+  },
+  {
+   "id": "ST-T-PROD-006",
+   "module": "PROD",
+   "title": "صفحة المنتج — تنبيه «باقي N قطع بس» لما مخزون المتغير ≤5",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "حزمة ٣",
+   "note": "فجوة كتابة",
+   "sort_order": 1620
+  },
+  {
+   "id": "ST-T-PROD-007",
+   "module": "PROD",
+   "title": "صفحة المنتج — معرض صور 4:5 بعدّاد ونقط تنقّل (صور حقيقية)",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "حزمة ٣ + تقرير قبول 2026-11-25",
+   "note": "فجوة محتوى (لا صور منتجات حقيقية بعد — إيموجي placeholder) — النوع في كتالوج المتجر: غير محدد (فجوة).",
+   "sort_order": 1630
+  },
+  {
+   "id": "ST-T-PROD-008",
+   "module": "PROD",
+   "title": "صفحة المنتج — زرارا الشراء لاصقان (sticky) في صف أفقي واحد على الموبايل",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "حزمة ٣ + قاعدة مالك الأزرار الأفقية",
+   "note": "فجوة كتابة",
+   "sort_order": 1640
+  },
+  {
+   "id": "ST-T-CART-003",
+   "module": "CART",
+   "title": "سلة الشراء — سطر منتج نفد بعد الإضافة بيتميّز وبيستبعد من الإجمالي",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "حزمة ٢",
+   "note": "فجوة كتابة",
+   "sort_order": 1650
+  },
+  {
+   "id": "ST-T-CART-004",
+   "module": "CART",
+   "title": "سلة الشراء — تنبيه تغيّر سعر على سطر السلة لو السعر اتغير بعد الإضافة",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "حزمة ٢",
+   "note": "فجوة تنفيذ (السعر بيتجمد في السلة محليًا) — النوع في كتالوج المتجر: غير محدد (فجوة).",
+   "sort_order": 1660
+  },
+  {
+   "id": "ST-T-CHK-008",
+   "module": "CHK",
+   "title": "التشيك أوت — رقم موبايل بديل لازم يختلف عن الأساسي وبيتنضف من +20",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "حزمة ٢",
+   "note": "فجوة كتابة",
+   "sort_order": 1670
+  },
+  {
+   "id": "ST-T-CHK-009",
+   "module": "CHK",
+   "title": "التشيك أوت — عدّاد حروف الملحوظات (حد 500) ظاهر وبيمنع الزيادة",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "حزمة ٢",
+   "note": "فجوة كتابة",
+   "sort_order": 1680
+  },
+  {
+   "id": "ST-T-CHK-010",
+   "module": "CHK",
+   "title": "التشيك أوت — فشل شبكة عند التأكيد: رسالة واضحة والسلة والبيانات محفوظة",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "حزمة ٢",
+   "note": "فجوة كتابة",
+   "sort_order": 1690
+  },
+  {
+   "id": "ST-T-TRK-005",
+   "module": "TRK",
+   "title": "التواصل — رسالة تواصل صحيحة بتوصل وبتظهر رسالة النجاح بالنص المحدد",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "حزمة ٦",
+   "note": "فجوة كتابة",
+   "sort_order": 1700
+  },
+  {
+   "id": "ST-T-TRK-006",
+   "module": "TRK",
+   "title": "التتبع — رقم الشحنة ورابط شركة الشحن ظاهرين في التتبع لو موجودين",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "حزمة ٦",
+   "note": "فجوة كتابة",
+   "sort_order": 1710
+  },
+  {
+   "id": "ST-T-TRK-007",
+   "module": "TRK",
+   "title": "الاسترجاع — زرار «ابدأ استرجاع» واتساب برسالة جاهزة فيها رقم الطلب",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "حزمة ٦",
+   "note": "فجوة كتابة",
+   "sort_order": 1720
+  },
+  {
+   "id": "ST-T-TRK-008",
+   "module": "TRK",
+   "title": "التتبع — طلب ملغي/مرتجع: الخط الزمني بيقف وسبب مختصر للعميل ظاهر",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "حزمة ٦",
+   "note": "فجوة كتابة",
+   "sort_order": 1730
+  },
+  {
+   "id": "ST-T-ORD-001",
+   "module": "ORD",
+   "title": "آلة الحالات — فشل التسليم: إعادة شحن مسموحة مرتين بالكتير وبعدها تتقفل",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "حزمة ٢",
+   "note": "فجوة كتابة",
+   "sort_order": 1740
+  },
+  {
+   "id": "ST-T-ORD-002",
+   "module": "ORD",
+   "title": "آلة الحالات — مرتجع بعد التسليم: المخزون مايرجعش تلقائيًا — «بانتظار فحص» لحد قرار الأدمن (سليم/تالف)",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "حزمة ٢ + حزمة ٧ (س٩)",
+   "note": "فجوة (سيناريو قبول س٩ لسه ما اتنفذش)",
+   "sort_order": 1750
+  },
+  {
+   "id": "ST-T-ORD-003",
+   "module": "ORD",
+   "title": "آلة الحالات — إلغاء «طلب مكرر» بيتربط برقم الطلب الأصلي",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "حزمة ٢",
+   "note": "فجوة كتابة",
+   "sort_order": 1760
+  },
+  {
+   "id": "ST-T-ORD-004",
+   "module": "ORD",
+   "title": "آلة الحالات — إلغاء «العميل مش بيرد» بيترفض بأقل من 3 محاولات موثقة في اللوحة",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "حزمة ٢ + حزمة ٤",
+   "note": "فجوة كتابة",
+   "sort_order": 1770
+  },
+  {
+   "id": "ST-T-ORD-005",
+   "module": "ORD",
+   "title": "آلة الحالات — أسباب ما بعد الشحن منفصلة (رفض عند الباب/تالف/مقاس غلط)",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "حزمة ٢",
+   "note": "فجوة كتابة",
+   "sort_order": 1780
+  },
+  {
+   "id": "ST-T-ADM-020",
+   "module": "ADM",
+   "title": "دخول الأدمن — ضيف يفتح /admin بيتحوّل لصفحة الدخول + دور الأدمن من القاعدة مش من الواجهة",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "حزمة ٤ + حزمة ٧ (س١٠)",
+   "note": "فجوة (محجوبة بربط القاعدة الحية — دفعة ٢) — النوع في كتالوج المتجر: غير محدد (فجوة).",
+   "sort_order": 1790
+  },
+  {
+   "id": "ST-T-ADM-021",
+   "module": "ADM",
+   "title": "الداشبورد — تنبيه Realtime فوري عند وصول طلب جديد للوحة",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "حزمة ٤",
+   "note": "فجوة (محجوبة بربط القاعدة الحية — Realtime) — النوع في كتالوج المتجر: غير محدد (فجوة).",
+   "sort_order": 1800
+  },
+  {
+   "id": "ST-T-ADM-022",
+   "module": "ADM",
+   "title": "المنتجات والمخزون — زرارا +/− في مصفوفة المخزون بيحرّكوا المخزون فورًا وبيتسجلوا",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "حزمة ٤",
+   "note": "فجوة كتابة",
+   "sort_order": 1810
+  },
+  {
+   "id": "ST-T-ADM-023",
+   "module": "ADM",
+   "title": "المنتجات — منتج جديد من اللوحة بيظهر في المتجر بصوره ومتغيراته",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "حزمة ٤",
+   "note": "فجوة (محجوبة بربط القاعدة الحية — المنتجات المحلية للوحة بس حاليًا) — النوع في كتالوج المتجر: غير محدد (فجوة).",
+   "sort_order": 1820
+  },
+  {
+   "id": "ST-T-RPT-024",
+   "module": "RPT",
+   "title": "التقارير — زرار «تصدير» بينزّل CSV ببيانات الفترة المفلترة",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "حزمة التقارير P1",
+   "note": "فجوة كتابة",
+   "sort_order": 1830
+  },
+  {
+   "id": "ST-T-RPT-025",
+   "module": "RPT",
+   "title": "التقارير — فلتر فترة أطول من سنة بيترفض بالرسالة المحددة",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "حزمة التقارير P1",
+   "note": "فجوة كتابة",
+   "sort_order": 1840
+  },
+  {
+   "id": "ST-T-CPN-017",
+   "module": "CPN",
+   "title": "الكوبونات — تقرير مصغر لكل كود في شاشة الأدمن (طلبات استخدمته + إجمالي الخصم)",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "حزمة P1-أ",
+   "note": "فجوة كتابة",
+   "sort_order": 1850
+  },
+  {
+   "id": "ST-T-GATE-001",
+   "module": "GATE",
+   "title": "فحص الأسرار — فحص gitleaks بقواعد محملة موثقة (222 قاعدة) + سر مزروع بيتمسك (كنترول إيجابي)",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "بوابة خروج فيز ٢ — أمان",
+   "note": "المتوقع: الريبو نضيف والمزروع بيتمسك بقاعدة private-key",
+   "sort_order": 1860
+  },
+  {
+   "id": "ST-T-GATE-002",
+   "module": "GATE",
+   "title": "سطر الإصدار — سطر الإصدار من بيانات البناء ظاهر في التطبيق وأول شاشة",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "قاعدة مالك 2026-11-25 + بوابة خروج فيز ٢",
+   "note": "المتوقع: «الإصدار X — نُشر [تاريخ/وقت البناء]» ظاهر في البانر والفوتر",
+   "sort_order": 1870
+  },
+  {
+   "id": "ST-T-GATE-003",
+   "module": "GATE",
+   "title": "CI — CI أخضر على آخر كوميت (build + secret-scan)",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "بوابة خروج فيز ٢",
+   "note": "المتوقع: التشغيل ناجح بالكامل قبل أي اعتبار للدمج",
+   "sort_order": 1880
+  },
+  {
+   "id": "ST-T-GATE-004",
+   "module": "GATE",
+   "title": "مراجعة QA — QA PASS مستقل موثق قبل أي دمج/نشر",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "حزمة ٧ + بوابة خروج فيز ٢",
+   "note": "فجوة عملية (CI أخضر بس لحد دلوقتي) — النوع في كتالوج المتجر: غير محدد (فجوة).",
+   "sort_order": 1890
+  },
+  {
+   "id": "ST-T-GATE-005",
+   "module": "GATE",
+   "title": "الأداء — زمن تحميل الصفحات على شبكة ضعيفة (3G بطيئة) أقل من ثانيتين",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "حزمة ٧",
+   "note": "فجوة قياس (مسجلة غير حاجبة في تقرير القبول) — النوع في كتالوج المتجر: غير محدد (فجوة).",
+   "sort_order": 1900
+  },
+  {
+   "id": "ST-T-GATE-006",
+   "module": "GATE",
+   "title": "الصور — صور المنتجات WebP مضغوطة في كل البطاقات والصفحات",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "حزمة ٧",
+   "note": "فجوة محتوى (لا صور حقيقية بعد) — النوع في كتالوج المتجر: غير محدد (فجوة).",
+   "sort_order": 1910
+  }
+ ],
+ "runs": [
+  {
+   "id": "ST-RUN-E2E-20251125",
+   "label": "جولة القبول الأساسية — test_e2e + test_freeship (375px)",
+   "environment": "محلي — بناء المتجر + Playwright",
+   "executor": "مسار المتجر",
+   "tester_id": "store-track",
+   "run_at": "2026-11-25T12:00:00+02:00",
+   "build_ref": "قبول 2026-11-25",
+   "note": "موثقة في docs/acceptance-2026-11-25 (results.json) + تقرير القبول.",
+   "results": [
+    {
+     "case_id": "ST-T-CAT-001",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-CAT-002",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-CAT-003",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-PROD-001",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-PROD-002",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-PROD-003",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-PROD-004",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-PROD-005",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-CAT-004",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-CART-001",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-CART-002",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-CHK-001",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-CHK-002",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-CHK-003",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-CHK-004",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-TRK-001",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-TRK-002",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-CAT-005",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-CAT-006",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-CAT-007",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-CAT-008",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-TRK-003",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-CHK-005",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-CAT-009",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-CHK-006",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-CHK-007",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-TRK-004",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    }
+   ]
+  },
+  {
+   "id": "ST-RUN-ADMIN-20251125",
+   "label": "جولة قبول لوحة التحكم — test_admin.py (دفعة ٥)",
+   "environment": "محلي — Playwright 375px",
+   "executor": "مسار المتجر",
+   "tester_id": "store-track",
+   "run_at": "2026-11-25T13:00:00+02:00",
+   "build_ref": "دفعة ٥",
+   "note": "موثقة في docs/acceptance-2026-11-25 (results-admin.json).",
+   "results": [
+    {
+     "case_id": "ST-T-ADM-001",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-ADM-002",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-ADM-003",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-ADM-004",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-ADM-005",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-ADM-006",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-ADM-007",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-ADM-008",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-ADM-009",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-ADM-010",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-ADM-011",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-ADM-012",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-ADM-013",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-ADM-014",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-ADM-015",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-ADM-016",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-ADM-017",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-ADM-018",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-ADM-019",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    }
+   ]
+  },
+  {
+   "id": "ST-RUN-REPORTS-20251125",
+   "label": "جولة قبول التقارير — test_reports (دفعة ٨)",
+   "environment": "محلي — Playwright 375px",
+   "executor": "مسار المتجر",
+   "tester_id": "store-track",
+   "run_at": "2026-11-25T14:00:00+02:00",
+   "build_ref": "دفعة ٨ (P1)",
+   "note": "موثقة في docs/acceptance-2026-11-25.",
+   "results": [
+    {
+     "case_id": "ST-T-RPT-001",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-RPT-002",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-RPT-003",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-RPT-004",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-RPT-005",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-RPT-006",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-RPT-007",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-RPT-008",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-RPT-009",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-RPT-010",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-RPT-011",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-RPT-012",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-RPT-013",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-RPT-014",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-RPT-015",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-RPT-016",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-RPT-017",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-RPT-018",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-RPT-019",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-RPT-020",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-RPT-021",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-RPT-022",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-RPT-023",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    }
+   ]
+  },
+  {
+   "id": "ST-RUN-COUPONS-20261126",
+   "label": "جولة قبول الكوبونات — test_coupons.py (دفعة ٩)",
+   "environment": "محلي — Playwright 375px",
+   "executor": "مسار المتجر",
+   "tester_id": "store-track",
+   "run_at": "2026-11-26T12:00:00+02:00",
+   "build_ref": "دفعة ٩ (P1-أ)",
+   "note": "موثقة في docs/acceptance-2026-11-25.",
+   "results": [
+    {
+     "case_id": "ST-T-CPN-001",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-CPN-002",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-CPN-003",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-CPN-004",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-CPN-005",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-CPN-006",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-CPN-007",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-CPN-008",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-CPN-009",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-CPN-010",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-CPN-011",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-CPN-012",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-CPN-013",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-CPN-014",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-CPN-015",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-CPN-016",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    }
+   ]
+  },
+  {
+   "id": "ST-RUN-ABANDONED-20261126",
+   "label": "جولة قبول السلة المتروكة — test_abandoned.py (دفعة ١٠)",
+   "environment": "محلي — Playwright 375px",
+   "executor": "مسار المتجر",
+   "tester_id": "store-track",
+   "run_at": "2026-11-26T13:00:00+02:00",
+   "build_ref": "دفعة ١٠ (P1-ب)",
+   "note": "موثقة في docs/acceptance-2026-11-25.",
+   "results": [
+    {
+     "case_id": "ST-T-ABN-001",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-ABN-002",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-ABN-003",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-ABN-004",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-ABN-005",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-ABN-006",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-ABN-007",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-ABN-008",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-ABN-009",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-ABN-010",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-ABN-011",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-ABN-012",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    }
+   ]
+  },
+  {
+   "id": "ST-RUN-REVIEWS-20261126",
+   "label": "جولة قبول التقييمات — test_reviews.py (دفعة ١١)",
+   "environment": "محلي — Playwright 375px",
+   "executor": "مسار المتجر",
+   "tester_id": "store-track",
+   "run_at": "2026-11-26T14:00:00+02:00",
+   "build_ref": "دفعة ١١ (P1-ج)",
+   "note": "موثقة في docs/acceptance-2026-11-25.",
+   "results": [
+    {
+     "case_id": "ST-T-REV-001",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-REV-002",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-REV-003",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-REV-004",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-REV-005",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-REV-006",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-REV-007",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-REV-008",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-REV-009",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-REV-010",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-REV-011",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-REV-012",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-REV-013",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-REV-014",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-REV-015",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-REV-016",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    },
+    {
+     "case_id": "ST-T-REV-017",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "ناجحة في الجولة الموثقة (ملف نتائج الجولة في docs/acceptance-2026-11-25)."
+    }
+   ]
+  },
+  {
+   "id": "ST-RUN-CI-20261128",
+   "label": "CI على main — build + فحص أسرار gitleaks",
+   "environment": "GitHub Actions — ريبو المتجر",
+   "executor": "GitHub Actions",
+   "tester_id": "github-actions",
+   "run_at": "2026-11-28T12:00:00+02:00",
+   "build_ref": "main — كتالوج 4359523",
+   "note": "فحص الأسرار موثق في docs/SECRET-SCAN.md (222 قاعدة + كنترول إيجابي).",
+   "results": [
+    {
+     "case_id": "ST-T-GATE-001",
+     "result": "pass",
+     "tester_id": "github-actions",
+     "note": "خضراء في CI وموثقة عند مسار المتجر."
+    },
+    {
+     "case_id": "ST-T-GATE-003",
+     "result": "pass",
+     "tester_id": "github-actions",
+     "note": "خضراء في CI وموثقة عند مسار المتجر."
+    }
+   ]
+  },
+  {
+   "id": "ST-RUN-MANUAL-20251125",
+   "label": "تنفيذ يدوي حي موثق — سطر الإصدار",
+   "environment": "المتجر على 375px",
+   "executor": "مسار المتجر",
+   "tester_id": "store-track",
+   "run_at": "2026-11-25T15:00:00+02:00",
+   "build_ref": "إصدار 2026-11-25",
+   "note": "لقطة موثقة: 14-version-line-375.png.",
+   "results": [
+    {
+     "case_id": "ST-T-GATE-002",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "اتنفذت حيًّا 2026-11-25 — لقطة موثقة عند مسار المتجر."
+    }
+   ]
+  }
+ ],
+ "defects": [
+  {
+   "id": "ST-D1",
+   "case_id": "ST-T-TRK-004",
+   "title": "«طلباتي» والتتبع صفحة بيضاء بعد التشيك أوت — loadOrders كانت بتقرأ مفاتيح التخزين المساعدة (order-key/order-number) كطلبات",
+   "severity": "medium",
+   "status": "fixed",
+   "source": "كتالوج المتجر — كيس الرجوع ST-T-TRK-004؛ اتصلح في 96d8213 واتغطى في جولة القبول",
+   "evidence_url": null,
+   "opened_at": "2026-11-25",
+   "closed_at": "2026-11-25",
+   "note": "العيب اتكشف في جولة القبول واتصلح واتغطى بكيس رجوع دائم."
+  },
+  {
+   "id": "ST-D2",
+   "case_id": "ST-T-REV-017",
+   "title": "زرار التقييم/التعديل بيختفي بعد حفظ تقييم من صفحة المنتج",
+   "severity": "low",
+   "status": "fixed",
+   "source": "كتالوج المتجر — كيس الرجوع ST-T-REV-017؛ اتكشف واتصلح في دفعة ١١",
+   "evidence_url": null,
+   "opened_at": "2026-11-26",
+   "closed_at": "2026-11-26",
+   "note": "اتصلح في نفس الدفعة واتغطى بكيس رجوع دائم."
+  }
+ ]
+}
