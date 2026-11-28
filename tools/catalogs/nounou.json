@@ -1,1 +1,1452 @@
-{"cases":[{"case_state":"gap","id":"NN-T-GAP-001","kind":"manual","module":"فجوات","note":"أول ما الكتالوج يوصل يتبذر بنفس الباذر الموحّد ويظهر في /os/testing — الفجوة دي بتتقفل بوصوله","source":"تكليف مدير 2026-11-28 — مسار نونو يبني الكتالوج من حزمة مرجعه ويسلّمه لمسؤول اوس للبذر بالصيغة الموحّدة (docs/TESTING-CATALOG-FORMAT.md)","title":"كتالوج اختبار نونو الكامل من حزمة مرجعه — لسه ما اتسلّمش"}],"defects":[],"project_name":"نونو — نظام الحضانة","project_ref":"P-3A-8","runs":[]}
+{
+ "project_ref": "P-3A-8",
+ "project_name": "نونو — نظام الحضانة",
+ "cases": [
+  {
+   "id": "NN-T-AUTH-001",
+   "module": "الدخول والعضوية",
+   "title": "إنشاء حضانة — إنشاء حضانة ذرّي بمالك",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "scripts/authz_tests.py — مجموعة التفويض (248 فحصًا، npm run check) سطور 234–255",
+   "note": "خطوات: 1) مجهول ينادي create_nursery 2) مالك جديد ينشئ حضانة 3) اسم فارغ · متوقع: المجهول مرفوض (مصادقة لازمة)؛ الإنشاء يرجع معرّفًا؛ صف الإعدادات وعضوية المالك النشطة يُنشآن ذرّيًا؛ الاسم الفارغ مرفوض",
+   "sort_order": 10
+  },
+  {
+   "id": "NN-T-TENANT-001",
+   "module": "عزل المستأجرين",
+   "title": "إغلاق المجهول — المجهول لا يرى أي جدول مستأجر",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "scripts/authz_tests.py — مجموعة التفويض (248 فحصًا، npm run check) سطور 343–355",
+   "note": "خطوات: 1) قراءة مجهولة لكل جدول في TENANT_TABLES ‏(16 جدولًا) 2) قراءة child_balances 3) محاولة إدراج طفل/فاتورة كمجهول · متوقع: كل القراءات 200 بقائمة فارغة؛ الإدراج 401/403",
+   "sort_order": 20
+  },
+  {
+   "id": "NN-T-CHILD-001",
+   "module": "الأطفال والفصول",
+   "title": "صلاحيات المالك — المالك يدير أطفاله وفصوله فقط",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "scripts/authz_tests.py — مجموعة التفويض (248 فحصًا، npm run check) سطور 362–391",
+   "note": "خطوات: 1) المالك يقرأ حضانته وأطفاله 2) يدرج فصلًا وطفلًا 3) يعدّل الطفل 4) يحذف الطفل · متوقع: يقرأ بياناته بالظبط؛ الإدراج 201؛ التعديل يظهر؛ الحذف يزيل الصف",
+   "sort_order": 30
+  },
+  {
+   "id": "NN-T-FIN-001",
+   "module": "المالية",
+   "title": "فواتير ومدفوعات المالك — دورة فاتورة كاملة برقم إيصال وعكس",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "scripts/authz_tests.py — مجموعة التفويض (248 فحصًا، npm run check) سطور 397–482",
+   "note": "خطوات: 1) إدراج فاتورة وسطر ودفع نقدي 2) رقم إيصال عبر next_receipt_no 3) إلغاء فاتورة بدفع حي 4) دفع عكسي 5) إلغاء بعد العكس 6) قراءة الأرصدة · متوقع: الدفع بلا receipt_no يأخذه من المشغّل؛ الإلغاء مع دفع حي مرفوض؛ العكس يعمل ويأخذ رقم إيصال؛ الإلغاء بعد العكس ينجح؛ الرصيد 800 إجمالي/100 مدفوع يظهر صح",
+   "sort_order": 40
+  },
+  {
+   "id": "NN-T-SET-001",
+   "module": "الإعدادات والهوية",
+   "title": "إعدادات الحضانة — المالك يقرأ ويحدّث إعداداته",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "scripts/authz_tests.py — مجموعة التفويض (248 فحصًا، npm run check) سطور 469–476",
+   "note": "خطوات: 1) قراءة nursery_settings 2) تحديثها · متوقع: صف واحد يرجع؛ التحديث يظهر في القراءة التالية",
+   "sort_order": 50
+  },
+  {
+   "id": "NN-T-CHILD-002",
+   "module": "الأطفال والفصول",
+   "title": "قراءة الموظفة — موظفة تقرأ أطفال وتقارير حضانتها والتوكنات هاش فقط",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "scripts/authz_tests.py — مجموعة التفويض (248 فحصًا، npm run check) سطور 492–502",
+   "note": "خطوات: 1) موظفة تقرأ أطفال حضانتها 2) تقاريرها اليومية 3) صفوف توكنات البوابة · متوقع: القراءة تعمل داخل حضانتها؛ صفوف التوكنات تظهر بقيمة الهاش فقط — لا توكن خام أبدًا",
+   "sort_order": 60
+  },
+  {
+   "id": "NN-T-AUTH-002",
+   "module": "الدخول والعضوية",
+   "title": "مصفوفة الصلاحيات — مفتاح صلاحية يفتح ويقفل الإدراج",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "scripts/authz_tests.py — مجموعة التفويض (248 فحصًا، npm run check) سطور 534–574 (حلقات مفاتيح×جداول)",
+   "note": "خطوات: 1) لكل مفتاح صلاحية: موظفة بدونه تحاول الإدراج في الجداول المرتبطة 2) بالمفتاح تحاول تاني 3) can_take_attendance تدرج يوم فصل وحضورًا · متوقع: بلا المفتاح الإدراج مرفوض؛ بالمفتاح ينجح؛ حضور الفصل يُدرج بصلاحية الحضور",
+   "sort_order": 70
+  },
+  {
+   "id": "NN-T-ATTEND-001",
+   "module": "الحضور والاستلام",
+   "title": "تسليم الأطفال — التسليم بلا مستلم مرفوض",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "scripts/authz_tests.py — مجموعة التفويض (248 فحصًا، npm run check) سطور 607–631",
+   "note": "خطوات: 1) تسليم بلا handed_to 2) تسليم «باب البيت» صراحة 3) تراجع إلى pending 4) تسليم لمستلم مسمّى · متوقع: الأول مرفوض (handed_to_required)؛ الباقي ينجح ويُسجل كما هو",
+   "sort_order": 80
+  },
+  {
+   "id": "NN-T-REPORT-001",
+   "module": "التقارير والصور",
+   "title": "تقارير وصور — تقرير لغائب وصورة بلا موافقة مرفوضان",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "scripts/authz_tests.py — مجموعة التفويض (248 فحصًا، npm run check) سطور 646–664",
+   "note": "خطوات: 1) تقرير يومي لطفل غائب 2) ربط صورة لطفل بلا موافقة تصوير 3) ربط صورة لطفل موافق · متوقع: الأول مرفوض (report_for_absent_child)؛ الثاني مرفوض (photo_consent_required)؛ الثالث مقبول",
+   "sort_order": 90
+  },
+  {
+   "id": "NN-T-FIN-002",
+   "module": "المالية",
+   "title": "حماية المالية من الموظفين — الموظفة لا تلمس المالية إطلاقًا",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "scripts/authz_tests.py — مجموعة التفويض (248 فحصًا، npm run check) سطور 669–736",
+   "note": "خطوات: 1) قراءة جداول FINANCE_TABLES الأربعة 2) إدراج فيها 3) تحديث فاتورة/سطر/دفعة 4) تحديث عدادات الإيصالات 5) حذف منها 6) قراءة child_balances · متوقع: الكل مرفوض/فارغ: لا قراءة ولا إدراج ولا تحديث ولا حذف — المالية للمالك فقط عند RLS ولا مفتاح صلاحية مالية للموظفين",
+   "sort_order": 100
+  },
+  {
+   "id": "NN-T-TENANT-002",
+   "module": "عزل المستأجرين",
+   "title": "عزل عبر الحضانات — حضانة B لا ترى ولا تمس حضانة A",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "scripts/authz_tests.py — مجموعة التفويض (248 فحصًا، npm run check) سطور 750–781",
+   "note": "خطوات: 1) مالك B يقرأ جداول A 2) يدرج طفلًا/فاتورة في A 3) يعدّل طفل A 4) يحذف تقرير A 5) موظفة A تقرأ B 6) مالك B يقرأ أطفاله (عقلانية) · متوقع: قراءات B في A فارغة؛ كل الكتابات مرفوضة؛ قراءة B لأطفاله تعمل",
+   "sort_order": 110
+  },
+  {
+   "id": "NN-T-PORTAL-001",
+   "module": "بوابة ولي الأمر",
+   "title": "توكن البوابة — النظرة العامة — توكن صالح يفتح طفله المرتبط فقط",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "scripts/authz_tests.py — مجموعة التفويض (248 فحصًا، npm run check) سطور 789–811",
+   "note": "خطوات: 1) نظرة عامة بتوكن صالح 2) بأنواع توكنات فاسدة (غير صالح/منتهٍ/ملغي) 3) فحص last_used_at بعد قبول ورفض (3A-350) · متوقع: الصالح يرجع الطفل المرتبط فقط؛ الفاسد مرفوض؛ القبول يحدّث last_used_at والمرفوض لا يحدّثه أبدًا",
+   "sort_order": 120
+  },
+  {
+   "id": "NN-T-PORTAL-002",
+   "module": "بوابة ولي الأمر",
+   "title": "توكن البوابة — يوم الطفل — يوم طفل مرتبط فقط",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "scripts/authz_tests.py — مجموعة التفويض (248 فحصًا، npm run check) سطور 817–828",
+   "note": "خطوات: 1) يوم طفل مرتبط بالتوكن 2) يوم طفل غير مرتبط 3) توكن غير صالح · متوقع: المرتبط يرجع؛ غير المرتبط مرفوض؛ غير الصالح ‏400+",
+   "sort_order": 130
+  },
+  {
+   "id": "NN-T-SEC-001",
+   "module": "الأمان",
+   "title": "دوال داخلية — دوال الخدمة الداخلية service_role فقط",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "scripts/authz_tests.py — مجموعة التفويض (248 فحصًا، npm run check) سطور 900–923",
+   "note": "خطوات: 1) مجهول ومالك يناديان nursery_portal_photo_path 2) portal_token_resolve 3) expired_child_photos 4) delete_expired_child_photo · متوقع: الكل مرفوض للمجهول وللمالك — التنفيذ بـservice_role فقط (مسار الصور والاحتفاظ)",
+   "sort_order": 140
+  },
+  {
+   "id": "NN-T-PORTAL-003",
+   "module": "بوابة ولي الأمر",
+   "title": "استبدال التوكن — استبدال توكن ولي يقتل القديم فورًا",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "scripts/authz_tests.py — مجموعة التفويض (248 فحصًا، npm run check) سطور 931–945",
+   "note": "خطوات: 1) مجهول يحاول الاستبدال 2) المالك يستبدل عبر RPC 3) القديم يُستخدم 4) الجديد يُستخدم · متوقع: المجهول مرفوض؛ القديم مرفوض فورًا بعد الاستبدال؛ الجديد يعمل",
+   "sort_order": 150
+  },
+  {
+   "id": "NN-T-PORTAL-004",
+   "module": "بوابة ولي الأمر",
+   "title": "مدفوعات البوابة — إثبات دفع من البوابة: إرسال وإلغاء وانزلاق انتهاء",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "scripts/authz_tests.py — مجموعة التفويض (248 فحصًا، npm run check) سطور 953–991",
+   "note": "خطوات: 1) ولي يرسل دفعة (غير مؤكدة) 2) يلغيها بتوكنه 3) يلغي الملغاة تاني 4) resolve ناجح 5) جلسة جهاز ملغاة تنادي · متوقع: الإرسال يعمل كغير مؤكد؛ الإلغاء يعمل؛ الإلغاء المكرر مرفوض؛ الانتهاء ينزلق +180 يومًا عند resolve ناجح؛ الجلسة الملغاة تموت عند أول نداء",
+   "sort_order": 160
+  },
+  {
+   "id": "NN-T-AUTH-003",
+   "module": "الدخول والعضوية",
+   "title": "بريد الدعوة — دالة send-invite-email مقفولة بصلاحية المالك",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "scripts/authz_tests.py — مجموعة التفويض (248 فحصًا، npm run check) سطور 999–1009",
+   "note": "خطوات: 1) مجهول يناديها 2) موظفة غير مالكة 3) مالك لدعوة غير موجودة · متوقع: المجهول مرفوض؛ غير المالكة مرفوضة؛ دعوة غير موجودة ‏404 بلا أي إرسال",
+   "sort_order": 170
+  },
+  {
+   "id": "NN-T-MSG-001",
+   "module": "الرسائل والتعميمات",
+   "title": "رسائل البوابة — ولي يراسل الحضانة من البوابة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "scripts/authz_tests.py — مجموعة التفويض (248 فحصًا، npm run check) سطور 1021–1034",
+   "note": "خطوات: 1) ولي يرسل رسالة بتوكنه 2) يقرأ خيطه 3) توكن غير صالح يقرأ خيوطًا · متوقع: الإرسال يعمل؛ المرسل يقرأ خيطه؛ غير الصالح لا يقرأ أي خيط",
+   "sort_order": 180
+  },
+  {
+   "id": "NN-T-ATTEND-002",
+   "module": "الحضور والاستلام",
+   "title": "أكواد الاستلام — كود الاستلام: خطأ يُسجل وصحيح يعمل مرة واحدة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "scripts/authz_tests.py — مجموعة التفويض (248 فحصًا، npm run check) سطور 1045–1069 (5 فحوص)",
+   "note": "خطوات: 1) كود خاطئ 2) فحص سجل النشاط 3) الكود الصحيح 4) إعادة استخدام نفس الكود 5) عضو حضانة أخرى يتحقق · متوقع: الخاطئ mismatch ومحاولته في activity_log؛ الصحيح ok:true ويُستهلك؛ الثاني used مرفوض؛ عضو الحضانة الأخرى forbidden",
+   "sort_order": 190
+  },
+  {
+   "id": "NN-T-FIN-003",
+   "module": "المالية",
+   "title": "مصروفات وخزنة وموردون — العمق المالي للمالك فقط",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "scripts/authz_tests.py — مجموعة التفويض (248 فحصًا، npm run check) سطور 1077–1148",
+   "note": "خطوات: 1) مالك يسجل مصروفًا 2) موظفة ترى/تسجل مصروفات 3) قيد خزنة 4) إغلاق يوم خزنة ثم تعديله 5) موردون وأوامر شراء 6) اعتمادات معلقة · متوقع: المالك يعمل في الكل؛ الموظفة لا ترى ولا تسجل؛ اليوم المغلق مجمّد خادميًا بالمشغّل؛ الاعتمادات المعلقة للمالك فقط",
+   "sort_order": 200
+  },
+  {
+   "id": "NN-T-PUBLIC-001",
+   "module": "الموقع العام والاكتشاف",
+   "title": "الصفحة العامة — صفحة عامة مفعّلة تُقرأ مجهولًا ومعطّلة تختفي",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "scripts/authz_tests.py — مجموعة التفويض (248 فحصًا، npm run check) سطور 1161–1231",
+   "note": "خطوات: 1) مجهول يقرأ صفحة مفعّلة 2) طرق دفع الحضانة 3) تتبع مشاهدة 4) المالك يقرأ أحداث التتبع 5) تتبع slug مجهول 6) صفحة معطّلة · متوقع: المفعّلة ترجع بالفصول وطرق الدفع؛ التتبع يُسجل ويُقرأ عند المالك؛ slug المجهول no-op صامت؛ المعطّلة 404",
+   "sort_order": 210
+  },
+  {
+   "id": "NN-T-PUBLIC-002",
+   "module": "الموقع العام والاكتشاف",
+   "title": "المنشورات العامة — منشورات الصفحة: المنشور فقط يظهر",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "scripts/authz_tests.py — مجموعة التفويض (248 فحصًا، npm run check) سطور 1199–1222 (3A-891)",
+   "note": "خطوات: 1) مالك ينشئ منشورًا ومسودة 2) مالك حضانة أخرى ينشر هنا 3) مجهول يقرأ public_posts مباشرة 4) مجهول يقرأ الصفحة · متوقع: إنشاء المالك يعمل؛ مالك آخر مرفوض؛ القراءة المباشرة صفر — RPC فقط؛ الصفحة تعرض المنشور فقط بلا المسودة",
+   "sort_order": 220
+  },
+  {
+   "id": "NN-T-BUS-001",
+   "module": "الباص",
+   "title": "الباص الحي — جلسة تتبع حية كاملة بصلاحية وحراسة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "scripts/authz_tests.py — مجموعة التفويض (248 فحصًا، npm run check) سطور 1274–1338 (13 فحصًا، 3A-414)",
+   "note": "خطوات: 1) موظفة بلا can_manage_bus تبدأ 2) مالك حضانة أخرى يبدأ هنا 3) المالك يبدأ 4) بدء ثانٍ 5) نشر موقف 6) خط عرض خارج النطاق 7) ولي طفله على الرحلة يقرأ الموقف 8) ولي بلا طفل على الرحلة 9) توكن غير صالح 10) قراءة مجهولة مباشرة 11) إنهاء 12) قراءة بعد الإنهاء 13) تحديث جلسة منتهية · متوقع: البدء بصلاحية الباص فقط وبنفس الحضانة؛ البدء الثاني يرجع نفس الجلسة؛ خارج النطاق مرفوض؛ الرؤية لمن طفله على الرحلة فقط؛ بعد الإنهاء لا شيء يُرى ولا يُحدّث",
+   "sort_order": 230
+  },
+  {
+   "id": "NN-T-PUSH-001",
+   "module": "الموبايل والإشعارات الفورية",
+   "title": "توكنات الإشعارات — تسجيل توكن دفع: RPC فقط وبوابة إعداد",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "scripts/authz_tests.py — مجموعة التفويض (248 فحصًا، npm run check) سطور 1345–1449 (19 فحصًا، 3A-412)",
+   "note": "خطوات: 1) قراءات مجهولة مباشرة للجدولين 2) تسجيل مجهول/غير عضو 3) مالك يسجل أندرويد 4) إعادة تسجيل نفس المنصة 5) موظفة تسجل iOS 6) منصة غير صالحة/توكن قصير 7) كتابة مباشرة للجدولين 8) قراءة الأعضاء 9) enqueue_staff_push من عميل 10) إثبات دفع مع push_enabled=false ثم =true 11) طلب جولة مع التفعيل · متوقع: المباشر مرفوض والكتابة عبر RPC فقط؛ إعادة التسجيل upsert بصف واحد؛ enqueue داخلي ملغي للعملاء؛ مع الإيقاف لا شيء يصطف؛ مع التفعيل الإثبات والجولة يصطفان لكل الأعضاء النشطين",
+   "sort_order": 240
+  },
+  {
+   "id": "NN-T-PUBLIC-003",
+   "module": "الموقع العام والاكتشاف",
+   "title": "الدعوات العامة — دعوة عامة تُحل بالكود",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "scripts/authz_tests.py — مجموعة التفويض (248 فحصًا، npm run check) سطور 1460–1621",
+   "note": "خطوات: 1) حل دعوة بكودها 2) كود مجهول 3) بانر/ستيكر/لون علامة على الصفحة · متوقع: الكود الصحيح يحل الدعوة؛ المجهول miss نظيف بلا خطأ خام؛ عناصر الهوية المختارة تظهر على الصفحة",
+   "sort_order": 250
+  },
+  {
+   "id": "NN-T-MSG-002",
+   "module": "الرسائل والتعميمات",
+   "title": "التعميمات وRSVP — تعميم بنطاق وصول ورد بضيوف",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "scripts/authz_tests.py — مجموعة التفويض (248 فحصًا، npm run check) سطور 1503–1531",
+   "note": "خطوات: 1) ولي يقرأ تعميمًا 2) يرد بعدد ضيوف 3) فحص بقاء الرد 4) توكن view-only يرد · متوقع: القراءة تُتتبع؛ الرد يثبت بعدده؛ view-only لا يرد",
+   "sort_order": 260
+  },
+  {
+   "id": "NN-T-PUBLIC-004",
+   "module": "الموقع العام والاكتشاف",
+   "title": "المناسبات — سنة المناسبات العامة وأرشيف الصور",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "scripts/authz_tests.py — مجموعة التفويض (248 فحصًا، npm run check) سطور 1541–1547",
+   "note": "خطوات: 1) مجهول يقرأ سنة مناسبات الحضانة 2) يقرأ أرشيف صور المناسبات مباشرة · متوقع: السنة تُعرض؛ الأرشيف مغلق للمجهول",
+   "sort_order": 270
+  },
+  {
+   "id": "NN-T-PUBLIC-005",
+   "module": "الموقع العام والاكتشاف",
+   "title": "حجز جولة — زائر يحجز جولة من الموقع العام",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "scripts/authz_tests.py — مجموعة التفويض (248 فحصًا، npm run check) سطور 1582–1592",
+   "note": "خطوات: 1) زائر يحجز جولة 2) الموظفون يقرأون الطلبات 3) مجهول يقرأ tour_requests · متوقع: الحجز يُسجل؛ القراءة للموظفين؛ الجدول مغلق للمجهول",
+   "sort_order": 280
+  },
+  {
+   "id": "NN-T-PORTAL-005",
+   "module": "بوابة ولي الأمر",
+   "title": "جلسات الأسئلة — جلسة أسئلة وأجوبة مع الأهالي",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "scripts/authz_tests.py — مجموعة التفويض (248 فحصًا، npm run check) سطور 1648–1665",
+   "note": "خطوات: 1) مالك ينشئ جلسة Q&A 2) ولي يسأل بتوكنه 3) الولي يقرأ الجلسة وسؤاله المعلق · متوقع: الإنشاء يعمل؛ السؤال يُسجل بالتوكن؛ الجلسة ترجع بسؤال الولي",
+   "sort_order": 290
+  },
+  {
+   "id": "NN-T-PORTAL-006",
+   "module": "بوابة ولي الأمر",
+   "title": "توكنات العرض — توكن عرض view-only بنطاق مقيد",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "scripts/authz_tests.py — مجموعة التفويض (248 فحصًا، npm run check) سطور 1675–1702",
+   "note": "خطوات: 1) توكن عرض يقرأ النظرة العامة ويعرف نطاقه 2) يحاول دفعًا 3) يحاول رسالة 4) موظفة تعيد إصداره 5) القديم يُستخدم 6) الجديد يُستخدم والرئيسي يُفحص · متوقع: العرض يقرأ فقط؛ الدفع والرسائل مرفوضة (view_only)؛ إعادة الإصدار تقتل العرض القديم فورًا؛ الجديد يعمل والتوكن الرئيسي سليم",
+   "sort_order": 300
+  },
+  {
+   "id": "NN-T-SET-002",
+   "module": "الإعدادات والهوية",
+   "title": "واتساب المنصة — مفتاح إيقاف واتساب وسقف الميزانية",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "scripts/authz_tests.py — مجموعة التفويض (248 فحصًا، npm run check) سطور 1711–1762",
+   "note": "خطوات: 1) موظفة تقرأ إعداد واتساب 2) إرسال مع kill switch مغلق 3) فحص سجل الإرسال 4) إرسال فوق سقف الميزانية الشهري (4.17) · متوقع: الإعداد للمالك فقط؛ الإرسال محظور بالمفتاح؛ المحاولة المحظورة تُكتب في السجل أولًا؛ فوق السقف يُحظر",
+   "sort_order": 310
+  },
+  {
+   "id": "NN-T-FIN-004",
+   "module": "المالية",
+   "title": "مدفوعات الموردين — دفع مورد لا يتجاوز متبقي الأمر",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "scripts/authz_tests.py — مجموعة التفويض (248 فحصًا، npm run check) سطور 1732–1742",
+   "note": "خطوات: 1) دفع فوق متبقي أمر الشراء 2) دفع ضمن المتبقي · متوقع: الفوق مرفوض؛ الضمني يهبط ذرّيًا مع قيد خزنة مرتبط",
+   "sort_order": 320
+  },
+  {
+   "id": "NN-T-PLAT-001",
+   "module": "المنصة",
+   "title": "نظرة المشغل والرايات — أدوات المنصة للمشغل/المالك فقط",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "scripts/authz_tests.py — مجموعة التفويض (248 فحصًا، npm run check) سطور 1770–1786",
+   "note": "خطوات: 1) غير مشغل يقرأ نظرة المنصة (4.18) 2) مشغل يقرأها 3) موظفة تقرأ رايات الميزات (4.21) · متوقع: غير المشغل مرفوض؛ المشغل يقرأ نظرة المستأجرين؛ الرايات للمالك فقط",
+   "sort_order": 330
+  },
+  {
+   "id": "NN-T-REPORT-002",
+   "module": "التقارير والصور",
+   "title": "سجل مشاهدات الصور — مشاهدة ولي لصورة تُسجل (4.14)",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "scripts/authz_tests.py — مجموعة التفويض (248 فحصًا، npm run check) سطور 1804–1810",
+   "note": "خطوات: 1) ولي يشاهد صورة طفله من البوابة 2) يقرأ سجل المشاهدات · متوقع: المشاهدة تُكتب في السجل؛ الولي يقرأ سجله",
+   "sort_order": 340
+  },
+  {
+   "id": "NN-T-PLAT-002",
+   "module": "المنصة",
+   "title": "سقوف وترخيص — سقوف إنفاق AI وخطوات الترخيص للمالك فقط",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "scripts/authz_tests.py — مجموعة التفويض (248 فحصًا، npm run check) سطور 1819–1845",
+   "note": "خطوات: 1) موظفة تقرأ سقوف AI (4.15) 2) موظفة تقرأ خطوات الترخيص (4.12) · متوقع: الكل مرفوض للموظفة — قراءة المالك فقط",
+   "sort_order": 350
+  },
+  {
+   "id": "NN-T-PORTAL-007",
+   "module": "بوابة ولي الأمر",
+   "title": "طلبات البيانات — ولي يطلب تصدير/حذف بياناته (4.13)",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "scripts/authz_tests.py — مجموعة التفويض (248 فحصًا، npm run check) سطور 1831–1837",
+   "note": "خطوات: 1) ولي يقدم طلب تصدير 2) طلب بنوع مجهول · متوقع: الطلب يُسجل؛ النوع المجهول مرفوض",
+   "sort_order": 360
+  },
+  {
+   "id": "NN-T-FIN-005",
+   "module": "المالية",
+   "title": "الرواتب — راتب يخصم أيام الغياب ولا يتكرر (4.6)",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "scripts/authz_tests.py — مجموعة التفويض (248 فحصًا، npm run check) سطور 1859–1880",
+   "note": "خطوات: 1) موظفة تقرأ ملفات الرواتب 2) عضو يسجل حضور موظفين 3) دفع راتب 3000 مع غياب 100 4) دفع ثانٍ لنفس الشهر · متوقع: الملفات للمالك فقط؛ الحضور يُسجل؛ الصافي 2900؛ الدفع الثاني مرفوض",
+   "sort_order": 370
+  },
+  {
+   "id": "NN-T-TENANT-003",
+   "module": "عزل المستأجرين",
+   "title": "خط الأساس — التنظيف يعيد خط الأساس",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "scripts/authz_tests.py — مجموعة التفويض (248 فحصًا، npm run check) سطر 1895",
+   "note": "خطوات: 1) تشغيل المجموعة كاملة 2) مقارنة عدّادات خط الأساس قبل/بعد · متوقع: base1 == base0 — لا تلوث متبقٍّ في قاعدة الديمو بعد التشغيل",
+   "sort_order": 380
+  },
+  {
+   "id": "NN-T-UI-001",
+   "module": "الواجهة والتجربة",
+   "title": "اختبارات وحدة — زر تثبيت PWA: الظهور والسلوك حسب حالة التثبيت",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "src/components/InstallButton.test.tsx (6 اختبارًا) — npm run check",
+   "note": "خطوات: تشغيل vitest على src/components/InstallButton.test.tsx · متوقع: الملف أخضر: 6 اختبارًا ناجحًا",
+   "sort_order": 390
+  },
+  {
+   "id": "NN-T-UI-002",
+   "module": "الواجهة والتجربة",
+   "title": "اختبارات وحدة — بلاطات الإجراءات: العرض والتنقل",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "src/components/ui/ActionTiles.test.tsx (4 اختبارًا) — npm run check",
+   "note": "خطوات: تشغيل vitest على src/components/ui/ActionTiles.test.tsx · متوقع: الملف أخضر: 4 اختبارًا ناجحًا",
+   "sort_order": 400
+  },
+  {
+   "id": "NN-T-UI-003",
+   "module": "الواجهة والتجربة",
+   "title": "اختبارات وحدة — حد الأخطاء: واجهة بديلة مهذبة بدل الانهيار",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "src/components/ui/ErrorBoundary.test.tsx (3 اختبارًا) — npm run check",
+   "note": "خطوات: تشغيل vitest على src/components/ui/ErrorBoundary.test.tsx · متوقع: الملف أخضر: 3 اختبارًا ناجحًا",
+   "sort_order": 410
+  },
+  {
+   "id": "NN-T-UI-004",
+   "module": "الواجهة والتجربة",
+   "title": "اختبارات وحدة — الزر العائم: الظهور والإجراء",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "src/components/ui/Fab.test.tsx (5 اختبارًا) — npm run check",
+   "note": "خطوات: تشغيل vitest على src/components/ui/Fab.test.tsx · متوقع: الملف أخضر: 5 اختبارًا ناجحًا",
+   "sort_order": 420
+  },
+  {
+   "id": "NN-T-UI-005",
+   "module": "الواجهة والتجربة",
+   "title": "اختبارات وحدة — شريط أدوات الصفحة: العناصر والإجراءات",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "src/components/ui/PageToolBar.test.tsx (7 اختبارًا) — npm run check",
+   "note": "خطوات: تشغيل vitest على src/components/ui/PageToolBar.test.tsx · متوقع: الملف أخضر: 7 اختبارًا ناجحًا",
+   "sort_order": 430
+  },
+  {
+   "id": "NN-T-UI-006",
+   "module": "الواجهة والتجربة",
+   "title": "اختبارات وحدة — السحب للتحديث: منطق الإيماءة والتوقيت",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "src/components/ui/pullToRefresh.test.ts (16 اختبارًا) — npm run check",
+   "note": "خطوات: تشغيل vitest على src/components/ui/pullToRefresh.test.ts · متوقع: الملف أخضر: 16 اختبارًا ناجحًا",
+   "sort_order": 440
+  },
+  {
+   "id": "NN-T-UI-007",
+   "module": "الواجهة والتجربة",
+   "title": "اختبارات وحدة — حالات الواجهة: فارغ/تحميل/خطأ",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "src/components/ui/states.test.tsx (4 اختبارًا) — npm run check",
+   "note": "خطوات: تشغيل vitest على src/components/ui/states.test.tsx · متوقع: الملف أخضر: 4 اختبارًا ناجحًا",
+   "sort_order": 450
+  },
+  {
+   "id": "NN-T-UI-008",
+   "module": "الواجهة والتجربة",
+   "title": "اختبارات وحدة — مكونات UI الأساسية: العرض السليم",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "src/components/ui/ui.test.tsx (3 اختبارًا) — npm run check",
+   "note": "خطوات: تشغيل vitest على src/components/ui/ui.test.tsx · متوقع: الملف أخضر: 3 اختبارًا ناجحًا",
+   "sort_order": 460
+  },
+  {
+   "id": "NN-T-CHILD-003",
+   "module": "الأطفال والفصول",
+   "title": "اختبارات وحدة — منطق استيراد الأطفال: التحقق والأخطاء والسعة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "src/features/children/importLogic.test.ts (8 اختبارًا) — npm run check",
+   "note": "خطوات: تشغيل vitest على src/features/children/importLogic.test.ts · متوقع: الملف أخضر: 8 اختبارًا ناجحًا",
+   "sort_order": 470
+  },
+  {
+   "id": "NN-T-CHILD-004",
+   "module": "الأطفال والفصول",
+   "title": "اختبارات وحدة — قالب الاستيراد: بنية الأعمدة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "src/features/children/importTemplate.test.ts (2 اختبارًا) — npm run check",
+   "note": "خطوات: تشغيل vitest على src/features/children/importTemplate.test.ts · متوقع: الملف أخضر: 2 اختبارًا ناجحًا",
+   "sort_order": 480
+  },
+  {
+   "id": "NN-T-FIN-006",
+   "module": "المالية",
+   "title": "اختبارات وحدة — خطة إصدار الفواتير: التجميع والحساب",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "src/features/invoices/issuePlan.test.ts (10 اختبارًا) — npm run check",
+   "note": "خطوات: تشغيل vitest على src/features/invoices/issuePlan.test.ts · متوقع: الملف أخضر: 10 اختبارًا ناجحًا",
+   "sort_order": 490
+  },
+  {
+   "id": "NN-T-MSG-003",
+   "module": "الرسائل والتعميمات",
+   "title": "اختبارات وحدة — فحص الرسائل الصادرة قبل الإرسال",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "src/features/messages/outboundCheck.test.ts (6 اختبارًا) — npm run check",
+   "note": "خطوات: تشغيل vitest على src/features/messages/outboundCheck.test.ts · متوقع: الملف أخضر: 6 اختبارًا ناجحًا",
+   "sort_order": 500
+  },
+  {
+   "id": "NN-T-UI-009",
+   "module": "الواجهة والتجربة",
+   "title": "اختبارات وحدة — صفحة 404: رسالة مهذبة وتنقل",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "src/features/notfound/NotFoundPage.test.tsx (2 اختبارًا) — npm run check",
+   "note": "خطوات: تشغيل vitest على src/features/notfound/NotFoundPage.test.tsx · متوقع: الملف أخضر: 2 اختبارًا ناجحًا",
+   "sort_order": 510
+  },
+  {
+   "id": "NN-T-PORTAL-008",
+   "module": "بوابة ولي الأمر",
+   "title": "اختبارات وحدة — واجهة بوابة ولي الأمر: تشكيل الطلبات",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "src/features/portal/api.test.ts (4 اختبارًا) — npm run check",
+   "note": "خطوات: تشغيل vitest على src/features/portal/api.test.ts · متوقع: الملف أخضر: 4 اختبارًا ناجحًا",
+   "sort_order": 520
+  },
+  {
+   "id": "NN-T-BUS-002",
+   "module": "الباص",
+   "title": "اختبارات وحدة — بلاطات خريطة الباص الحي: حساب Slippy-map ‏(osmTileFor/osmTileGrid)",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "src/features/portal/busLive.test.ts (7 اختبارًا) — npm run check",
+   "note": "خطوات: تشغيل vitest على src/features/portal/busLive.test.ts · متوقع: الملف أخضر: 7 اختبارًا ناجحًا",
+   "sort_order": 530
+  },
+  {
+   "id": "NN-T-PORTAL-009",
+   "module": "بوابة ولي الأمر",
+   "title": "اختبارات وحدة — جلسة البوابة: إدارة التوكن محليًا",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "src/features/portal/session.test.ts (4 اختبارًا) — npm run check",
+   "note": "خطوات: تشغيل vitest على src/features/portal/session.test.ts · متوقع: الملف أخضر: 4 اختبارًا ناجحًا",
+   "sort_order": 540
+  },
+  {
+   "id": "NN-T-PUBLIC-006",
+   "module": "الموقع العام والاكتشاف",
+   "title": "اختبارات وحدة — وسوم المشاركة والاكتشاف: og/meta للصفحة العامة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "src/features/public/meta.test.ts (7 اختبارًا) — npm run check",
+   "note": "خطوات: تشغيل vitest على src/features/public/meta.test.ts · متوقع: الملف أخضر: 7 اختبارًا ناجحًا",
+   "sort_order": 550
+  },
+  {
+   "id": "NN-T-REPORT-003",
+   "module": "التقارير والصور",
+   "title": "اختبارات وحدة — طابور التقارير أوفلاين: الحفظ والتفريغ بلا تكرار",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "src/features/reports/offlineQueue.test.ts (4 اختبارًا) — npm run check",
+   "note": "خطوات: تشغيل vitest على src/features/reports/offlineQueue.test.ts · متوقع: الملف أخضر: 4 اختبارًا ناجحًا",
+   "sort_order": 560
+  },
+  {
+   "id": "NN-T-REPORT-004",
+   "module": "التقارير والصور",
+   "title": "اختبارات وحدة — أدوات صور التقارير: الحجم والضغط والتحقق",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "src/features/reports/photoUtils.test.ts (6 اختبارًا) — npm run check",
+   "note": "خطوات: تشغيل vitest على src/features/reports/photoUtils.test.ts · متوقع: الملف أخضر: 6 اختبارًا ناجحًا",
+   "sort_order": 570
+  },
+  {
+   "id": "NN-T-REPORT-005",
+   "module": "التقارير والصور",
+   "title": "اختبارات وحدة — منطق نشر التقارير: الشروط والترتيب",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "src/features/reports/publishLogic.test.ts (7 اختبارًا) — npm run check",
+   "note": "خطوات: تشغيل vitest على src/features/reports/publishLogic.test.ts · متوقع: الملف أخضر: 7 اختبارًا ناجحًا",
+   "sort_order": 580
+  },
+  {
+   "id": "NN-T-SET-003",
+   "module": "الإعدادات والهوية",
+   "title": "اختبارات وحدة — قمع الاكتشاف في الإعدادات: أحداث التتبع",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "src/features/settings/funnel.test.ts (4 اختبارًا) — npm run check",
+   "note": "خطوات: تشغيل vitest على src/features/settings/funnel.test.ts · متوقع: الملف أخضر: 4 اختبارًا ناجحًا",
+   "sort_order": 590
+  },
+  {
+   "id": "NN-T-SET-004",
+   "module": "الإعدادات والهوية",
+   "title": "اختبارات وحدة — تسميات واتساب في الإعدادات",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "src/features/settings/waLabels.test.ts (3 اختبارًا) — npm run check",
+   "note": "خطوات: تشغيل vitest على src/features/settings/waLabels.test.ts · متوقع: الملف أخضر: 3 اختبارًا ناجحًا",
+   "sort_order": 600
+  },
+  {
+   "id": "NN-T-UI-010",
+   "module": "الواجهة والتجربة",
+   "title": "اختبارات وحدة — دالة الترجمة: المفاتيح والأشكال الجمعية",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "src/i18n/t.test.ts (6 اختبارًا) — npm run check",
+   "note": "خطوات: تشغيل vitest على src/i18n/t.test.ts · متوقع: الملف أخضر: 6 اختبارًا ناجحًا",
+   "sort_order": 610
+  },
+  {
+   "id": "NN-T-UI-011",
+   "module": "الواجهة والتجربة",
+   "title": "اختبارات وحدة — منسّقات العرض: تواريخ وأموال بتوقيت القاهرة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "src/lib/format.test.ts (11 اختبارًا) — npm run check",
+   "note": "خطوات: تشغيل vitest على src/lib/format.test.ts · متوقع: الملف أخضر: 11 اختبارًا ناجحًا",
+   "sort_order": 620
+  },
+  {
+   "id": "NN-T-CHILD-005",
+   "module": "الأطفال والفصول",
+   "title": "اختبارات وحدة — تطبيع أرقام الهواتف المصرية",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "src/lib/phone.test.ts (6 اختبارًا) — npm run check",
+   "note": "خطوات: تشغيل vitest على src/lib/phone.test.ts · متوقع: الملف أخضر: 6 اختبارًا ناجحًا",
+   "sort_order": 630
+  },
+  {
+   "id": "NN-T-UI-012",
+   "module": "الواجهة والتجربة",
+   "title": "اختبارات وحدة — التحميل المسبق للمسارات",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "src/lib/routePrefetch.test.ts (4 اختبارًا) — npm run check",
+   "note": "خطوات: تشغيل vitest على src/lib/routePrefetch.test.ts · متوقع: الملف أخضر: 4 اختبارًا ناجحًا",
+   "sort_order": 640
+  },
+  {
+   "id": "NN-T-AUTH-004",
+   "module": "الدخول والعضوية",
+   "title": "تدفق دخاني e2e — الدخول التجريبي والوصول للرئيسية",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "e2e/run.mjs + e2e/README.md — تدفق 01-login-demo",
+   "note": "خطوات: npm run test:e2e — بناء حقيقي + vite preview + Chromium موبايل 390×844 ضد Supabase الحي بحساب الديمو — تدفق 01-login-demo · متوقع: زر «دخول تجريبي» يوصل / مع بطاقة «حضانة نونو التجريبية» وعدّاد «حاضر النهارده»",
+   "sort_order": 650
+  },
+  {
+   "id": "NN-T-NOTIF-001",
+   "module": "التنبيهات",
+   "title": "تدفق دخاني e2e — الرئيسية والجرس",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "e2e/run.mjs + e2e/README.md — تدفق 02-home-bell",
+   "note": "خطوات: npm run test:e2e — بناء حقيقي + vite preview + Chromium موبايل 390×844 ضد Supabase الحي بحساب الديمو — تدفق 02-home-bell · متوقع: الإشعارات عبر الجرس توصل /notifications بعنوان «الإشعارات»",
+   "sort_order": 660
+  },
+  {
+   "id": "NN-T-CHILD-006",
+   "module": "الأطفال والفصول",
+   "title": "تدفق دخاني e2e — قائمة الأطفال وفتح ملف طفل",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "e2e/run.mjs + e2e/README.md — تدفق 03-children",
+   "note": "خطوات: npm run test:e2e — بناء حقيقي + vite preview + Chromium موبايل 390×844 ضد Supabase الحي بحساب الديمو — تدفق 03-children · متوقع: «يوسف تجريبي» يظهر ويفتح ملفه بعنوان «أولياء الأمور»",
+   "sort_order": 670
+  },
+  {
+   "id": "NN-T-ATTEND-003",
+   "module": "الحضور والاستلام",
+   "title": "تدفق دخاني e2e — يوم الفصل: فتح فصل وتسجيل وصول",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "e2e/run.mjs + e2e/README.md — تدفق 04-today",
+   "note": "خطوات: npm run test:e2e — بناء حقيقي + vite preview + Chromium موبايل 390×844 ضد Supabase الحي بحساب الديمو — تدفق 04-today · متوقع: فصل «البراعم» يفتح يومه وتظهر شبكة الحضور («اتسجلوا»/«وصل»)",
+   "sort_order": 680
+  },
+  {
+   "id": "NN-T-FIN-007",
+   "module": "المالية",
+   "title": "تدفق دخاني e2e — الفواتير",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "e2e/run.mjs + e2e/README.md — تدفق 05-invoices",
+   "note": "خطوات: npm run test:e2e — بناء حقيقي + vite preview + Chromium موبايل 390×844 ضد Supabase الحي بحساب الديمو — تدفق 05-invoices · متوقع: القائمة تفتح ويظهر زر «إصدار فواتير الشهر» للمالك",
+   "sort_order": 690
+  },
+  {
+   "id": "NN-T-PORTAL-010",
+   "module": "بوابة ولي الأمر",
+   "title": "تدفق دخاني e2e — بوابة ولي الأمر: إصدار رابط وفتحه بلا حساب",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "e2e/run.mjs + e2e/README.md — تدفق 06-portal",
+   "note": "خطوات: npm run test:e2e — بناء حقيقي + vite preview + Chromium موبايل 390×844 ضد Supabase الحي بحساب الديمو — تدفق 06-portal · متوقع: من /portal-links: «إنشاء رابط» ← فتح مسار /p/… في صفحة مجهولة يظهر «يوسف تجريبي» بلا «رابط غير صالح» وبلا أخطاء فادحة",
+   "sort_order": 700
+  },
+  {
+   "id": "NN-T-FIN-008",
+   "module": "المالية",
+   "title": "تدفق دخاني e2e — دورة الإثباتات (اعتماد)",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "e2e/run.mjs + e2e/README.md — تدفق 07-proof-approve — مكتوب ومراجَع بالكود؛ أول تشغيل حي كامل لم يُسجل بعد (3A-338)",
+   "note": "خطوات: npm run test:e2e — بناء حقيقي + vite preview + Chromium موبايل 390×844 ضد Supabase الحي بحساب الديمو — تدفق 07-proof-approve · متوقع: إصدار فواتير الشهر ← دفع جزئي 300 من البوابة بإثبات صورة ← اعتماد المالك في /proofs ← رصيد الطفل ينزل بنفس المبلغ",
+   "sort_order": 710
+  },
+  {
+   "id": "NN-T-FIN-009",
+   "module": "المالية",
+   "title": "تدفق دخاني e2e — دورة الإثباتات (رفض)",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "e2e/run.mjs + e2e/README.md — تدفق 08-proof-reject — مكتوب ومراجَع بالكود؛ أول تشغيل حي كامل لم يُسجل بعد (3A-338)",
+   "note": "خطوات: npm run test:e2e — بناء حقيقي + vite preview + Chromium موبايل 390×844 ضد Supabase الحي بحساب الديمو — تدفق 08-proof-reject · متوقع: دفع ثانٍ 300 من البوابة ← رفض المالك بسبب «الصورة مش واضحة» ← البوابة تعرض سبب الرفض والرصيد لا يتغير",
+   "sort_order": 720
+  },
+  {
+   "id": "NN-T-ATTEND-004",
+   "module": "الحضور والاستلام",
+   "title": "تدفق دخاني e2e — حضور أوفلاين",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "e2e/run.mjs + e2e/README.md — تدفق 09-offline-attendance — مكتوب ومراجَع بالكود؛ أول تشغيل حي كامل لم يُسجل بعد (3A-338)",
+   "note": "خطوات: npm run test:e2e — بناء حقيقي + vite preview + Chromium موبايل 390×844 ضد Supabase الحي بحساب الديمو — تدفق 09-offline-attendance · متوقع: قطع الاتصال ← تسجيل «وصل» ← بانر «بانتظار المزامنة» ← عودة الاتصال ← تفريغ الطابور ← إعادة تحميل: الوصول مسجل مرة واحدة بلا تكرار",
+   "sort_order": 730
+  },
+  {
+   "id": "NN-T-BUS-003",
+   "module": "الباص",
+   "title": "تدفق دخاني e2e — قوائم الباص",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "e2e/run.mjs + e2e/README.md — تدفق 10-bus-lists — مكتوب ومراجَع بالكود؛ أول تشغيل حي كامل لم يُسجل بعد (3A-338)",
+   "note": "خطوات: npm run test:e2e — بناء حقيقي + vite preview + Chromium موبايل 390×844 ضد Supabase الحي بحساب الديمو — تدفق 10-bus-lists · متوقع: خط «المعادي التجريبي»: «ركب» صباحًا ← «ركب ✓» ← «نزل / اتسلّم» ← ورقة تسليم «باب البيت» ← «نزل / اتسلّم ✓» والمستلم ظاهر في البطاقة",
+   "sort_order": 740
+  },
+  {
+   "id": "NN-T-REPORT-006",
+   "module": "التقارير والصور",
+   "title": "تدفق دخاني e2e — سحب موافقة التصوير",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "e2e/run.mjs + e2e/README.md — تدفق 11-photo-consent — مكتوب ومراجَع بالكود؛ أول تشغيل حي كامل لم يُسجل بعد (3A-338)",
+   "note": "خطوات: npm run test:e2e — بناء حقيقي + vite preview + Chromium موبايل 390×844 ضد Supabase الحي بحساب الديمو — تدفق 11-photo-consent · متوقع: رفع صورة ليوسف من /reports ← ظهور «صور اليوم» في البوابة ← سحب الموافقة من ملف الطفل ← اختفاء الصور من البوابة فورًا ← إعادة الموافقة كما كانت",
+   "sort_order": 750
+  },
+  {
+   "id": "NN-T-OPS-001",
+   "module": "التشغيل والبنية",
+   "title": "بوابات CI — بوابة check-and-test الشاملة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": ".github/workflows — فحص check-and-test (قاعدة AGENTS.md: npm run check أخضر قبل أي كوميت)",
+   "note": "خطوات: كل PR: npm run check = oxlint (0 أخطاء) + tsc -b + vite build + check:i18n + vitest + authz · متوقع: البوابة خضراء شرط للدمج — أي أحمر يوقف الدمج",
+   "sort_order": 760
+  },
+  {
+   "id": "NN-T-UI-013",
+   "module": "الواجهة والتجربة",
+   "title": "بوابات CI — فحص اكتمال الترجمة check:i18n",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "scripts/check-i18n.mjs — جزء من npm run check (قائمة ما قبل الإنتاج #27 ✅)",
+   "note": "خطوات: scripts/check-i18n.mjs يقارن قاموسي ar/en ويمنع السلاسل خارج القاموس · متوقع: لا مفتاح ناقص ولا سلسلة عربية في الكود خارج ملفات القاموس",
+   "sort_order": 770
+  },
+  {
+   "id": "NN-T-SEC-002",
+   "module": "الأمان",
+   "title": "بوابات CI — المسح الأمني: Semgrep + Gitleaks + OSV",
+   "kind": "automated",
+   "case_state": "written",
+   "source": ".github/workflows — فحص security-scan (الدرس: نتيجة Semgrep في PR #13 أوقفته منذ 2026-11-23)",
+   "note": "خطوات: فحص security-scan على كل PR: قواعد Semgrep + تسريب أسرار (Gitleaks بالتاريخ الكامل) + ثغرات اعتماديات OSV · متوقع: لا نتائج Semgrep عالية ولا أسرار مسربة ولا اعتماديات مصابة حرجة",
+   "sort_order": 780
+  },
+  {
+   "id": "NN-T-OPS-002",
+   "module": "التشغيل والبنية",
+   "title": "بوابات CI — دخان e2e في CI ‏(e2e-smoke)",
+   "kind": "automated",
+   "case_state": "written",
+   "source": ".github/workflows — فحص e2e-smoke",
+   "note": "خطوات: تشغيل دخاني آلي على كل PR · متوقع: الدخان أخضر قبل الدمج",
+   "sort_order": 790
+  },
+  {
+   "id": "NN-T-OPS-003",
+   "module": "التشغيل والبنية",
+   "title": "بوابات CI — رسم المعمارية وإشارات الكود",
+   "kind": "automated",
+   "case_state": "written",
+   "source": ".github/workflows — فحصا architecture-graph/code-signals (ظهرا في فحوص PR #13)",
+   "note": "خطوات: فحصا architecture-graph وcode-signals على كل PR · متوقع: لا كسر معماري ولا إشارات كود حمراء",
+   "sort_order": 800
+  },
+  {
+   "id": "NN-T-UI-014",
+   "module": "الواجهة والتجربة",
+   "title": "سطر الإصدار — سطر الإصدار من بيانات البناء داخل التطبيق وعلى السبلاش",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "تحقق حي 2026-11-27 على بناء النشر الاستثنائي af718881 (PR #92) — لقطة p2-home-375 — قاعدة المالك 2026-11-25 ~06:19",
+   "note": "خطوات: 1) افتح البناء الحي 2) اقرأ سطر الإصدار في التطبيق 3) على صفحة السبلاش · متوقع: «الإصدار 1.0.0 — نُشر 27/11/2026 — 9:03 م» — مبني من APP_BUILD_INFO ‏(version + builtAt) لا يدويًا",
+   "sort_order": 810
+  },
+  {
+   "id": "NN-T-UI-015",
+   "module": "الواجهة والتجربة",
+   "title": "فحص 375px — الشاشات الأساسية على عرض 375px بلا تجاوز أفقي",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "لقطات nounou-publish-check/ ‏(p1-public-375, p2-home-375, p3-bus-375) — 2026-11-27",
+   "note": "خطوات: 1) الصفحة العامة /n/nounou-demo 2) الرئيسية بعد الدخول 3) بطاقة الباص في /bus — كلها على 375px · متوقع: الكل يعرض نظيفًا على 375px — لقطات موثقة",
+   "sort_order": 820
+  },
+  {
+   "id": "NN-T-PUSH-002",
+   "module": "الموبايل والإشعارات الفورية",
+   "title": "فحص 375px — بطاقة إعدادات الإشعارات على 375px",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "لقطة nounou-pushlink-check/push-card-375.png — 2026-11-27 (PR #93)",
+   "note": "خطوات: افتح الإعدادات كبطاقة PushSettingsCard على 375px · متوقع: العنوان + المفتاح + التلميح يعرضون نظيفًا — صفر تجاوز أفقي",
+   "sort_order": 830
+  },
+  {
+   "id": "NN-T-PUBLIC-007",
+   "module": "الموقع العام والاكتشاف",
+   "title": "المظهر العام — تفعيل الصفحة العامة للديمو والتحقق المجهول",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "تفعيل حي 2026-11-27 بقرار المدير (تفويض داخل التطبيق) + تحقق مجهول — آلية الضبط (SQL يدوي أم PublicPageCard) غير مسجلة — ملاحظة 103/1",
+   "note": "خطوات: 1) ضبط public_slug=nounou-demo + public_enabled=true + public_about + banner_key=spring 2) فتح /n/nounou-demo مجهولًا · متوقع: الصفحة ترندر للزائر المجهول بقسميها — قسم المنشورات مخفي صح (منشورات منشورة = 0)",
+   "sort_order": 840
+  },
+  {
+   "id": "NN-T-AUTH-005",
+   "module": "الدخول والعضوية",
+   "title": "الدخول التجريبي — زر الدخول التجريبي يوصل للرئيسية",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "تحقق النشر الحي 2026-11-27 (PR #92)",
+   "note": "خطوات: 1) افتح صفحة الدخول 2) اضغط «🧪 دخول تجريبي» · متوقع: الدخول يتم بحساب demo@nounou-app.com والرئيسية تعرض «ملخص النهارده»",
+   "sort_order": 850
+  },
+  {
+   "id": "NN-T-BUS-004",
+   "module": "الباص",
+   "title": "الباص الحي — عرض — بطاقة الباص الحي ترندر على البناء الحي",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "تحقق النشر الحي 2026-11-27 — لقطة p3-bus-375 (درس: الانتظار الكامل للبيانات شرط — فحص 3 ثوانٍ أعطى سلبية كاذبة)",
+   "note": "خطوات: 1) افتح /bus على البناء الحي 2) انتظر اكتمال البيانات (canBus + قائمة اليوم) · متوقع: بطاقة BusLiveCard تظهر بخريطتها (بلاطات OSM) وحالة الجلسة",
+   "sort_order": 860
+  },
+  {
+   "id": "NN-T-PUSH-003",
+   "module": "الموبايل والإشعارات الفورية",
+   "title": "حالة نائمة مصممة — send-push منشورة وترد بحالتها النائمة بلا خطأ خام",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "نشر Management API ‏2026-11-27 — الدالة ACTIVE ‏v1 ‏verify_jwt=true + فحص حي بنفس الرد",
+   "note": "خطوات: 1) نادِ الدالة بمفتاح publishable 2) اقرأ الرد قبل ضبط سر FCM · متوقع: HTTP 503 ‏{\"error\":\"push_not_configured\"} — حالة مصممة موثقة لا خطأ خام (قاعدة المالك 2026-11-26 ~18:06)",
+   "sort_order": 870
+  },
+  {
+   "id": "NN-T-UI-016",
+   "module": "الواجهة والتجربة",
+   "title": "حالة نائمة مصممة — فيتشر غير مُطلق يعرض «قريبًا/مطفأ حاليًا» لا خطأ خامًا",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "PR #88 — قاعدة المالك 2026-11-26 ~18:06 EET (أصلها صفحة مساعد مستر الحية)",
+   "note": "خطوات: 1) افتح صفحة فيتشر نائم (مساعد/حالة غير مفعّلة) على الإنتاج · متوقع: حالة مصممة مهذبة بدل أي رسالة خطأ عامة — بوابة QA ملزمة",
+   "sort_order": 880
+  },
+  {
+   "id": "NN-T-OPS-004",
+   "module": "التشغيل والبنية",
+   "title": "تحقق النشر — نشر مجمّع: جذر 200 + بصمة حزمة + وقت بناء",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "نشر PR #92 الاستثنائي 2026-11-27 21:03 EET — deployment ‏dpl_EivkjB459BXyqyMoWWduNEHUjiSZ",
+   "note": "خطوات: 1) افتح جذر الإنتاج 2) قارن sha256 الصفحة وبصمة الحزمة 3) اقرأ __BUILD_TIME__ من الحزمة · متوقع: 200 + بصمة جديدة مطابقة للكوميت المنشور + وقت بناء لحظة النشر (4,718 بايت، be5f3a2e، ‏2026-11-27T19:03:36Z)",
+   "sort_order": 890
+  },
+  {
+   "id": "NN-T-SEC-003",
+   "module": "الأمان",
+   "title": "تدقيق NULL الشامل — كل مقارنات RPC على مدخلات قابلة للـNULL محروسة",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "تدقيق 91/1 — تعليق df26d1ec على 3A-387 — 2026-11-28 ~05:15 (قراءة كود — لم يُشغَّل استغلال حي)",
+   "note": "خطوات: قراءة مهاجرات 0001–0061 إجراءً إجراءً (18 إجراءً) + مسح coalesce ‏(~30 موضعًا) بحثًا عن نمط «مقارنة بـNULL تتخطى» · متوقع: 17 من 18 آمنة (حواجز صريحة أو قيود جداول not null تُغلق المسار) — وواحدة فقط ثغرة حقيقية: verify_pickup_code (انظر كيس العيب الدائم)",
+   "sort_order": 900
+  },
+  {
+   "id": "NN-T-PILOT-001",
+   "module": "قبول البايلوت والإطلاق",
+   "title": "تدريب الاستعادة — تدريب استعادة بسلسلة المهاجرات 0001–0020",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "خطة فيز 2 بند 0.1 — أُغلق 2026-11-24 (CHECK45-REPORT.md) — التدريب الكامل على مشروع الإنتاج نفسه فجوة منفصلة بالاسم",
+   "note": "خطوات: تطبيق السلسلة كاملة على بيئة نظيفة statement-by-statement عبر run_migration.py · متوقع: GO — السلسلة تُطبق صفر فشل (بروفا 296/299 عبارة في قائمة الـ45)",
+   "sort_order": 910
+  },
+  {
+   "id": "NN-T-AUTH-006",
+   "module": "الدخول والعضوية",
+   "title": "دعوات Brevo — دعوة موظف عبر Brevo نهاية-لنهاية",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "خطة فيز 2 بند 0.7 — أُغلق 2026-11-24: «إيميل الدعوة وصل إنبوكس المالك فعليًا» + authz ‏136/136 وقتها — تنبيه: عيب المرسِل اللاحق مسجل ككيس عيب منفصل (2026-11-26)",
+   "note": "خطوات: 1) مالك يدعو موظفًا 2) الدالة ترسل عبر Brevo 3) فحص الإنبوكس · متوقع: إيميل الدعوة يصل إنبوكس المستلم فعليًا",
+   "sort_order": 920
+  },
+  {
+   "id": "NN-T-CHILD-007",
+   "module": "الأطفال والفصول",
+   "title": "استيراد البايلوت — الفاحص الجاف لاستيراد الأطفال يلتقط الأخطاء المزروعة",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "خطة فيز 2 بند 0.6 — أُغلق 2026-11-24 (3A-881)",
+   "note": "خطوات: 1) شغّل scripts/pilot_import_check.py على ملف اصطناعي فيه 6 أخطاء مزروعة + تحذيران 2) على القالب النظيف · متوقع: الأخطاء الستة والتحذيران يُلتقطون كلهم؛ القالب النظيف يعدّي — الأداة لا تكتب بيانات قصدًا",
+   "sort_order": 930
+  },
+  {
+   "id": "NN-T-SEC-004",
+   "module": "الأمان",
+   "title": "فحص TLS — حارس المتصفح وTLS بعد هجرة المفاتيح",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "خطة فيز 2 بند 0.9 — أُغلق 2026-11-24 (PILOT-SCORECARD.md)",
+   "note": "خطوات: قياس curl نهاية-لطرف: ‏CBC مقابل GCM/TLS 1.3 + المفتاح السري بسياق متصفح · متوقع: CBC مرفوضة وGCM/TLS 1.3 تعمل؛ المفتاح السري 401 بسياق متصفح",
+   "sort_order": 940
+  },
+  {
+   "id": "NN-T-PILOT-002",
+   "module": "قبول البايلوت والإطلاق",
+   "title": "تحقق أمني قبل البايلوت — قبل يوم البايلوت: إصلاح 0062 مدموج وفحوص NULL خضراء",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "جولة تفكير 96/3 خطوة (أ) — خطة مكتوبة، التنفيذ واقف على قرار تسجيل/تنفيذ 0062 عند المدير",
+   "note": "خطوات: 1) مهاجرة 0062 مدموجة 2) authz كاملة خضراء (248 + 4 جديدة) 3) اختبار NULL على قاعدة الديمو · متوقع: الكل متحقق قبل وصول أي طفل حقيقي — أي فشل = التدفق الآلي No-Go ليومها",
+   "sort_order": 950
+  },
+  {
+   "id": "NN-T-PILOT-003",
+   "module": "قبول البايلوت والإطلاق",
+   "title": "تحقق يوم البايلوت — يوم البايلوت على الديمو قبل الأطفال: مسح حقيقي وفارغ وNULL",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "جولة تفكير 96/3 خطوة (ب) + 98/5 + 99/5 — لم يُنفذ (لا يوم بايلوت بعد)",
+   "note": "خطوات: 1) موظفة تمسح كودًا حقيقيًا ← ok:true 2) كود فارغ ← mismatch 3) نداء RPC مباشر بـp_code=NULL من جلسة المدير ← ok:false + failed_attempts +1 + صف activity_log ظاهر · متوقع: الثلاثة كما هو متوقع بالظبط — أي انحراف = التدفق الآلي No-Go والورقي Go",
+   "sort_order": 960
+  },
+  {
+   "id": "NN-T-PILOT-004",
+   "module": "قبول البايلوت والإطلاق",
+   "title": "مراجعة بعد البايلوت — مراجعة سجل المحاولات الفاشلة بعد يوم البايلوت",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "جولة تفكير 96/3 خطوة (د)",
+   "note": "خطوات: قراءة activity_log لمحاولات أكواد الاستلام الفاشلة في يوم البايلوت · متوقع: أي محاولات NULL = شخص يجرّب الثغرة — تُبلّغ للمدير في تقرير اليوم نفسه",
+   "sort_order": 970
+  },
+  {
+   "id": "NN-T-PILOT-005",
+   "module": "قبول البايلوت والإطلاق",
+   "title": "إجراء البوابة الورقي — ورقة تسليم ورقية موقعة عند البوابة (البديل اليدوي)",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "جولة تفكير 99/5 — إجراء مكتوب بالكامل، لم يُنفذ (لا يوم بايلوت بعد)",
+   "note": "خطوات: لكل استلام صف: اسم الطفل / الكود الست أرقام كما قُدّم من جهاز الولي مكتوبًا بيد الموظفة / اسم المستلم وصِلته / توقيع الموظفة + الوقت / علامة «الكود يطابق المسجل» بمقارنة بصرية ضد أكواد اليوم من pickup_codes بقراءة إدارية — توقيع الموظفة والمستلم معًا · متوقع: إنسان يقارن ست أرقام لا يُتخطى بمدخل NULL — أي عدم تطابق: الطفل لا يغادر لحد تأكيد الإدارة تليفونيًا",
+   "sort_order": 980
+  },
+  {
+   "id": "NN-T-PILOT-006",
+   "module": "قبول البايلوت والإطلاق",
+   "title": "ورقة تشغيل اللابتوب — عرض البايلوت من لابتوب عند تعطل الاستضافة",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "جولتا تفكير 100/3 + 101/3 — مكتوبة بالكامل، لم تُنفذ",
+   "note": "خطوات: 1) بناء من main + vite preview 2) رابط LAN ‏http://<laptop-IP>:4173 من هاتف المالك نفسه 3) دخول تجريبي + صفحة عامة + بطاقة باص 4) لابتوب احتياطي مسمّى + USB + ورقة مطبوعة · متوقع: العرض الإرشادي يكمل على بيانات Supabase الحية للديمو — إعادة نطاق لا إلغاء؛ وملاحظة صريحة: وقت سطر الإصدار يعكس بناءً محليًا",
+   "sort_order": 990
+  },
+  {
+   "id": "NN-T-PUSH-004",
+   "module": "الموبايل والإشعارات الفورية",
+   "title": "قبول FCM — اختبار وصول إشعار FCM حي على جهاز",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "جولة تفكير 89/5 — موقوف بقرار المالك 2026-11-28 ~03:39 «FCM مؤجلة للفيز الجاية» (تعليق 27db79e0 على 3A-412)",
+   "note": "خطوات: قائمة القبول من 6 بنود (89/5): ضبط سر FCM_SERVICE_ACCOUNT ← send-push تخرج من 503 ← تسجيل توكن جهاز حقيقي ← إثبات دفع يصطف ويرسل ← الإشعار يصل الجهاز ← توكن ميت يُحذف · متوقع: إشعار حقيقي يصل جهاز الطاقم بعنوانه العربي الصحيح",
+   "sort_order": 1000
+  },
+  {
+   "id": "NN-T-PUBLIC-008",
+   "module": "الموقع العام والاكتشاف",
+   "title": "بطاقات المشاركة — بطاقة og-card على رابط حي",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "PR #86 (og-card مولّدة بأداة وسائط مدمجة) — الفحص الحي واقف على الاستضافة (402)",
+   "note": "خطوات: 1) افتح رابط الصفحة العامة في أداة معاينة مشاركة 2) افحص الصورة والعنوان والوصف · متوقع: البطاقة ترندر بصورة og-card.png والعنوان والوصف الصحيحين",
+   "sort_order": 1010
+  },
+  {
+   "id": "NN-T-AUTH-007",
+   "module": "الدخول والعضوية",
+   "title": "تحقق بريد حي — تحقق حي من بريد الدعوات قبل عرض البايلوت",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "جولتا تفكير 58/2 + 59/2 — ورقة مكتوبة، لم تُنفذ — ومرتبطة بعيب المرسِل المسجل",
+   "note": "خطوات: خطوات الورقة: دعوة اختبار ← وصول ← فتح رابط الدعوة ← إكمال التسجيل · متوقع: الدعوة تصل وتُكمل التسجيل نهاية-لنهاية",
+   "sort_order": 1020
+  },
+  {
+   "id": "NN-T-OPS-005",
+   "module": "التشغيل والبنية",
+   "title": "مستشارو Supabase — فحص Supabase Advisors حي على المشروع",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "قائمة ما قبل الإنتاج #4 ◐: «فحص Supabase Advisors الحي ينتظر أول نشر» — السكربت موجود والتشغيل الموثق ناقص",
+   "note": "خطوات: تشغيل scripts/supabase_advisors.py ضد مشروع نونو وقراءة النتائج · متوقع: لا ملاحظات أمنية حرجة مفتوحة (RLS/سياسات) — أو تُسجل كعيوب",
+   "sort_order": 1030
+  },
+  {
+   "id": "NN-T-FIN-010",
+   "module": "المالية",
+   "title": "عرض مالي آمن — شريحة المال في عرض البايلوت قراءة-فقط",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "جولة تفكير 93/3 (محتوى عرض البايلوت) — الشريحة مكتوبة، العرض لم يحدث",
+   "note": "خطوات: اعرض الفواتير والأرصدة على الديمو بلا أي كتابة مالية أثناء العرض · متوقع: العرض يوضح الدورة المالية كاملة من غير لمس بيانات حقيقية",
+   "sort_order": 1040
+  },
+  {
+   "id": "NN-T-SEC-005",
+   "module": "الأمان",
+   "title": "عيب معروف — ثغرة كود الاستلام — verify_pickup_code: مدخل p_code=NULL يتخطى التحقق ⚠️ عيب مفتوح",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "تدقيق 91/1 — تعليق df26d1ec على 3A-387 (تأكد بقراءة كود مهاجرة 0021 — الكود المخزن text not null فالثغرة من جهة المدخل فقط) — الإصلاح: مهاجرة 0062 (سطر واحد + 4 فحوص) بخطة جولتي 94/1 + 95/1 — كيس دائم لحد قفل العيب وإعادة اختباره",
+   "note": "خطوات: 1) عضو حضانة مصادق ينادي verify_pickup_code بـp_code=null لطفل 2) اقرأ النتيجة وحالة الكود · متوقع: المتوقع الآمن: ok:false + الكود غير مستخدم + محاولة فاشلة تُسجل — الواقع الحالي (عيب): المقارنة code <> NULL تُنتج NULL فيُتخطى فرع mismatch ويُعلّم الكود مستخدمًا ويرجع ok:true بلا معرفة الكود",
+   "sort_order": 1050
+  },
+  {
+   "id": "NN-T-AUTH-008",
+   "module": "الدخول والعضوية",
+   "title": "عيب معروف — بريد — مرسِل Brevo غير صالح: الدعوات تُرفض ⚠️ عيب مفتوح",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "تحقيق عبر المسارات 2026-11-26 18:57 — تدفق الدعوة نفسه نجح حيًا في 2026-11-24 (بند 0.7) فالعيب لاحق على المرسِل لا على الكود",
+   "note": "خطوات: 1) أرسل دعوة موظف 2) افحص نتيجة الإرسال في Brevo · متوقع: المتوقع: قبول وتسليم — الواقع (عيب): كل المحاولات مرفوضة (22/22 في 2026-11-26) وتدفق دعوات نونو يستخدم نفس المرسِل",
+   "sort_order": 1060
+  },
+  {
+   "id": "NN-T-PUSH-005",
+   "module": "الموبايل والإشعارات الفورية",
+   "title": "عيب معروف — توصيل جزئي — فشل توصيل جزئي يعيد الإرسال لكل الأجهزة ⚠️ قيد معروف",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "ملاحظة QA غير الحاجبة #2 على PR #93 (تعليق 7227292465) — التحسين المخطط: جدول push_deliveries (فيز 3، بعد إثبات FCM حيًا) — موقوف مع تأجيل FCM",
+   "note": "خطوات: 1) صف push_outbox لعضو بعدة توكنات 2) توصيل ناجح لتوكن وفشل عابر لآخر 3) إعادة معالجة الصف · متوقع: المتوقع المثالي: التوصيل للفاشل فقط — الواقع (قيد مقبول موثق): الصف يُعاد لكل الأجهزة بما فيها المسلّمة (تكرار إشعار محتمل)",
+   "sort_order": 1070
+  },
+  {
+   "id": "NN-T-PUSH-006",
+   "module": "الموبايل والإشعارات الفورية",
+   "title": "عيب معروف — سياسة قراءة — سياسة قراءة push_tokens للأعضاء أوسع من مالك التوكن ⚠️ انحراف مقبول",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "ملاحظة QA غير الحاجبة #1 على PR #93 (تعليق 7227292465) — التشديد المخطط لاحقًا بمهاجرة (رقم 0062 محجوز لإصلاح كود الاستلام — التشديد يأخذ رقمًا لاحقًا)",
+   "note": "خطوات: 1) عضو يقرأ push_tokens لحضانته 2) قارن بسياسة «المالك يقرأ توكناته فقط» · متوقع: الواقع: أي عضو يقرأ توكنات حضانته (التوكن عنوان توصيل لا اعتماد — لا يرسل بلا مفتاح خادم FCM) — انحراف مقبول وموثق من QA",
+   "sort_order": 1080
+  },
+  {
+   "id": "NN-T-SEC-006",
+   "module": "الأمان",
+   "title": "فجوة — فحوص NULL — فحوص التفويض الأربعة لإصلاح verify_pickup_code",
+   "kind": "automated",
+   "case_state": "gap",
+   "source": "فجوة بالاسم: لسه ما اتكتبتش — خطة جولتي 94/1 + 95/1 جاهزة (قالب البند المستقل في 91/2) والتنفيذ واقف على قرار المدير",
+   "note": "خطوات: تُكتب في scripts/authz_tests.py مع مهاجرة 0062: ‏NULL ‏← ok:false + الكود غير مستخدم + failed_attempts +1 + صف activity_log / ‏'' ‏← ok:false (حارس انحدار) / صحيح ← ok:true + used_at + الثاني used / غير عضو ← forbidden · متوقع: الفحوص الأربعة خضراء ضمن المجموعة الكاملة بعد الإصلاح",
+   "sort_order": 1090
+  },
+  {
+   "id": "NN-T-SEC-007",
+   "module": "الأمان",
+   "title": "فجوة — اختراق بشري — اختبار اختراق بشري ‏(Pen Test)",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "فجوة بالاسم: قائمة ما قبل الإنتاج #5 ⬜ «لم يُنفذ بعد» — تصنيف إطلاق عام",
+   "note": "خطوات: اختبار اختراق خارجي/بشري على التطبيق وقاعدة البيانات قبل الإطلاق العام · متوقع: تقرير اختراق بلا نتائج حرجة مفتوحة",
+   "sort_order": 1100
+  },
+  {
+   "id": "NN-T-OPS-006",
+   "module": "التشغيل والبنية",
+   "title": "فجوة — تحمّل — اختبارات تحمّل load/stress/spike/soak",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "فجوة بالاسم: قائمة ما قبل الإنتاج #8 ⬜ — السكربت موجود (scripts/load_test.py + docs/LOAD-TEST.md) وبلا أي تشغيل مسجل",
+   "note": "خطوات: تشغيل scripts/load_test.py بأحمال متدرجة على بيئة اختبار وتسجيل النتائج · متوقع: حدود تحمّل موثقة بلا انهيار عند حمل البايلوت المتوقع",
+   "sort_order": 1110
+  },
+  {
+   "id": "NN-T-UI-017",
+   "module": "الواجهة والتجربة",
+   "title": "فجوة — وصول — فحص WCAG 2.2 AA رسمي (تباين/لوحة مفاتيح/تكبير 200%)",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "فجوة بالاسم: قائمة ما قبل الإنتاج #14 ⬜ «فحص رسمي لم يتم»",
+   "note": "خطوات: فحص axe منهجي + تنقل كيبورد كامل + تكبير 200% على الشاشات الأساسية · متوقع: لا مخالفات AA حرجة — الأزرار الكبيرة مطلب منتج لكنها ليست فحصًا",
+   "sort_order": 1120
+  },
+  {
+   "id": "NN-T-OPS-007",
+   "module": "التشغيل والبنية",
+   "title": "فجوة — استعادة كاملة — تدريب استعادة كامل على مشروع نونو نفسه + قرار PITR",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "فجوة بالاسم: قائمة ما قبل الإنتاج #17 ⬜ — بند 3A-347 في Backlog (تدريب السلسلة 0001–0020 المنفذ كيس منفصل)",
+   "note": "خطوات: استعادة نسخة احتياطية فعلية على مشروع نونو نفسه وقياس الزمن والسلامة · متوقع: استعادة ناجحة موثقة بزمن قياسي — PITR قرار مالك",
+   "sort_order": 1130
+  },
+  {
+   "id": "NN-T-OPS-008",
+   "module": "التشغيل والبنية",
+   "title": "فجوة — تتبع أخطاء — تتبع أخطاء حي (Sentry) متجرب الإطلاق",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "فجوة بالاسم: قائمة ما قبل الإنتاج #21/#22 ⬜ — الكود في PR #8 (مسودة) والحساب خطوة مالك/مدير (3A-350)",
+   "note": "خطوات: إنشاء الحساب + تسليم DSN + إطلاق خطأ تجريبي والتحقق من وصوله بلا PII · متوقع: خطأ تجريبي يصل القناة باسم مالك مسمّى",
+   "sort_order": 1140
+  },
+  {
+   "id": "NN-T-OPS-009",
+   "module": "التشغيل والبنية",
+   "title": "فجوة — uptime — مراقب uptime خارجي + نقطة /health",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "فجوة بالاسم: قائمة ما قبل الإنتاج #23 ⬜ — خطوة حساب في خطة 3A-350",
+   "note": "خطوات: إنشاء مراقب واحد على رابط الإنتاج + توثيق نقطة صحة · متوقع: المراقب يرصد التعطل وينبّه مالكًا مسمّى",
+   "sort_order": 1150
+  },
+  {
+   "id": "NN-T-CHILD-008",
+   "module": "الأطفال والفصول",
+   "title": "فجوة — حذف وتصدير — حذف الحساب يحذف فعليًا + تصدير بيانات متجرب",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "فجوة بالاسم: قائمة ما قبل الإنتاج #32 ⬜ «من فجوات الإطلاق العام المعروفة» — طلبات التصدير عبر البوابة مغطاة آليًا (T-PORTAL) والتنفيذ الكامل فجوة",
+   "note": "خطوات: حذف حساب اختبار والتحقق من زوال بياناته + تصدير بيانات حضانة كامل وفتحه · متوقع: الحذف فعلي والتصدير مكتمل وقابل للفتح",
+   "sort_order": 1160
+  },
+  {
+   "id": "NN-T-OPS-010",
+   "module": "التشغيل والبنية",
+   "title": "فجوة — عقود — اختبار عقود API ‏(مزود/مستهلك)",
+   "kind": "automated",
+   "case_state": "gap",
+   "source": "فجوة بالاسم: قائمة ما قبل الإنتاج #40 ⬜ — RPCs مغطاة سلوكيًا بمجموعة التفويض لا بعقود",
+   "note": "خطوات: أداة عقود على RPCs الأساسية أو توثيق عقود سلوكية موسعة · متوقع: عقود مفحوصة آليًا عند كل تغيير RPC",
+   "sort_order": 1170
+  },
+  {
+   "id": "NN-T-SEC-008",
+   "module": "الأمان",
+   "title": "فجوة — إساءة — حدود معدل ‏Rate Limiting واختبار إساءة استخدام",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "فجوة بالاسم: قائمة ما قبل الإنتاج #41 ⬜ «بلا حد معدل موثق»",
+   "note": "خطوات: توثيق حدود معدل على البوابات العامة والبوابة + اختبار إغراق · متوقع: حدود موثقة والإغراق يُصد بلا أثر على الشرعيين",
+   "sort_order": 1180
+  },
+  {
+   "id": "NN-T-UI-018",
+   "module": "الواجهة والتجربة",
+   "title": "فجوة — انحدار بصري — انحدار بصري آلي بلقطات مقارنة",
+   "kind": "automated",
+   "case_state": "gap",
+   "source": "فجوة بالاسم: قائمة ما قبل الإنتاج #42 ⬜ — الفحص البصري الحالي يدوي (3A-336)",
+   "note": "خطوات: خط لقطات أساس + مقارنة عند كل PR للشاشات الأساسية · متوقع: التغيرات البصرية غير المقصودة تُكشف آليًا",
+   "sort_order": 1190
+  },
+  {
+   "id": "NN-T-OPS-011",
+   "module": "التشغيل والبنية",
+   "title": "فجوة — طفرات — اختبار طفرات ‏Mutation Testing لقوة الاختبارات نفسها",
+   "kind": "automated",
+   "case_state": "gap",
+   "source": "فجوة بالاسم: قائمة ما قبل الإنتاج #43 ⬜ «لم يُنفذ»",
+   "note": "خطوات: تشغيل أداة طفرات على وحدات المنطق الحرجة · متوقع: نسبة قتل طفرات موثقة فوق حد متفق عليه",
+   "sort_order": 1200
+  },
+  {
+   "id": "NN-T-OPS-012",
+   "module": "التشغيل والبنية",
+   "title": "فجوة — مرونة — حقن أعطال ‏Resilience (بطء/انقطاع شبكة وخدمات)",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "فجوة بالاسم: قائمة ما قبل الإنتاج #44 ⬜ «لم يُنفذ» — تدفق أوفلاين واحد مغطى بـe2e 09 والحقن المنهجي فجوة",
+   "note": "خطوات: محاكاة بطء/انقطاع Supabase والشبكة أثناء الحضور والنشر · متوقع: التطبيق يتصرف بحالات مهذبة ويستعيد بلا فقد كتابات",
+   "sort_order": 1210
+  },
+  {
+   "id": "NN-T-AUTH-009",
+   "module": "الدخول والعضوية",
+   "title": "فجوة — اعتراض بريد — اعتراض إيميلات للاختبار بلا إرسال حقيقي",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "فجوة بالاسم: قائمة ما قبل الإنتاج #45 ⬜ «لم يُنفذ»",
+   "note": "خطوات: بيئة اعتراض بريد (inbox اختبار) لتدفقات الدعوة والتأكيد · متوقع: الإيميلات الاختبارية تُفحص بلا وصول لمستلمين حقيقيين",
+   "sort_order": 1220
+  },
+  {
+   "id": "NN-T-UI-019",
+   "module": "الواجهة والتجربة",
+   "title": "فجوة — فحص بصري منهجي — الفحص البصري وقابلية الاستخدام على الموبايل (3A-336)",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "فجوة بالاسم: PR #13 مفتوح من 2026-11-22 (رأس c8bcbea) عند Antigravity — security-scan أحمر بنتيجتين — ليس خطّي ولا حاجب تجميد فيز 2",
+   "note": "خطوات: جرد بصري منهجي على عروض 360/390 + إصلاح أهداف اللمس + إغلاق نتيجتي Semgrep في scripts/audit-runner.mjs · متوقع: الجرد مكتمل والمسح الأمني أخضر والحكم QA PASS",
+   "sort_order": 1230
+  },
+  {
+   "id": "NN-T-PUSH-007",
+   "module": "الموبايل والإشعارات الفورية",
+   "title": "فجوة — iOS والمتاجر — بناء iOS وتوقيع ونشر المتاجر",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "فجوة بالاسم: بيئة البناء غير موجودة في هذه الـVM (لا Java/Android SDK) ورسوم المتاجر صرف مالك — خطوة 5 من خطة 3A-412 (تعليق 56de65fc)",
+   "note": "خطوات: بناء AAB/IPA + حسابا Google Play ‏($25) وApple ‏($99/سنة) + مراجعة المتاجر · متوقع: التطبيق منشور أو جاهز للنشر ببناء موقّع",
+   "sort_order": 1240
+  },
+  {
+   "id": "NN-T-REPORT-007",
+   "module": "التقارير والصور",
+   "title": "فجوة — سلبية النماذج — حالات سلبية ممنهجة لكل نموذج إدخال",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "فجوة بالاسم: قائمة ما قبل الإنتاج #29 ◐ «بلا حالات سلبية ممنهجة لكل نموذج» — مغطاة جزئيًا (أخطاء استيراد مختبَرة آليًا)",
+   "note": "خطوات: لكل نموذج: مدخلات حدية/فارغة/خبيثة ورسائل خطأ واضحة · متوقع: لا نموذج يقبل فاسدًا بصمت ولا يرمي خطأ خامًا",
+   "sort_order": 1250
+  },
+  {
+   "id": "NN-T-PORTAL-011",
+   "module": "بوابة ولي الأمر",
+   "title": "فجوة — قياس فتح البوابة — قياس فتح البوابة أسبوعيًا (مقياس نجاح البايلوت)",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "فجوة بالاسم: فجوة قياس معلنة في بند 0.9 — «التجهيز في 418» (PILOT-SCORECARD.md)",
+   "note": "خطوات: تجهيز عدّ فتحات البوابة أسبوعيًا كمقياس بطاقة نجاح البايلوت الأول · متوقع: القياس يعمل قبل بدء البايلوت — بدونه البطاقة بلا مقياسها الرئيسي",
+   "sort_order": 1260
+  },
+  {
+   "id": "NN-T-NOTIF-002",
+   "module": "التنبيهات",
+   "title": "تنبيهات الطاقم — أنواع التنبيهات الخمسة تظهر داخل التطبيق",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "src/features/notifications/api.ts ‏(fetchAlerts — 5 أنواع) + جولة تفكير 92/5 (كل نوع له سطح + بديل يدوي موثق) — بلا ملف اختبار وحدة مخصص للتنبيهات",
+   "note": "خطوات: اصنع كل شرط على الديمو: طفل لم يُستلم بعد وقته / إثبات دفع معلق / فاتورة متأخرة / تقرير ناقص / سلسلة غياب — وافتح /notifications والجرس · متوقع: كل نوع يظهر بسطحه داخل التطبيق بعدّاد جرس صحيح — التنبيهات محسوبة من البيانات الحية (لا جدول تنبيهات مخزن)",
+   "sort_order": 1270
+  },
+  {
+   "id": "NN-T-NOTIF-003",
+   "module": "التنبيهات",
+   "title": "إشعارات الأوصياء — إشعارات مخزنة للأوصياء تصل البوابة (guardian_notifications)",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "مهاجرة 0030 (نموذج guardian_notifications) + جولة تفكير 92/5 — لم يُنفذ كفحص مستقل موثق",
+   "note": "خطوات: 1) حدث مولّد (تقرير/دفع) 2) افحص صف guardian_notifications 3) افتح البوابة بتوكن الولي · متوقع: الإشعار يُخزن خادميًا ويظهر للولي المرتبط فقط",
+   "sort_order": 1280
+  },
+  {
+   "id": "NN-T-MSG-004",
+   "module": "الرسائل والتعميمات",
+   "title": "إعلانات الحضانة — إعلان من الإدارة يظهر للأهالي",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "مفتاح can_manage_announcements في مصفوفة الصلاحيات (مغطى آليًا كمفتاح) + جدول announcements في إغلاق المجهول — سيناريو الواجهة الكامل لم يُنفذ كفحص مستقل",
+   "note": "خطوات: 1) موظفة بـcan_manage_announcements تنشر إعلانًا 2) بلا المفتاح تحاول 3) ولي يفتح البوابة · متوقع: النشر بالمفتاح فقط؛ الإعلان يظهر للأوصياء المرتبطين",
+   "sort_order": 1290
+  },
+  {
+   "id": "NN-T-ATTEND-005",
+   "module": "الحضور والاستلام",
+   "title": "بطاقات QR — بطاقات QR قابلة للطباعة ومسح عند البوابة",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "خطة فيز 2 بند 0.8 (PR #26): «بطاقات QR ‏(/qr-cards + طباعة A4)» + مسح أصلي في docs/MOBILE-APP.md — بلا فحص مخصص مسجل",
+   "note": "خطوات: 1) افتح /qr-cards 2) اطبع ورقة A4 3) امسح بطاقة طفل عند البوابة (ويب/أصلي) · متوقع: البطاقات تُطبع نظيفة والمسح يوصل لملف الطفل الصحيح",
+   "sort_order": 1300
+  }
+ ],
+ "runs": [
+  {
+   "id": "NN-RUN-DOC-20261128",
+   "label": "تنفيذات يدوية موثقة — كتالوج نونو المسلّم 2026-11-28 (أدلة مؤرخة داخل كل كيس)",
+   "environment": "الديمو/الحي كما هو موثق في مصدر كل كيس",
+   "executor": "مسار نونو",
+   "tester_id": "nounou-track",
+   "run_at": "2026-11-28",
+   "build_ref": null,
+   "note": "التشغيلة تمثل التنفيذات اليدوية الموثقة في الكتالوج المسلّم — تاريخ كل تنفيذ الحقيقي في مصدر كيسه؛ كيسا العيبين المفتوحين نتيجتهما fail لأن الواقع يخالف المتوقع الآمن الموثق، وكيسا القيدين المقبولين partial",
+   "results": [
+    {
+     "case_id": "NN-T-UI-014",
+     "result": "pass",
+     "note": "منفذة بدليل موثق في كتالوج نونو المسلّم: تحقق حي 2026-11-27 على بناء النشر الاستثنائي af718881 (PR #92) — لقطة p2-home-375 — قاعدة المالك 2026-11-25 ~06:19"
+    },
+    {
+     "case_id": "NN-T-UI-015",
+     "result": "pass",
+     "note": "منفذة بدليل موثق في كتالوج نونو المسلّم: لقطات nounou-publish-check/ ‏(p1-public-375, p2-home-375, p3-bus-375) — 2026-11-27"
+    },
+    {
+     "case_id": "NN-T-PUSH-002",
+     "result": "pass",
+     "note": "منفذة بدليل موثق في كتالوج نونو المسلّم: لقطة nounou-pushlink-check/push-card-375.png — 2026-11-27 (PR #93)"
+    },
+    {
+     "case_id": "NN-T-PUBLIC-007",
+     "result": "pass",
+     "note": "منفذة بدليل موثق في كتالوج نونو المسلّم: تفعيل حي 2026-11-27 بقرار المدير (تفويض داخل التطبيق) + تحقق مجهول — آلية الضبط (SQL يدوي أم PublicPageCard) غير مسجلة — ملاحظة 103/1"
+    },
+    {
+     "case_id": "NN-T-AUTH-005",
+     "result": "pass",
+     "note": "منفذة بدليل موثق في كتالوج نونو المسلّم: تحقق النشر الحي 2026-11-27 (PR #92)"
+    },
+    {
+     "case_id": "NN-T-BUS-004",
+     "result": "pass",
+     "note": "منفذة بدليل موثق في كتالوج نونو المسلّم: تحقق النشر الحي 2026-11-27 — لقطة p3-bus-375 (درس: الانتظار الكامل للبيانات شرط — فحص 3 ثوانٍ أعطى سلبية كاذبة)"
+    },
+    {
+     "case_id": "NN-T-PUSH-003",
+     "result": "pass",
+     "note": "منفذة بدليل موثق في كتالوج نونو المسلّم: نشر Management API ‏2026-11-27 — الدالة ACTIVE ‏v1 ‏verify_jwt=true + فحص حي بنفس الرد"
+    },
+    {
+     "case_id": "NN-T-UI-016",
+     "result": "pass",
+     "note": "منفذة بدليل موثق في كتالوج نونو المسلّم: PR #88 — قاعدة المالك 2026-11-26 ~18:06 EET (أصلها صفحة مساعد مستر الحية)"
+    },
+    {
+     "case_id": "NN-T-OPS-004",
+     "result": "pass",
+     "note": "منفذة بدليل موثق في كتالوج نونو المسلّم: نشر PR #92 الاستثنائي 2026-11-27 21:03 EET — deployment ‏dpl_EivkjB459BXyqyMoWWduNEHUjiSZ"
+    },
+    {
+     "case_id": "NN-T-SEC-003",
+     "result": "pass",
+     "note": "منفذة بدليل موثق في كتالوج نونو المسلّم: تدقيق 91/1 — تعليق df26d1ec على 3A-387 — 2026-11-28 ~05:15 (قراءة كود — لم يُشغَّل استغلال حي)"
+    },
+    {
+     "case_id": "NN-T-PILOT-001",
+     "result": "pass",
+     "note": "منفذة بدليل موثق في كتالوج نونو المسلّم: خطة فيز 2 بند 0.1 — أُغلق 2026-11-24 (CHECK45-REPORT.md) — التدريب الكامل على مشروع الإنتاج نفسه فجوة منفصلة بالاسم"
+    },
+    {
+     "case_id": "NN-T-AUTH-006",
+     "result": "pass",
+     "note": "منفذة بدليل موثق في كتالوج نونو المسلّم: خطة فيز 2 بند 0.7 — أُغلق 2026-11-24: «إيميل الدعوة وصل إنبوكس المالك فعليًا» + authz ‏136/136 وقتها — تنبيه: عيب المرسِل اللاحق مسجل ككيس عيب منفصل (2026-11-26)"
+    },
+    {
+     "case_id": "NN-T-CHILD-007",
+     "result": "pass",
+     "note": "منفذة بدليل موثق في كتالوج نونو المسلّم: خطة فيز 2 بند 0.6 — أُغلق 2026-11-24 (3A-881)"
+    },
+    {
+     "case_id": "NN-T-SEC-004",
+     "result": "pass",
+     "note": "منفذة بدليل موثق في كتالوج نونو المسلّم: خطة فيز 2 بند 0.9 — أُغلق 2026-11-24 (PILOT-SCORECARD.md)"
+    },
+    {
+     "case_id": "NN-T-SEC-005",
+     "result": "fail",
+     "note": "منفذة بدليل موثق في كتالوج نونو المسلّم: تدقيق 91/1 — تعليق df26d1ec على 3A-387 (تأكد بقراءة كود مهاجرة 0021 — الكود المخزن text not null فالثغرة من جهة المدخل فقط) — الإصلاح: مهاجرة 0062 (سطر واحد + 4 فحوص) بخطة جولتي 94/1 + 95/1 — كيس دائم لحد قفل العيب وإعادة اختباره"
+    },
+    {
+     "case_id": "NN-T-AUTH-008",
+     "result": "fail",
+     "note": "منفذة بدليل موثق في كتالوج نونو المسلّم: تحقيق عبر المسارات 2026-11-26 18:57 — تدفق الدعوة نفسه نجح حيًا في 2026-11-24 (بند 0.7) فالعيب لاحق على المرسِل لا على الكود"
+    },
+    {
+     "case_id": "NN-T-PUSH-005",
+     "result": "partial",
+     "note": "منفذة بدليل موثق في كتالوج نونو المسلّم: ملاحظة QA غير الحاجبة #2 على PR #93 (تعليق 7227292465) — التحسين المخطط: جدول push_deliveries (فيز 3، بعد إثبات FCM حيًا) — موقوف مع تأجيل FCM"
+    },
+    {
+     "case_id": "NN-T-PUSH-006",
+     "result": "partial",
+     "note": "منفذة بدليل موثق في كتالوج نونو المسلّم: ملاحظة QA غير الحاجبة #1 على PR #93 (تعليق 7227292465) — التشديد المخطط لاحقًا بمهاجرة (رقم 0062 محجوز لإصلاح كود الاستلام — التشديد يأخذ رقمًا لاحقًا)"
+    }
+   ]
+  }
+ ],
+ "defects": [
+  {
+   "id": "NN-D1",
+   "case_id": "NN-T-SEC-005",
+   "title": "ثغرة verify_pickup_code: مدخل p_code=NULL يتخطى التحقق ويُعلّم الكود مستخدمًا",
+   "severity": "high",
+   "status": "open",
+   "source": "تدقيق 91/1 — تعليق df26d1ec على 3A-387 (2026-11-28)",
+   "opened_at": "2026-11-28",
+   "note": "الإصلاح: مهاجرة 0062 (سطر واحد + 4 فحوص تفويض = كيس NN-T-SEC-006) — لازم يتقفل قبل أي طفل حقيقي"
+  },
+  {
+   "id": "NN-D2",
+   "case_id": "NN-T-AUTH-008",
+   "title": "مرسِل Brevo غير صالح: دعوات الموظفين تُرفض (22/22 في 2026-11-26)",
+   "severity": "medium",
+   "status": "open",
+   "source": "تحقيق عبر المسارات 2026-11-26 18:57 — كيس العيب NN-T-AUTH-008",
+   "opened_at": "2026-11-26",
+   "note": "تدفق الدعوة نفسه نجح حيًا 2026-11-24 — العيب لاحق على المرسِل لا على الكود"
+  },
+  {
+   "id": "NN-D3",
+   "case_id": "NN-T-PUSH-005",
+   "title": "فشل توصيل جزئي في push يعيد الإرسال لكل أجهزة العضو (تكرار إشعار محتمل)",
+   "severity": "low",
+   "status": "accepted_risk",
+   "source": "ملاحظة QA غير حاجبة #2 على PR #93 (تعليق 7227292465)",
+   "opened_at": "2026-11-28",
+   "note": "قيد مقبول موثق — التحسين المخطط: جدول push_deliveries (فيز 3، بعد إثبات FCM حيًا) — موقوف مع تأجيل FCM"
+  },
+  {
+   "id": "NN-D4",
+   "case_id": "NN-T-PUSH-006",
+   "title": "سياسة قراءة push_tokens للأعضاء أوسع من مالك التوكن (انحراف مقبول)",
+   "severity": "low",
+   "status": "accepted_risk",
+   "source": "ملاحظة QA غير حاجبة #1 على PR #93 (تعليق 7227292465)",
+   "opened_at": "2026-11-28",
+   "note": "التوكن عنوان توصيل لا اعتماد — التشديد المخطط لاحقًا بمهاجرة (0062 محجوزة لإصلاح كود الاستلام)"
+  }
+ ]
+}
