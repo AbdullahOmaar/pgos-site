@@ -60,14 +60,17 @@ Wedora ‏`P-3A-9` · المتجر `3a-store`.
 
 ```json
 { "id": "<PRJ>-RUN-<...>", "label": "...", "environment": "...",
+  "executor": "الاسم المعروض للمنفّذ (إلزامي — عمود القاعدة NOT NULL)",
   "tester_id": "sanad", "run_at": "2026-11-28", "build_ref": null,
   "note": "...",
   "results": [ { "case_id": "...", "result": "pass", "note": "...", "evidence_url": null } ] }
 ```
 
 - `tester_id` من سجل المختبِرين في اوس (`pgos_testers`): ‏`sanad` · `zayn` · `moaz` ·
-  `qa-line` · `review-chat` · `github-actions` · `os-tracks`. مختبِر جديد يتسجل في
-  السجل الأول (عند مسؤول اوس) — نتيجة بلا منفّذ مسجل مرفوضة.
+  `qa-line` · `review-chat` · `github-actions` · `os-tracks` · `nounou-track` ·
+  `store-track` · `wedora-track`. مختبِر جديد يتسجل في
+  السجل الأول (عند مسؤول اوس) — نتيجة بلا منفّذ مسجل مرفوضة. تشغيلات أي مسار تنفيذ
+  بتتسجل بمنفّذ المسار نفسه (`<project>-track`) مش بـ`os-tracks`.
 - `result` واحدة من: `pass` · `fail` · `blocked` · `partial` · `skipped`.
 - نسبة النجاح في الوحدة = pass ÷ ‏(pass+fail+partial+blocked) — الـskipped بره المقام
   لأنه ما اتقاسش أصلًا.
