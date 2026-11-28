@@ -7,6 +7,7 @@ import importlib.util
 import json
 import sqlite3
 import sys
+import time
 
 REF = sys.argv[1]
 DB = sys.argv[2] if len(sys.argv) > 2 else "/home/hatch/workspace/pgos-site/data/pgos_live.db"
@@ -37,6 +38,40 @@ TABLES = [
      "started_at": "timestamptz", "finished_at": "timestamptz"}),
 ]
 BATCH = 25
+
+# حلقة إعادة المحاولة (قرار مدير 2026-11-28 ~19:16 بعد 4 فشل دفع متتالي بـ544):
+# الـ544 تايم أوت اتصال من طرف Supabase/البروكسي — مش حجم الدفعة (التقسيم لـ10
+# فشل في نفس النقطة). كل استدعاء Management API بيتعاد لحد 3 محاولات بانتظار
+# متدرج (5ث ثم 20ث) على الأخطاء العابرة بس (500/502/503/504/544) — أخطاء
+# 4xx دائمة وما بتتعادش. عدد مرات إعادة المحاولة بيتطبع في نهاية التشغيل.
+RETRYABLE_HTTP = {500, 502, 503, 504, 544}
+MAX_ATTEMPTS = 3
+RETRY_WAITS = (5, 20)
+RETRIES_USED = {"n": 0}
+
+
+def call_with_retry(sql):
+    last = None
+    for attempt in range(1, MAX_ATTEMPTS + 1):
+        try:
+            return sapi.call("POST", f"/v1/projects/{REF}/database/query", {"query": sql})
+        except Exception as e:
+            code = None
+            msg = str(e)
+            if msg.startswith("HTTP "):
+                try:
+                    code = int(msg.split()[1])
+                except Exception:
+                    pass
+            if code in RETRYABLE_HTTP and attempt < MAX_ATTEMPTS:
+                wait = RETRY_WAITS[attempt - 1]
+                RETRIES_USED["n"] += 1
+                print(f"retry {attempt}/{MAX_ATTEMPTS} after HTTP {code} (wait {wait}s)", flush=True)
+                time.sleep(wait)
+                last = e
+                continue
+            raise
+    raise last
 
 
 def lit(value, pgtype):
@@ -80,7 +115,7 @@ def main():
             action = "DO NOTHING" if table == "pgos_sync_runs" else f"DO UPDATE SET {updates}"
             sql = (f"INSERT INTO {table} ({', '.join(cols)}) VALUES " + ", ".join(values) +
                    f" ON CONFLICT ({conflict_key}) {action}")
-            sapi.call("POST", f"/v1/projects/{REF}/database/query", {"query": sql})
+            call_with_retry(sql)
             pushed += len(batch)
         print(f"{table}: pushed {pushed}")
 
@@ -89,8 +124,7 @@ def main():
     payload = json.load(open("/home/hatch/workspace/ops-system/linear-sync/payload.json"))
     proj_linear = {p["uuid"]: p["linearId"] for p in payload["projects"]}
     for uuid_, linear_id in proj_linear.items():
-        sapi.call("POST", f"/v1/projects/{REF}/database/query",
-                  {"query": f"UPDATE pgos_projects SET linear_id = '{linear_id}' WHERE id = '{uuid_}'::uuid"})
+        call_with_retry(f"UPDATE pgos_projects SET linear_id = '{linear_id}' WHERE id = '{uuid_}'::uuid")
     by_project = {}
     for iss in payload["issues"]:
         pu = iss.get("projectUuid")
@@ -101,12 +135,12 @@ def main():
         for i in range(0, len(idents), 50):
             batch = idents[i:i + 50]
             in_list = ", ".join("'" + x.replace("'", "''") + "'" for x in batch)
-            sapi.call("POST", f"/v1/projects/{REF}/database/query",
-                      {"query": f"UPDATE pgos_issues SET project_id = '{pu}'::uuid, "
-                                f"project_linear_id = '{proj_linear.get(pu, '')}' "
-                                f"WHERE identifier IN ({in_list})"})
+            call_with_retry(f"UPDATE pgos_issues SET project_id = '{pu}'::uuid, "
+                            f"project_linear_id = '{proj_linear.get(pu, '')}' "
+                            f"WHERE identifier IN ({in_list})")
             linked += len(batch)
     print(f"linkage: projects {len(proj_linear)}, issues linked {linked}")
+    print(f"retries used: {RETRIES_USED['n']}")
     print("PUSH DONE")
 
 
