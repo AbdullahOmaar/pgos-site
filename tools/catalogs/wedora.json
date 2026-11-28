@@ -1,1 +1,3405 @@
-{"cases":[{"case_state":"gap","id":"WD-T-GAP-001","kind":"manual","module":"فجوات","note":"أول ما الكتالوج يوصل يتبذر بنفس الباذر الموحّد ويظهر في /os/testing — الفجوة دي بتتقفل بوصوله","source":"تكليف مدير 2026-11-28 — مسار Wedora يبني الكتالوج من حزمة مرجعه ويسلّمه لمسؤول اوس للبذر بالصيغة الموحّدة (docs/TESTING-CATALOG-FORMAT.md)","title":"كتالوج اختبار Wedora الكامل من حزمة مرجعه — لسه ما اتسلّمش"}],"defects":[],"project_name":"Wedora — دعوات الأفراح","project_ref":"P-3A-9","runs":[]}
+{
+ "project_ref": "P-3A-9",
+ "project_name": "Wedora — دعوات الأفراح",
+ "testers": [
+  {
+   "id": "wedora-track",
+   "display_name": "مسار ويدورا",
+   "kind": "track",
+   "role": "tester",
+   "note": "مسار تنفيذ ويدورا (رفعت) — بيشغّل حزم run-checks وهارنيسات اللقطات ويسلّم الكتالوجات."
+  }
+ ],
+ "cases": [
+  {
+   "id": "WD-T-AUTH-001",
+   "module": "AUTH",
+   "title": "قرار الأدمن (الخادم) — A1 — قراءة الإعداد من البيئة (أصل المصادقة + معرّف/إيميل الأدمن)",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify16-neon-auth.cjs A1",
+   "note": "المتوقع: الإعداد يُقرأ صح من env",
+   "sort_order": 10
+  },
+  {
+   "id": "WD-T-AUTH-002",
+   "module": "AUTH",
+   "title": "قرار الأدمن — A2 — توكن أدمن شركة صالح",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify16 A2",
+   "note": "المتوقع: القرار: أدمن",
+   "sort_order": 20
+  },
+  {
+   "id": "WD-T-AUTH-003",
+   "module": "AUTH",
+   "title": "قرار الأدمن — A3 — توكن صالح: القرار ok + شايل الهوية",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify16 A3",
+   "note": "المتوقع: ok + الهوية صحيحة",
+   "sort_order": 30
+  },
+  {
+   "id": "WD-T-AUTH-004",
+   "module": "AUTH",
+   "title": "قرار الأدمن — A4 — مستخدم آخر (توقيع صالح، معرّف+إيميل غلط)",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify16 A4",
+   "note": "المتوقع: مرفوض not-admin",
+   "sort_order": 40
+  },
+  {
+   "id": "WD-T-AUTH-005",
+   "module": "AUTH",
+   "title": "قرار الأدمن — A5 — إيميل الأدمن بس بمعرّف غلط",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify16 A5",
+   "note": "المتوقع: مرفوض — أبدًا مش أدمن",
+   "sort_order": 50
+  },
+  {
+   "id": "WD-T-AUTH-006",
+   "module": "AUTH",
+   "title": "قرار الأدمن — A6 — مستخدم شركة غير موثّق الإيميل",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify16 A6",
+   "note": "المتوقع: مرفوض not-verified",
+   "sort_order": 60
+  },
+  {
+   "id": "WD-T-AUTH-007",
+   "module": "AUTH",
+   "title": "التحقق من التوكن — A7 — توكن منتهي",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify16 A7",
+   "note": "المتوقع: مرفوض invalid-token",
+   "sort_order": 70
+  },
+  {
+   "id": "WD-T-AUTH-008",
+   "module": "AUTH",
+   "title": "التحقق من التوكن — A8 — توكن مزوّر (مفتاح Ed25519 غلط)",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify16 A8",
+   "note": "المتوقع: مرفوض",
+   "sort_order": 80
+  },
+  {
+   "id": "WD-T-AUTH-009",
+   "module": "AUTH",
+   "title": "التحقق من التوكن — A9 — مُصدِر (issuer) غلط",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify16 A9",
+   "note": "المتوقع: مرفوض",
+   "sort_order": 90
+  },
+  {
+   "id": "WD-T-AUTH-010",
+   "module": "AUTH",
+   "title": "التحقق من التوكن — A10 — جمهور (audience) غلط",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify16 A10",
+   "note": "المتوقع: مرفوض",
+   "sort_order": 100
+  },
+  {
+   "id": "WD-T-AUTH-011",
+   "module": "AUTH",
+   "title": "التحقق من التوكن — A11 — توكن HS256",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify16 A11",
+   "note": "المتوقع: مرفوض (EdDSA بس مقبول)",
+   "sort_order": 110
+  },
+  {
+   "id": "WD-T-AUTH-012",
+   "module": "AUTH",
+   "title": "التحقق من التوكن — A12 — توكن alg=none",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify16 A12",
+   "note": "المتوقع: مرفوض",
+   "sort_order": 120
+  },
+  {
+   "id": "WD-T-AUTH-013",
+   "module": "AUTH",
+   "title": "قرار الأدمن — A13 — ادعاء دور «admin» مزوّر بمعرّف غلط",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify16 A13",
+   "note": "المتوقع: مرفوض (الدور يُتجاهل)",
+   "sort_order": 130
+  },
+  {
+   "id": "WD-T-AUTH-014",
+   "module": "AUTH",
+   "title": "قرار الأدمن — A14 — بلا توكن",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify16 A14",
+   "note": "المتوقع: مرفوض no-token",
+   "sort_order": 140
+  },
+  {
+   "id": "WD-T-AUTH-015",
+   "module": "AUTH",
+   "title": "التحقق من التوكن — A15 — توكن مشوّه",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify16 A15",
+   "note": "المتوقع: مرفوض invalid-token",
+   "sort_order": 150
+  },
+  {
+   "id": "WD-T-AUTH-016",
+   "module": "AUTH",
+   "title": "قرار الأدمن — A16 — إعداد الأدمن ناقص",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify16 A16",
+   "note": "المتوقع: مرفوض config-error",
+   "sort_order": 160
+  },
+  {
+   "id": "WD-T-AUTH-017",
+   "module": "AUTH",
+   "title": "التحقق من التوكن — A17 — JWKS غير قابل للوصول",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify16 A17",
+   "note": "المتوقع: مرفوض (فشل مغلق)",
+   "sort_order": 170
+  },
+  {
+   "id": "WD-T-AUTH-018",
+   "module": "AUTH",
+   "title": "التحقق من التوكن — A18 — exp ناقص",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify16 A18",
+   "note": "المتوقع: مرفوض (exp إلزامي ومحدود)",
+   "sort_order": 180
+  },
+  {
+   "id": "WD-T-AUTH-019",
+   "module": "AUTH",
+   "title": "التحقق من التوكن — A19 — sub ناقص وid موجود",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify16 A19",
+   "note": "المتوقع: مرفوض (لا رجوع لـid)",
+   "sort_order": 190
+  },
+  {
+   "id": "WD-T-AUTH-020",
+   "module": "AUTH",
+   "title": "التحقق من التوكن — A20 — iat ناقص",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify16 A20",
+   "note": "المتوقع: مرفوض (iat إلزامي ومحدود)",
+   "sort_order": 200
+  },
+  {
+   "id": "WD-T-AUTH-021",
+   "module": "AUTH",
+   "title": "التحقق من التوكن — A21 — iat في المستقبل (بعد ساعة)",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify16 A21",
+   "note": "المتوقع: مرفوض",
+   "sort_order": 210
+  },
+  {
+   "id": "WD-T-AUTH-022",
+   "module": "AUTH",
+   "title": "التحقق من التوكن — A22 — عمر التوكن فوق ساعة",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify16 A22",
+   "note": "المتوقع: مرفوض",
+   "sort_order": 220
+  },
+  {
+   "id": "WD-T-AUTH-023",
+   "module": "AUTH",
+   "title": "التحقق من التوكن — A23 — ‏exp ≤ iat",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify16 A23",
+   "note": "المتوقع: مرفوض",
+   "sort_order": 230
+  },
+  {
+   "id": "WD-T-AUTH-024",
+   "module": "AUTH",
+   "title": "التحقق من التوكن — A24 — sub فارغ",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify16 A24",
+   "note": "المتوقع: مرفوض",
+   "sort_order": 240
+  },
+  {
+   "id": "WD-T-AUTH-025",
+   "module": "AUTH",
+   "title": "التحقق من التوكن — A25 — exp غير رقمي",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify16 A25",
+   "note": "المتوقع: مرفوض",
+   "sort_order": 250
+  },
+  {
+   "id": "WD-T-AUTH-026",
+   "module": "AUTH",
+   "title": "التحقق من التوكن — A26 — عمر التوكن ساعة بالظبط (حدّي)",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify16 A26",
+   "note": "المتوقع: مقبول — أدمن",
+   "sort_order": 260
+  },
+  {
+   "id": "WD-T-AUTH-027",
+   "module": "AUTH",
+   "title": "بروكسي المصادقة — B8 — المنبع استقبل الاستدعاءات السبعة المسموحة بالظبط (بلا زيادة)",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify16 B8 (+B1–B7/B9–B18 فرعية)",
+   "note": "المتوقع: 7 استدعاءات فقط",
+   "sort_order": 270
+  },
+  {
+   "id": "WD-T-AUTH-028",
+   "module": "AUTH",
+   "title": "بروكسي المصادقة — B19 — ‏NEON_AUTH_URL ناقص",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify16 B19",
+   "note": "المتوقع: ‏500 والمنبع لم يُلمس",
+   "sort_order": 280
+  },
+  {
+   "id": "WD-T-AUTH-029",
+   "module": "AUTH",
+   "title": "بروكسي المصادقة — B20 — ‏GET /get-session بلا Origin + ‏Sec-Fetch-Site: same-origin",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify16 B20",
+   "note": "المتوقع: ‏200 ويُمرَّر",
+   "sort_order": 290
+  },
+  {
+   "id": "WD-T-AUTH-030",
+   "module": "AUTH",
+   "title": "بروكسي المصادقة — B21 — ‏GET /get-session مع Sec-Fetch-Site: cross-site",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify16 B21",
+   "note": "المتوقع: ‏403 والمنبع لم يُلمس",
+   "sort_order": 300
+  },
+  {
+   "id": "WD-T-AUTH-031",
+   "module": "AUTH",
+   "title": "بروكسي المصادقة — B22 — بلا Origin وبلا Fetch Metadata وبلا Referer",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify16 B22",
+   "note": "المتوقع: ‏403 (لا إثبات)",
+   "sort_order": 310
+  },
+  {
+   "id": "WD-T-AUTH-032",
+   "module": "AUTH",
+   "title": "بروكسي المصادقة — B23 — بلا Origin + ‏Sec-Fetch-Site: none (تنقّل مباشر)",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify16 B23",
+   "note": "المتوقع: ‏200",
+   "sort_order": 320
+  },
+  {
+   "id": "WD-T-AUTH-033",
+   "module": "AUTH",
+   "title": "بروكسي المصادقة — B24 — ‏POST /sign-in/email بلا Origin",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify16 B24",
+   "note": "المتوقع: ‏403 (CSRF صارم على POST) والمنبع لم يُلمس",
+   "sort_order": 330
+  },
+  {
+   "id": "WD-T-AUTH-034",
+   "module": "AUTH",
+   "title": "بروكسي المصادقة — B25 — المنبع استقبل Origin نفس-الأصل",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify16 B25",
+   "note": "المتوقع: Origin صحيح عند المنبع",
+   "sort_order": 340
+  },
+  {
+   "id": "WD-T-AUTH-035",
+   "module": "AUTH",
+   "title": "بروكسي المصادقة — B26 — المنبع استقبل Cache-Control: no-store",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify16 B26",
+   "note": "المتوقع: الهيدر موجود",
+   "sort_order": 350
+  },
+  {
+   "id": "WD-T-AUTH-036",
+   "module": "AUTH",
+   "title": "بروكسي المصادقة — B27 — الرد: no-store + ‏Set-Cookie مطبّع + بلا هيدر منبع",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify16 B27",
+   "note": "المتوقع: الرد مطبّع وآمن",
+   "sort_order": 360
+  },
+  {
+   "id": "WD-T-AUTH-037",
+   "module": "AUTH",
+   "title": "بروكسي المصادقة — B28 — تمرير set-auth-jwt (هيدر سكّ توكن SDK)",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify16 B28",
+   "note": "المتوقع: الهيدر يمر للمتصفح",
+   "sort_order": 370
+  },
+  {
+   "id": "WD-T-AUTH-038",
+   "module": "AUTH",
+   "title": "بروكسي المصادقة — B29 — ‏GET بلا Origin: اشتقاق Origin المنبع من Host الطلب",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify16 B29",
+   "note": "المتوقع: الاشتقاق من المضيف الصح",
+   "sort_order": 380
+  },
+  {
+   "id": "WD-T-AUTH-039",
+   "module": "AUTH",
+   "title": "بروكسي المصادقة — B30 — ردود الخطأ شايلة no-store (404)",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify16 B30",
+   "note": "المتوقع: الهيدر موجود",
+   "sort_order": 390
+  },
+  {
+   "id": "WD-T-AUTH-040",
+   "module": "AUTH",
+   "title": "بروكسي المصادقة — B31 — ردود الخطأ شايلة no-store (403 أصل غلط)",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify16 B31",
+   "note": "المتوقع: الهيدر موجود",
+   "sort_order": 400
+  },
+  {
+   "id": "WD-T-AUTH-041",
+   "module": "AUTH",
+   "title": "بروكسي المصادقة — B32 — تجاهل X-Forwarded-Host (الـOrigin المشتق يفضل مضيف التطبيق)",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify16 B32",
+   "note": "المتوقع: التجاهل ثابت",
+   "sort_order": 410
+  },
+  {
+   "id": "WD-T-AUTH-042",
+   "module": "AUTH",
+   "title": "نقاط الخادم (حراسة) — C1 — إنشاء دعوة: توكن أدمن صالح + جسم صالح",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify16 C1",
+   "note": "المتوقع: ‏201",
+   "sort_order": 420
+  },
+  {
+   "id": "WD-T-AUTH-043",
+   "module": "AUTH",
+   "title": "نقاط الخادم (حراسة) — C2 — إنشاء دعوة: توكن أدمن + جسم ناقص",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify16 C2",
+   "note": "المتوقع: ‏400 (المصادقة عدّت)",
+   "sort_order": 430
+  },
+  {
+   "id": "WD-T-AUTH-044",
+   "module": "AUTH",
+   "title": "نقاط الخادم (حراسة) — C3 — إنشاء دعوة بلا توكن",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify16 C3",
+   "note": "المتوقع: ‏401 (لا إنشاء مجهول)",
+   "sort_order": 440
+  },
+  {
+   "id": "WD-T-AUTH-045",
+   "module": "AUTH",
+   "title": "نقاط الخادم (حراسة) — C4 — إنشاء دعوة بتوكن مستخدم آخر",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify16 C4",
+   "note": "المتوقع: ‏401",
+   "sort_order": 450
+  },
+  {
+   "id": "WD-T-AUTH-046",
+   "module": "AUTH",
+   "title": "نقاط الخادم (حراسة) — C5 — إنشاء دعوة بتوكن غير موثّق",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify16 C5",
+   "note": "المتوقع: ‏401",
+   "sort_order": 460
+  },
+  {
+   "id": "WD-T-AUTH-047",
+   "module": "AUTH",
+   "title": "نقاط الخادم (حراسة) — C6 — رفع صورة بلا توكن",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify16 C6",
+   "note": "المتوقع: ‏401",
+   "sort_order": 470
+  },
+  {
+   "id": "WD-T-AUTH-048",
+   "module": "AUTH",
+   "title": "نقاط الخادم (حراسة) — C7 — رفع صورة: توكن أدمن + dataUrl فاسد",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify16 C7",
+   "note": "المتوقع: ‏400 (المصادقة عدّت)",
+   "sort_order": 480
+  },
+  {
+   "id": "WD-T-AUTH-049",
+   "module": "AUTH",
+   "title": "نقاط الخادم (حراسة) — C8 — قراءة دعوة بمعرّف معروف بلا توكن",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify16 C8",
+   "note": "المتوقع: ‏200 (القراءة العامة تفضل عامة)",
+   "sort_order": 490
+  },
+  {
+   "id": "WD-T-AUTH-050",
+   "module": "AUTH",
+   "title": "نقاط الخادم (حراسة) — C9 — قراءة دعوة بمعرّف غير معروف",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify16 C9",
+   "note": "المتوقع: ‏404",
+   "sort_order": 500
+  },
+  {
+   "id": "WD-T-AUTH-051",
+   "module": "AUTH",
+   "title": "نقاط الخادم (حراسة) — C10 — ‏POST إنشاء دعوة بلا Origin",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify16 C10",
+   "note": "المتوقع: ‏403 (CSRF صارم — مش 401)",
+   "sort_order": 510
+  },
+  {
+   "id": "WD-T-AUTH-052",
+   "module": "AUTH",
+   "title": "نقاط الخادم (حراسة) — C11 — ‏GET /api/authz: بلا Origin + ‏same-origin + توكن صالح",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify16 C11",
+   "note": "المتوقع: ‏200 أدمن",
+   "sort_order": 520
+  },
+  {
+   "id": "WD-T-AUTH-053",
+   "module": "AUTH",
+   "title": "نقاط الخادم (حراسة) — C12 — ‏GET /api/authz مع Sec-Fetch-Site: cross-site",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify16 C12",
+   "note": "المتوقع: ‏403",
+   "sort_order": 530
+  },
+  {
+   "id": "WD-T-AUTH-054",
+   "module": "AUTH",
+   "title": "عميل Neon (الواجهة) — D1 — استيراد الوحدة ما بينشئش عميل (تهيئة كسولة، بلا رمي عند الاستيراد)",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify16 D1",
+   "note": "المتوقع: لا عميل عند الاستيراد",
+   "sort_order": 540
+  },
+  {
+   "id": "WD-T-AUTH-055",
+   "module": "AUTH",
+   "title": "عميل Neon — D2 — أول استخدام بينشئ العميل بعنوان نفس-الأصل المطلق",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify16 D2",
+   "note": "المتوقع: العنوان صح",
+   "sort_order": 550
+  },
+  {
+   "id": "WD-T-AUTH-056",
+   "module": "AUTH",
+   "title": "عميل Neon — D3 — ‏getAccessToken يرجع data.session.token",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify16 D3",
+   "note": "المتوقع: التوكن صح",
+   "sort_order": 560
+  },
+  {
+   "id": "WD-T-AUTH-057",
+   "module": "AUTH",
+   "title": "عميل Neon — D4 — ‏getAccessToken ‏= null بلا جلسة",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify16 D4",
+   "note": "المتوقع: ‏null",
+   "sort_order": 570
+  },
+  {
+   "id": "WD-T-AUTH-058",
+   "module": "AUTH",
+   "title": "عميل Neon — D5 — ‏signInWithPassword بينادي signIn.email ويرجع التوكن العلوي",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify16 D5",
+   "note": "المتوقع: التوكن العلوي",
+   "sort_order": 580
+  },
+  {
+   "id": "WD-T-AUTH-059",
+   "module": "AUTH",
+   "title": "عميل Neon — D6 — باسورد غلط",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify16 D6",
+   "note": "المتوقع: invalid-credentials برسالة آمنة (بلا خطأ خام)",
+   "sort_order": 590
+  },
+  {
+   "id": "WD-T-AUTH-060",
+   "module": "AUTH",
+   "title": "عميل Neon — D7 — ‏sendEmailVerificationOtp بيستخدم fetch POST ‏/email-otp/send-verification-otp (مش SDK emailOtp)",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify16 D7",
+   "note": "المتوقع: المسار صح",
+   "sort_order": 600
+  },
+  {
+   "id": "WD-T-AUTH-061",
+   "module": "AUTH",
+   "title": "عميل Neon — D8 — ‏verifyEmailWithOtp: ‏fetch POST ‏/email-otp/verify-email وبعدين getSession",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify16 D8",
+   "note": "المتوقع: الترتيب صح",
+   "sort_order": 610
+  },
+  {
+   "id": "WD-T-AUTH-062",
+   "module": "AUTH",
+   "title": "عميل Neon — D9 — ‏sendPasswordResetOtp: ‏fetch POST بنوع forget-password",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify16 D9",
+   "note": "المتوقع: النوع صح",
+   "sort_order": 620
+  },
+  {
+   "id": "WD-T-AUTH-063",
+   "module": "AUTH",
+   "title": "عميل Neon — D10 — ‏checkPasswordResetOtp: ‏success=false",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify16 D10",
+   "note": "المتوقع: invalid-otp",
+   "sort_order": 630
+  },
+  {
+   "id": "WD-T-AUTH-064",
+   "module": "AUTH",
+   "title": "عميل Neon — D11 — ‏resetPasswordWithOtp: ‏fetch POST ‏/email-otp/reset-password بإيميل+otp+باسورد",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify16 D11",
+   "note": "المتوقع: الحمولة صح",
+   "sort_order": 640
+  },
+  {
+   "id": "WD-T-AUTH-065",
+   "module": "AUTH",
+   "title": "عميل Neon — D12 — ‏classifyAuthError بيصنّف الأخطاء المعروفة ومش بيردد المدخل أبدًا",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify16 D12",
+   "note": "المتوقع: تصنيف آمن",
+   "sort_order": 650
+  },
+  {
+   "id": "WD-T-AUTH-066",
+   "module": "AUTH",
+   "title": "عميل Neon — D13 — ‏signOut يرجع ok عند النجاح",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify16 D13",
+   "note": "المتوقع: ok",
+   "sort_order": 660
+  },
+  {
+   "id": "WD-T-AUTH-067",
+   "module": "AUTH",
+   "title": "عميل Neon — D14 — ‏signOut راجع بخطأ",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify16 D14",
+   "note": "المتوقع: الخطأ يظهر — مش بيتبالع",
+   "sort_order": 670
+  },
+  {
+   "id": "WD-T-AUTH-068",
+   "module": "AUTH",
+   "title": "عميل Neon — D15 — ‏signOut رمى استثناء",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify16 D15",
+   "note": "المتوقع: الاستثناء يظهر — مش بيتبالع",
+   "sort_order": 680
+  },
+  {
+   "id": "WD-T-AUTH-069",
+   "module": "AUTH",
+   "title": "عميل Neon — D16 — ‏checkAdmin بيسأل /api/authz بـBearer ويرجع القرار",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify16 D16",
+   "note": "المتوقع: القرار صح",
+   "sort_order": 690
+  },
+  {
+   "id": "WD-T-AUTH-070",
+   "module": "AUTH",
+   "title": "عميل Neon — D17 — ‏checkAdmin يرجع رفض الخادم (not-admin)",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify16 D17",
+   "note": "المتوقع: الرفض يوصل",
+   "sort_order": 700
+  },
+  {
+   "id": "WD-T-AUTH-071",
+   "module": "AUTH",
+   "title": "عميل Neon — D18 — ‏checkAdmin عند خطأ HTTP أو فشل شبكة",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify16 D18",
+   "note": "المتوقع: ‏null",
+   "sort_order": 710
+  },
+  {
+   "id": "WD-T-AUTH-072",
+   "module": "AUTH",
+   "title": "عميل Neon — D19 — ‏signUp/social/emailOtp ما اتنادوش أبدًا",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify16 D19",
+   "note": "المتوقع: صفر استدعاءات",
+   "sort_order": 720
+  },
+  {
+   "id": "WD-T-AUTH-073",
+   "module": "AUTH",
+   "title": "عميل Neon — D20 — مفيش باسورد/كود/توكن بيوصل للسجلات أبدًا",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify16 D20",
+   "note": "المتوقع: السجلات نظيفة",
+   "sort_order": 730
+  },
+  {
+   "id": "WD-T-AUTH-074",
+   "module": "AUTH",
+   "title": "حدود SDK الحقيقي — R0 — الفيكستشر اشتغل بلا خطأ سكربت",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify16-real-sdk-boundary.mjs R0",
+   "note": "المتوقع: لا خطأ",
+   "sort_order": 740
+  },
+  {
+   "id": "WD-T-AUTH-075",
+   "module": "AUTH",
+   "title": "حدود SDK الحقيقي — R1 — ‏getSession مع set-auth-jwt يرجع JWT موقّع",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "boundary R1",
+   "note": "المتوقع: JWT موقّع",
+   "sort_order": 750
+  },
+  {
+   "id": "WD-T-AUTH-076",
+   "module": "AUTH",
+   "title": "حدود SDK الحقيقي — R2 — التوكن اللي من الهيدر يعدي verifyNeonToken (sub+email صح)",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "boundary R2",
+   "note": "المتوقع: يعدي",
+   "sort_order": 760
+  },
+  {
+   "id": "WD-T-AUTH-077",
+   "module": "AUTH",
+   "title": "حدود SDK الحقيقي — R3 — ‏getSession مع الهيدر يرجع مستخدم الشركة",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "boundary R3",
+   "note": "المتوقع: مستخدم الشركة",
+   "sort_order": 770
+  },
+  {
+   "id": "WD-T-AUTH-078",
+   "module": "AUTH",
+   "title": "حدود SDK الحقيقي — R4 — ‏getSession بلا set-auth-jwt يرجع التوكن المعتم",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "boundary R4",
+   "note": "المتوقع: توكن معتم",
+   "sort_order": 780
+  },
+  {
+   "id": "WD-T-AUTH-079",
+   "module": "AUTH",
+   "title": "حدود SDK الحقيقي — R5 — التوكن المعتم يفشل في verifyNeonToken",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "boundary R5",
+   "note": "المتوقع: يفشل",
+   "sort_order": 790
+  },
+  {
+   "id": "WD-T-AUTH-080",
+   "module": "AUTH",
+   "title": "حدود SDK الحقيقي — R6 — البروكسي بيمرر set-auth-jwt للمتصفح",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "boundary R6",
+   "note": "المتوقع: يمر",
+   "sort_order": 800
+  },
+  {
+   "id": "WD-T-AUTH-081",
+   "module": "AUTH",
+   "title": "حدود SDK الحقيقي — R7 — البروكسي بيجرد هيدر المنبع غير المرتبط",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "boundary R7",
+   "note": "المتوقع: يتجرد",
+   "sort_order": 810
+  },
+  {
+   "id": "WD-T-AUTH-082",
+   "module": "AUTH",
+   "title": "حدود SDK الحقيقي — R8 — الـJWT هيدر بس — أبدًا مش في جسم JSON",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "boundary R8",
+   "note": "المتوقع: مش في الجسم",
+   "sort_order": 820
+  },
+  {
+   "id": "WD-T-AUTH-083",
+   "module": "AUTH",
+   "title": "حدود SDK الحقيقي — R9 — ‏GET بلا Origin بيشتق Origin المنبع من Host",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "boundary R9",
+   "note": "المتوقع: الاشتقاق صح",
+   "sort_order": 830
+  },
+  {
+   "id": "WD-T-AUTH-084",
+   "module": "AUTH",
+   "title": "حدود SDK الحقيقي — R10 — رد البروكسي شايل Cache-Control: no-store",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "boundary R10",
+   "note": "المتوقع: الهيدر موجود",
+   "sort_order": 840
+  },
+  {
+   "id": "WD-T-AUTH-085",
+   "module": "AUTH",
+   "title": "حدود SDK الحقيقي — R11 — ‏verifyNeonToken يرفض التوكن المعتم مباشرة",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "boundary R11",
+   "note": "المتوقع: يرفض",
+   "sort_order": 850
+  },
+  {
+   "id": "WD-T-AUTH-086",
+   "module": "AUTH",
+   "title": "حدود SDK الحقيقي — R12 — ‏verifyNeonToken يقبل الـJWT الموقّع مباشرة",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "boundary R12",
+   "note": "المتوقع: يقبل",
+   "sort_order": 860
+  },
+  {
+   "id": "WD-T-AUTH-087",
+   "module": "AUTH",
+   "title": "حدود SDK الحقيقي — R13 — ‏verifyNeonToken يرفض توقيعًا مُعبثًا فيه (فحص JWT صارم)",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "boundary R13",
+   "note": "المتوقع: يرفض — **شوف كيس العيب T-DEFECT-001: الفيكستشر كان متذبذب**",
+   "sort_order": 870
+  },
+  {
+   "id": "WD-T-AUTH-088",
+   "module": "AUTH",
+   "title": "عقد الأنواع — عقد أنواع النقل/الخادم متوافق (verify16-type-contract)",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify16-type-contract.ts",
+   "note": "المتوقع: ‏typecheck يعدي",
+   "sort_order": 880
+  },
+  {
+   "id": "WD-T-API-001",
+   "module": "API",
+   "title": "إنشاء دعوة — إنشاء ناجح يرجع قدرة الضيف مرة واحدة بس",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "integration.test.ts",
+   "note": "المتوقع: `guestCapability` سلسلة وتظهر مرة واحدة",
+   "sort_order": 890
+  },
+  {
+   "id": "WD-T-API-002",
+   "module": "API",
+   "title": "عدم التكرار — إعادة إرسال بنفس مفتاح idempotency",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "integration.test.ts",
+   "note": "المتوقع: نفس النتيجة — بلا دعوة مكررة",
+   "sort_order": 900
+  },
+  {
+   "id": "WD-T-API-003",
+   "module": "API",
+   "title": "عدم التكرار — أسماء ضيوف مختلفة تنتج مفاتيح SHA-256 غير متصادمة",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "integration.test.ts",
+   "note": "المتوقع: البصمات مختلفة",
+   "sort_order": 910
+  },
+  {
+   "id": "WD-T-API-004",
+   "module": "API",
+   "title": "الإصدار والتعارض — كل طفرة تزوّد `version`، وكتابة بإصدار قديم تُرفض",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "service.ts + httpHandlers",
+   "note": "المتوقع: ‏409 عند التعارض",
+   "sort_order": 920
+  },
+  {
+   "id": "WD-T-API-005",
+   "module": "API",
+   "title": "أصل التطبيق — إنشاء مع غياب `APP_ORIGIN`",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "integration.test.ts (APP_ORIGIN)",
+   "note": "المتوقع: ‏403 — فشل مغلق",
+   "sort_order": 930
+  },
+  {
+   "id": "WD-T-API-006",
+   "module": "API",
+   "title": "قراءة الضيف — قراءة دعوة بقدرة صالحة (UUIDv4)",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "httpHandlers guest route",
+   "note": "المتوقع: بيانات الدعوة + العرض",
+   "sort_order": 940
+  },
+  {
+   "id": "WD-T-API-007",
+   "module": "API",
+   "title": "قراءة الضيف — قراءة بقدرة غير موجودة",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "httpHandlers guest route",
+   "note": "المتوقع: ‏404 برسالة آمنة",
+   "sort_order": 950
+  },
+  {
+   "id": "WD-T-API-008",
+   "module": "API",
+   "title": "رد RSVP — حفظ رد «نعم» بعدد حضور ضمن السعة",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "service.ts RSVP",
+   "note": "المتوقع: الحالة محفوظة + النسخة تزيد",
+   "sort_order": 960
+  },
+  {
+   "id": "WD-T-API-009",
+   "module": "API",
+   "title": "رد RSVP — حفظ رد «لا»",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "service.ts + schema CHECK",
+   "note": "المتوقع: ‏attending_count=0 (قيد الجدول)",
+   "sort_order": 970
+  },
+  {
+   "id": "WD-T-API-010",
+   "module": "API",
+   "title": "رد RSVP — عدد حضور فوق السعة أو سالب",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "contracts/service validation",
+   "note": "المتوقع: رفض تحقق — بلا حفظ",
+   "sort_order": 980
+  },
+  {
+   "id": "WD-T-API-011",
+   "module": "API",
+   "title": "تسجيل الوصول — تسجيل وصول لرد «نعم» بـexpectedVersion صح",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "httpHandlers check-in",
+   "note": "المتوقع: ‏checked_in=true + النسخة تزيد",
+   "sort_order": 990
+  },
+  {
+   "id": "WD-T-API-012",
+   "module": "API",
+   "title": "تسجيل الوصول — تسجيل وصول لرد «لا» أو بلا رد",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "schema.sql CHECK",
+   "note": "المتوقع: رفض (قيد `chk_wedora_checked_in_requires_yes`)",
+   "sort_order": 1000
+  },
+  {
+   "id": "WD-T-API-013",
+   "module": "API",
+   "title": "تسجيل الوصول — التراجع عن تسجيل الوصول",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "httpHandlers undo-check-in",
+   "note": "المتوقع: ‏checked_in=false + النسخة تزيد",
+   "sort_order": 1010
+  },
+  {
+   "id": "WD-T-API-014",
+   "module": "API",
+   "title": "الإجماليات — حساب HostTotals من حالات مختلطة (نعم/لا/بلا رد/مسجل وصوله)",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "service.ts totals",
+   "note": "المتوقع: كل عدّاد صح — وnoShowPeople ‏= null قبل الموعد",
+   "sort_order": 1020
+  },
+  {
+   "id": "WD-T-API-015",
+   "module": "API",
+   "title": "رسائل الخطأ الآمنة — أي خطأ نقل (INVALID_CONFIG/NETWORK_ERROR/HTTP_ERROR/INVALID_RESPONSE)",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "managedInviteTransport.ts:165 + تدقيق D3/D4",
+   "note": "المتوقع: الرسالة من جدول SAFE_ERROR_BY_CODE — بلا تفاصيل تقنية",
+   "sort_order": 1030
+  },
+  {
+   "id": "WD-T-API-016",
+   "module": "API",
+   "title": "صلاحيات حية — قائمة المضيف — ‏GET /api/managed-invites بتوكن غير أدمن على بيئة حية",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "PACK-4 خريطة الصلاحيات",
+   "note": "المتوقع: رفض — **الحزمة الحية مش مبنية (فجوة PACK-4)**",
+   "sort_order": 1040
+  },
+  {
+   "id": "WD-T-API-017",
+   "module": "API",
+   "title": "صلاحيات حية — قراءة ضيف — قراءة ضيف بقدرة ضيف تانية (عزل بين الدعوات)",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "PACK-4",
+   "note": "المتوقع: ‏404/رفض — لا تسرّب عبر الدعوات",
+   "sort_order": 1050
+  },
+  {
+   "id": "WD-T-API-018",
+   "module": "API",
+   "title": "صلاحيات حية — تسجيل وصول — check-in بتوكن غير أدمن على بيئة حية",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "PACK-4",
+   "note": "المتوقع: رفض",
+   "sort_order": 1060
+  },
+  {
+   "id": "WD-T-API-019",
+   "module": "API",
+   "title": "صلاحيات حية — authz — ‏GET /api/authz بلا توكن على بيئة حية",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "PACK-4",
+   "note": "المتوقع: قرار رفض واضح",
+   "sort_order": 1070
+  },
+  {
+   "id": "WD-T-GUEST-001",
+   "module": "GUEST",
+   "title": "الرحلة الكاملة المحلية — إنشاء/تحرير → حفظ صادق/استرداد → اختيار معرض → معاينة → جمهور/مراجعة → تسليم آمن للضيف (تقويم/RSVP/مشاركة)",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify15-complete-local-journey.cjs",
+   "note": "المتوقع: الرحلة كلها تعدي — **بيئة هارنيس بس (شوف T-DEFECT-002)**",
+   "sort_order": 1080
+  },
+  {
+   "id": "WD-T-GUEST-002",
+   "module": "GUEST",
+   "title": "حماية الخروج الوسخ — محرر وسخ مفتوح أثناء الرحلة (شرط verify14)",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify15 + verify14",
+   "note": "المتوقع: لا إغلاق صامت أبدًا",
+   "sort_order": 1090
+  },
+  {
+   "id": "WD-T-GUEST-003",
+   "module": "GUEST",
+   "title": "التقويم (ICS) — أسماء/قاعة بأحرف عدائية لـICS (فاصلة/فاصلة منقوطة/شرطة عكسية/سطر جديد) + عنوان طويل",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify15 fixtures",
+   "note": "المتوقع: الهروب + الطيّ صح في ملف ICS",
+   "sort_order": 1100
+  },
+  {
+   "id": "WD-T-GUEST-004",
+   "module": "GUEST",
+   "title": "إعادة التعيين اللا-عملية — إعادة تعيين بلا تغيير حقيقي (بذرة الافتراضيات بالظبط)",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify15 (تصحيح verify14)",
+   "note": "المتوقع: لا فقدان ولا تغيير وهمي",
+   "sort_order": 1110
+  },
+  {
+   "id": "WD-T-GUEST-005",
+   "module": "GUEST",
+   "title": "المعاينة — عرض الضيف/المعاينة يحتاج فاتحًا — التطبيق ما بيفتحش تلقائيًا",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify15 (تصحيح verify14)",
+   "note": "المتوقع: لا فتح تلقائي",
+   "sort_order": 1120
+  },
+  {
+   "id": "WD-T-GUEST-006",
+   "module": "GUEST",
+   "title": "حل الرابط الشخصي — رابط ضيف شخصي يتحل للدعوة الصح",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify11-personal-link-resolution.cjs",
+   "note": "المتوقع: الحل صح",
+   "sort_order": 1130
+  },
+  {
+   "id": "WD-T-GUEST-007",
+   "module": "GUEST",
+   "title": "حل الرابط الشخصي — رابط شخصي تالف/ناقص",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify11",
+   "note": "المتوقع: حالة مصممة — بلا كراش",
+   "sort_order": 1140
+  },
+  {
+   "id": "WD-T-GUEST-008",
+   "module": "GUEST",
+   "title": "تحقق الدعوة (الخادم) — تحقق وقت التشغيل النقي من حمولة دعوة صالحة",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify12-server-invite-validation.cjs",
+   "note": "المتوقع: يقبل",
+   "sort_order": 1150
+  },
+  {
+   "id": "WD-T-GUEST-009",
+   "module": "GUEST",
+   "title": "تحقق الدعوة (الخادم) — حمولات فاسدة (تواريخ/أوقات/UUID غلط)",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify12 + validateInviteRecord",
+   "note": "المتوقع: يرفض بلا رمي خام للمستخدم",
+   "sort_order": 1160
+  },
+  {
+   "id": "WD-T-GUEST-010",
+   "module": "GUEST",
+   "title": "حالات الضيف (D3) — تحميل الدعوة — هيكل تحميل + «بنجهّز دعوتك…»",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "D3 — d3-375px/ (7 لقطات)",
+   "note": "المتوقع: الهيكل ظاهر، ‏scrollWidth=375",
+   "sort_order": 1170
+  },
+  {
+   "id": "WD-T-GUEST-011",
+   "module": "GUEST",
+   "title": "حالات الضيف (D3) — رابط غير صالح (HTTP 404)",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "D3 خريطة الأخطاء",
+   "note": "المتوقع: «الرابط ده مش شغال» + اطلب رابط جديد — بلا زر إعادة",
+   "sort_order": 1180
+  },
+  {
+   "id": "WD-T-GUEST-012",
+   "module": "GUEST",
+   "title": "حالات الضيف (D3) — دعوة منتهية (HTTP 410)",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "D3 خريطة الأخطاء",
+   "note": "المتوقع: «الدعوة دي خلصت» — **جاهزة في الكود؛ الخادم ما بيبعتش 410 لحد دلوقتي (لا حقل انتهاء في العقد)**",
+   "sort_order": 1190
+  },
+  {
+   "id": "WD-T-GUEST-013",
+   "module": "GUEST",
+   "title": "حالات الضيف (D3) — دون اتصال (NETWORK_ERROR / ‏navigator.onLine=false)",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "D3",
+   "note": "المتوقع: حالة دون-اتصال + إعادة بنفس مفتاح عدم التكرار",
+   "sort_order": 1200
+  },
+  {
+   "id": "WD-T-GUEST-014",
+   "module": "GUEST",
+   "title": "حالات الضيف (D3) — رد سابق موجود (نعم/لا)",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "D3",
+   "note": "المتوقع: بطاقة ملخص «أكّدت حضورك قبل كده» + «عدّل ردي» — مش نموذج معبأ بصمت",
+   "sort_order": 1210
+  },
+  {
+   "id": "WD-T-GUEST-015",
+   "module": "GUEST",
+   "title": "حالات الضيف (D3) — بعد إرسال ناجح",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "D3",
+   "note": "المتوقع: بطاقة شكر + ملخص الرد + «أضِف للتقويم» + «شارك الدعوة»",
+   "sort_order": 1220
+  },
+  {
+   "id": "WD-T-GUEST-016",
+   "module": "GUEST",
+   "title": "حالات الضيف (D3) — فشل الإرسال",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "D3",
+   "note": "المتوقع: «ردّك لسه ما اتبعتش — بياناتك محفوظة زي ما هي» + «حاول تاني» بنفس المفتاح",
+   "sort_order": 1230
+  },
+  {
+   "id": "WD-T-GUEST-017",
+   "module": "GUEST",
+   "title": "حالات الضيف (D3) — ضيف مسجل وصوله يفتح الدعوة",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "D3",
+   "note": "المتوقع: الرد مقفول برسالة التسجيل",
+   "sort_order": 1240
+  },
+  {
+   "id": "WD-T-GUEST-018",
+   "module": "GUEST",
+   "title": "حالات الضيف (D3) — عدد حضور غير صالح في النموذج",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "D3",
+   "note": "المتوقع: خطأ تحقق (validation) بلا زر إعادة",
+   "sort_order": 1250
+  },
+  {
+   "id": "WD-T-HOST-001",
+   "module": "HOST",
+   "title": "اللوحة/الباب (D4) — اللوحة هي الافتراضي — جدول + إجماليات + إنشاء زيه قبل D4 بالظبط",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "D4 — d4-375px/ (5 لقطات)",
+   "note": "المتوقع: اللوحة تفتح أولًا بلا تغيير سلوك",
+   "sort_order": 1260
+  },
+  {
+   "id": "WD-T-HOST-002",
+   "module": "HOST",
+   "title": "الباب (D4) — بحث باسم عربي (تطبيع: أإآ→ا + تشكيل/تطويل يُشال)",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "D4 normalizeArabicQuery",
+   "note": "المتوقع: الضيفة الصح تظهر",
+   "sort_order": 1270
+  },
+  {
+   "id": "WD-T-HOST-003",
+   "module": "HOST",
+   "title": "الباب (D4) — تسجيل وصول ضيف «نعم» جاهز",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "D4",
+   "note": "المتوقع: البطاقة تقلب «دخل» + العدّاد 2 من 5 ← 5 من 5 (أشخاص مش دعوات)",
+   "sort_order": 1280
+  },
+  {
+   "id": "WD-T-HOST-004",
+   "module": "HOST",
+   "title": "الباب (D4) — التراجع عن تسجيل وصول من بطاقة «دخل»",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "D4",
+   "note": "المتوقع: الحالة ترجع والعدّاد ينقص",
+   "sort_order": 1290
+  },
+  {
+   "id": "WD-T-HOST-005",
+   "module": "HOST",
+   "title": "الباب (D4) — ضيف «لا» / بلا رد في نتائج الباب",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "D4",
+   "note": "المتوقع: شارة «غير صالح» + سبب (معتذر/بلا رد) — بلا زر دخول",
+   "sort_order": 1300
+  },
+  {
+   "id": "WD-T-HOST-006",
+   "module": "HOST",
+   "title": "الباب (D4) — بحث بلا نتيجة («zzz»)",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "D4",
+   "note": "المتوقع: «مفيش ضيف بالاسم ده» + اقتراح تهجئة/رقم",
+   "sort_order": 1310
+  },
+  {
+   "id": "WD-T-HOST-007",
+   "module": "HOST",
+   "title": "الباب (D4) — تعارض 409 أثناء تسجيل الوصول",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "D4 toHostDoorError",
+   "note": "المتوقع: «الدعوة اتغيرت — حدّث القائمة» + زر تحديث",
+   "sort_order": 1320
+  },
+  {
+   "id": "WD-T-HOST-008",
+   "module": "HOST",
+   "title": "الباب (D4) — فشل شبكة أثناء تسجيل الوصول",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "D4",
+   "note": "المتوقع: رسالة مهذبة + «حاول تاني» بنفس مفتاح عدم التكرار",
+   "sort_order": 1330
+  },
+  {
+   "id": "WD-T-HOST-009",
+   "module": "HOST",
+   "title": "حالات اللوحة (D5) — تحميل القائمة — هيكل تحميل",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "D5 — d5-375px/ (7 لقطات)",
+   "note": "المتوقع: ‏.wedora-host-skeleton + «بنجهّز لوحتك…»",
+   "sort_order": 1340
+  },
+  {
+   "id": "WD-T-HOST-010",
+   "module": "HOST",
+   "title": "حالات اللوحة (D5) — لوحة فاضية (0 دعوات)",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "D5",
+   "note": "المتوقع: «لسه مفيش دعوات» + «أنشئ أول دعوة» بيركّز حقل السعة — بدل شبكة الإجماليات والجدول",
+   "sort_order": 1350
+  },
+  {
+   "id": "WD-T-HOST-011",
+   "module": "HOST",
+   "title": "حالات اللوحة (D5) — خطأ إنشاء ثم إعادة المحاولة",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "D5 errorSource",
+   "note": "المتوقع: إعادة المحاولة الواعية بالسياق (runCreate بنفس المفتاح) — والرابط لمرة واحدة يظهر بعد النجاح",
+   "sort_order": 1360
+  },
+  {
+   "id": "WD-T-HOST-012",
+   "module": "HOST",
+   "title": "حالات اللوحة (D5) — الباب مع 0 دعوات",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "D5",
+   "note": "المتوقع: نفس بطاقة الفراغ + زر ينقل للوحة ويركّز السعة",
+   "sort_order": 1370
+  },
+  {
+   "id": "WD-T-HOST-013",
+   "module": "HOST",
+   "title": "ملخص الحدث (D8) — رأس الملخص مع عرض مكتمل",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "D8 — d8-375px/ (3 لقطات)",
+   "note": "المتوقع: «شادي وبطيخة» + «الأحد، ٢٠ ديسمبر ٢٠٢٦ — ٨:٠٠ م بتوقيت القاهرة» + «Royal Palace — القاهرة» — ظاهر في اللوحة والباب",
+   "sort_order": 1380
+  },
+  {
+   "id": "WD-T-HOST-014",
+   "module": "HOST",
+   "title": "ملخص الحدث (D8) — رأس الملخص بلا أي عرض مسجل",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "D8",
+   "note": "المتوقع: «تفاصيل الحدث لسه مش متسجلة — هتظهر هنا أول ما تتسجل في أول دعوة»",
+   "sort_order": 1390
+  },
+  {
+   "id": "WD-T-HOST-015",
+   "module": "HOST",
+   "title": "ملخص الحدث (D8) — بطاقات الإجماليات الثمانية + شريط التقدم",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "D8",
+   "note": "المتوقع: 8 بطاقات بقيم صحيحة + «دخل 2 من 5 متوقع» + ‏aria-valuenow=2/max=5 + تعبئة 40% + ‏noShow=null بيظهر «—»",
+   "sort_order": 1400
+  },
+  {
+   "id": "WD-T-STUDIO-001",
+   "module": "STUDIO",
+   "title": "عقد المعرض — عقد بطاقات المعرض (6 بطاقات ثابتة + بياناتها)",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify8-gallery-contract.cjs",
+   "note": "المتوقع: العقد سليم",
+   "sort_order": 1410
+  },
+  {
+   "id": "WD-T-STUDIO-002",
+   "module": "STUDIO",
+   "title": "واجهة المعرض — فحص واجهة مكوّن معزول ضد مدخل الاختبار",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify8-ui.cjs",
+   "note": "المتوقع: الواجهة صح",
+   "sort_order": 1420
+  },
+  {
+   "id": "WD-T-STUDIO-003",
+   "module": "STUDIO",
+   "title": "خطوة الرحلة — حفظ خطوة رحلة المعرض عند التنقل (3A-235)",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify9-journey-step.cjs",
+   "note": "المتوقع: الخطوة ما تضيعش",
+   "sort_order": 1430
+  },
+  {
+   "id": "WD-T-STUDIO-004",
+   "module": "STUDIO",
+   "title": "أفعال المعرض — أفعال البطاقات (اختيار/تخصيص/معاينة)",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify10-gallery-actions.cjs",
+   "note": "المتوقع: الأفعال تشتغل",
+   "sort_order": 1440
+  },
+  {
+   "id": "WD-T-STUDIO-005",
+   "module": "STUDIO",
+   "title": "روابط الجملة — حفظ روابط الجملة عند التوليد الجماعي",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify13-bulk-link-preservation.cjs",
+   "note": "المتوقع: الروابط ما تتبدلش بصمت",
+   "sort_order": 1450
+  },
+  {
+   "id": "WD-T-STUDIO-006",
+   "module": "STUDIO",
+   "title": "منع فقدان المسودة — محرر وسخ: إغلاق بـX / بالخلفية / بـEscape",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify14-draft-loss-prevention.cjs",
+   "note": "المتوقع: لا إغلاق صامت أبدًا — تأكيد أو بقاء",
+   "sort_order": 1460
+  },
+  {
+   "id": "WD-T-STUDIO-007",
+   "module": "STUDIO",
+   "title": "سلامة المسودات — استرداد/حذف مسودة ما يلمسش مسودة ضيف حقيقي (فحصا مدير 1-2)",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify5.cjs",
+   "note": "المتوقع: العزل تام",
+   "sort_order": 1470
+  },
+  {
+   "id": "WD-T-STUDIO-008",
+   "module": "STUDIO",
+   "title": "انحدار المالك/المحرر — فحص انحدار غير متصل للمحرر (مصادقة مستبعدة، API محجوب، بلا ضيوف حقيقيين)",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "check-owner-editor.cjs",
+   "note": "المتوقع: يعدي",
+   "sort_order": 1480
+  },
+  {
+   "id": "WD-T-STUDIO-009",
+   "module": "STUDIO",
+   "title": "انحدار المالك/المكتبة — فحص انحدار غير متصل للمكتبة (نفس الشروط)",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "check-owner-library.cjs",
+   "note": "المتوقع: يعدي",
+   "sort_order": 1490
+  },
+  {
+   "id": "WD-T-STUDIO-010",
+   "module": "STUDIO",
+   "title": "المكتبة (D5) — مكتبة فاضية",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "D5",
+   "note": "المتوقع: أيقونة + «لسه مفيش دعوات» + «أنشئ أول دعوة»",
+   "sort_order": 1500
+  },
+  {
+   "id": "WD-T-STUDIO-011",
+   "module": "STUDIO",
+   "title": "المكتبة (D5) — تحميل المكتبة",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "D5",
+   "note": "المتوقع: هيكل ‏.studio-skeleton + «بنجهّز مكتبتك…»",
+   "sort_order": 1510
+  },
+  {
+   "id": "WD-T-STUDIO-012",
+   "module": "STUDIO",
+   "title": "المعرض (D5) — معرض فاضي (ثابت البطاقات مُفرّغ تجريبيًا)",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "D5",
+   "note": "المتوقع: «لسه مفيش بطاقات» + «صمّم أول بطاقة» — فرع دفاعي (الثابت 6 بطاقات بالبناء)",
+   "sort_order": 1520
+  },
+  {
+   "id": "WD-T-STUDIO-013",
+   "module": "STUDIO",
+   "title": "المحرر (D7) — المعاينة الحية بتتحدث مع كل حرف (كتابة «كريم» في اسم العريس)",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "D7 — d7-375px/ (4 لقطات)",
+   "note": "المتوقع: باراميتر groom في iframe المعاينة يتغير فورًا",
+   "sort_order": 1530
+  },
+  {
+   "id": "WD-T-STUDIO-014",
+   "module": "STUDIO",
+   "title": "المحرر (D7) — خطأ خطوة يظهر تحت الحقل المخطئ نفسه",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "D7",
+   "note": "المتوقع: «اكتب اسم العريس قبل ما تكمل» تحت الحقل بـrole=alert",
+   "sort_order": 1540
+  },
+  {
+   "id": "WD-T-STUDIO-015",
+   "module": "STUDIO",
+   "title": "المحرر (D7) — الخطأ بيتمسح لوحده لحظة الإصلاح",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "D7",
+   "note": "المتوقع: الخطأ يختفي من غير تنقل",
+   "sort_order": 1550
+  },
+  {
+   "id": "WD-T-STUDIO-016",
+   "module": "STUDIO",
+   "title": "مساحة المضيف (D7) — خطأ تحميل المساحة",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "D7",
+   "note": "المتوقع: «تعذّر تحميل دعواتك. حاول مرة أخرى» + زر إعادة — **النص الخام «boom» مش في الصفحة** (كان بيتسرب قبل D7)",
+   "sort_order": 1560
+  },
+  {
+   "id": "WD-T-STUDIO-017",
+   "module": "STUDIO",
+   "title": "مساحة المضيف (D7) — تحميل المساحة",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "D7",
+   "note": "المتوقع: هيكل ‏.studio-skeleton + «بنجهّز مساحتك…»",
+   "sort_order": 1570
+  },
+  {
+   "id": "WD-T-LEGACY-001",
+   "module": "LEGACY",
+   "title": "RSVP (الجولة 1) — فحوص RSVP الأساسية تقرأ من نسخة المشروع",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify.cjs",
+   "note": "المتوقع: تعدي",
+   "sort_order": 1580
+  },
+  {
+   "id": "WD-T-LEGACY-002",
+   "module": "LEGACY",
+   "title": "التفاعل (الجولة 2) — فحوص تفاعل المراجعة المستقلة",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify2.cjs",
+   "note": "المتوقع: تعدي",
+   "sort_order": 1590
+  },
+  {
+   "id": "WD-T-LEGACY-003",
+   "module": "LEGACY",
+   "title": "مشاركة الضيف (الجولة 3) — فحص مشاركة الضيف",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify3.cjs",
+   "note": "المتوقع: تعدي",
+   "sort_order": 1600
+  },
+  {
+   "id": "WD-T-LEGACY-004",
+   "module": "LEGACY",
+   "title": "الجولة 4 (واجهة) — فحوص واجهة الجولة 4",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify4.cjs",
+   "note": "المتوقع: تعدي",
+   "sort_order": 1610
+  },
+  {
+   "id": "WD-T-LEGACY-005",
+   "module": "LEGACY",
+   "title": "الجولة 4 (خادم) — فحص وحدات الدوال المصدّرة (النصف الخادمي)",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify4-server.cjs",
+   "note": "المتوقع: تعدي",
+   "sort_order": 1620
+  },
+  {
+   "id": "WD-T-LEGACY-006",
+   "module": "LEGACY",
+   "title": "الجولة 6 (خادم) — فحوص خادم الجولة 6",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify6-server.cjs",
+   "note": "المتوقع: تعدي",
+   "sort_order": 1630
+  },
+  {
+   "id": "WD-T-LEGACY-007",
+   "module": "LEGACY",
+   "title": "الجولة 7 — فحوص الجولة 7",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "verify7.cjs",
+   "note": "المتوقع: تعدي",
+   "sort_order": 1640
+  },
+  {
+   "id": "WD-T-LEGACY-008",
+   "module": "LEGACY",
+   "title": "شيم التوافق — `src/lib/supabase.ts` (شيم Neon — **اتحذف في خطوة تقسيم 2 / PR #13**)",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "تدقيق المسارات النائمة (3A-369 `ebbbce3b`)",
+   "note": "المتوقع: الشيم ما كانش عميل Supabase حقيقي، ولا بيرمي عند الاستيراد — وبعد الحذف صفر بقايا في الحزمة المبنية غير مفتاح SDK الداخلي",
+   "sort_order": 1650
+  },
+  {
+   "id": "WD-T-LEGACY-009",
+   "module": "LEGACY",
+   "title": "دعوات قديمة — وصول قراءة لدعوة قديمة عبر مسار الخادم",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "contracts.ts + httpHandlers",
+   "note": "المتوقع: `LEGACY_INVITE_READ_ONLY` → رسالة آمنة «Legacy invitation access is not supported» — بلا خطأ خام",
+   "sort_order": 1660
+  },
+  {
+   "id": "WD-T-LEGACY-010",
+   "module": "LEGACY",
+   "title": "حمولة صورة قديمة — باراميتر صورة قديم في هاش الرابط (فاسد/فوق الحد)",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "تدقيق المسارات النائمة",
+   "note": "المتوقع: تحقق regex + سقف 24,000 حرف — الفاسد يرجع null بصمت",
+   "sort_order": 1670
+  },
+  {
+   "id": "WD-T-LEGACY-011",
+   "module": "LEGACY",
+   "title": "حل الدعوة في التطبيق — فشل حل دعوة عند الإقلاع",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "تدقيق المسارات النائمة",
+   "note": "المتوقع: حالات مصممة (not-found / خطأ قابل للإعادة) — `err.message` ما بيترندرش أبدًا",
+   "sort_order": 1680
+  },
+  {
+   "id": "WD-T-UI-001",
+   "module": "UI",
+   "title": "سطر الإصدار (D1) — سطر الإصدار جوه التطبيق (بوابة الأدمن + التطبيق)",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "D1 — PR #3",
+   "note": "المتوقع: «الإصدار X — نُشر [تاريخ/وقت]» من بيانات البناء (APP_BUILD_INFO)",
+   "sort_order": 1690
+  },
+  {
+   "id": "WD-T-UI-002",
+   "module": "UI",
+   "title": "سطر الإصدار (D1) — سطر الإصدار على شاشة البداية (السبلاش)",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "D1",
+   "note": "المتوقع: نفس السطر في `#boot-splash-version` قبل اختفاء السبلاش",
+   "sort_order": 1700
+  },
+  {
+   "id": "WD-T-UI-003",
+   "module": "UI",
+   "title": "سطر الإصدار (D1) — السطر بيتبع package.json تلقائيًا (مش مكتوب يدويًا)",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "D1 تحقق البناء",
+   "note": "المتوقع: «الإصدار» موجود في الحزمة (5 مواضع) والقيمة من `__APP_VERSION__`",
+   "sort_order": 1710
+  },
+  {
+   "id": "WD-T-UI-004",
+   "module": "UI",
+   "title": "التعريفية (D2) — الصفحة العامة عند `?view=landing` بلا بوابة أدمن",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "D2 — d2-375px/",
+   "note": "المتوقع: هيرو + 3 خطوات + عيّنة حية موسومة «بيانات تجريبية للعرض فقط»",
+   "sort_order": 1720
+  },
+  {
+   "id": "WD-T-UI-005",
+   "module": "UI",
+   "title": "التعريفية (D2) — بطاقة تذكيرات واتساب",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "D2 + سجل الفيتشرز F-09",
+   "note": "المتوقع: بطاقة مصممة «قريبًا» — الفيتشر F-09 مش حي وموسوم بصدق، بلا خطأ خام",
+   "sort_order": 1730
+  },
+  {
+   "id": "WD-T-UI-006",
+   "module": "UI",
+   "title": "التعريفية (D2) — البيانات التجريبية موسومة دائمًا",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "D2 + fixtures.ts",
+   "note": "المتوقع: شادي & بطيخة / عمر & ليلى موسومين تجريبيين — أبدًا مش بيانات حقيقية",
+   "sort_order": 1740
+  },
+  {
+   "id": "WD-T-UI-007",
+   "module": "UI",
+   "title": "‏375px (D6) — ست شاشات عند 375px: تعريفية/ضيف/لوحة/باب/مكتبة/معرض",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "D6 — d6-375px/",
+   "note": "المتوقع: ‏scrollWidth=375 في الكل — صفر تجاوز أفقي",
+   "sort_order": 1750
+  },
+  {
+   "id": "WD-T-UI-008",
+   "module": "UI",
+   "title": "التباين (D6) — نسب تباين النصوص الصغيرة محسوبة بسكربت إضاءة (مش بالعين)",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "D6",
+   "note": "المتوقع: الكل ≥ 4.5:1 — الإصلاحات: ‏#8b7b71→#7a6a60 (5.09)، ‏--muted ‏#8e7d75→#75655c (4.96)، ‏#a48758→#7d6335 (5.04)",
+   "sort_order": 1760
+  },
+  {
+   "id": "WD-T-UI-009",
+   "module": "UI",
+   "title": "أهداف اللمس (D6) — قياس كل العناصر التفاعلية في المكتبة والمعرض",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "D6",
+   "note": "المتوقع: صفر عناصر تحت 44px (قاعدة ‏.studio-secondary ‏40px اترفعت لـ44px)",
+   "sort_order": 1770
+  },
+  {
+   "id": "WD-T-UI-010",
+   "module": "UI",
+   "title": "التركيز المرئي (D6) — تنقّل بلوحة المفاتيح (Tab) في التعريفية ونموذج الضيف واللوحة",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "D6",
+   "note": "المتوقع: ‏outline ‏2px solid ‏#6b1d2f ظاهر على أول عنصر قابل للتركيز في كل سطح",
+   "sort_order": 1780
+  },
+  {
+   "id": "WD-T-ACCEPT-001",
+   "module": "ACCEPT",
+   "title": "3A-399 لوحة المالك — 399-1 دخول مستخدم الشركة (Neon Auth) على المرشح المستضاف",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "VERIFY-399-401-402 §399 — الحاجب: بريفيو + دخول المالك",
+   "note": "المتوقع: جلسة حية + ‏GET /api/authz يرد أدمن (ظهور البوابة وحده مش نجاح) مكتوبة بالكامل — تنفيذها واقف على الحاجب المذكور في المصدر.",
+   "sort_order": 1790
+  },
+  {
+   "id": "WD-T-ACCEPT-002",
+   "module": "ACCEPT",
+   "title": "3A-399 — 399-2 فتح اللوحة بلا دعوات",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "§399",
+   "note": "المتوقع: حالة فارغة واضحة، بلا أخطاء JS مكتوبة بالكامل — تنفيذها واقف على الحاجب المذكور في المصدر.",
+   "sort_order": 1800
+  },
+  {
+   "id": "WD-T-ACCEPT-003",
+   "module": "ACCEPT",
+   "title": "3A-399 — 399-3 إنشاء «ضيف اختبار ١» (سعة 2)",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "§399",
+   "note": "المتوقع: ‏201 + تظهر فورًا + صف جديد في invitations مكتوبة بالكامل — تنفيذها واقف على الحاجب المذكور في المصدر.",
+   "sort_order": 1810
+  },
+  {
+   "id": "WD-T-ACCEPT-004",
+   "module": "ACCEPT",
+   "title": "3A-399 — 399-4 فتح تفاصيل الدعوة والرجوع",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "§399",
+   "note": "المتوقع: التفاصيل مطابقة، بلا فقدان جلسة مكتوبة بالكامل — تنفيذها واقف على الحاجب المذكور في المصدر.",
+   "sort_order": 1820
+  },
+  {
+   "id": "WD-T-ACCEPT-005",
+   "module": "ACCEPT",
+   "title": "3A-399 — 399-5 إعادة إرسال نفس الإنشاء بنفس المفتاح",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "§399",
+   "note": "المتوقع: دعوة واحدة بس (idempotency_records ‏+1 فقط) مكتوبة بالكامل — تنفيذها واقف على الحاجب المذكور في المصدر.",
+   "sort_order": 1830
+  },
+  {
+   "id": "WD-T-ACCEPT-006",
+   "module": "ACCEPT",
+   "title": "3A-399 — 399-6 دخول بلا جلسة/بجلسة غير أدمن",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "§399",
+   "note": "المتوقع: رفض 401/403 — لا تسريب بيانات مكتوبة بالكامل — تنفيذها واقف على الحاجب المذكور في المصدر.",
+   "sort_order": 1840
+  },
+  {
+   "id": "WD-T-ACCEPT-007",
+   "module": "ACCEPT",
+   "title": "3A-399 — 399-7 قطع الاتصال أثناء التحميل",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "§399",
+   "note": "المتوقع: حالة خطأ واضحة + إعادة المحاولة تعمل مكتوبة بالكامل — تنفيذها واقف على الحاجب المذكور في المصدر.",
+   "sort_order": 1850
+  },
+  {
+   "id": "WD-T-ACCEPT-008",
+   "module": "ACCEPT",
+   "title": "3A-401 رحلة الضيف — 401-1 فتح رابط مشاركة «ضيف اختبار ١»",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "§401 — يعتمد على 399",
+   "note": "المتوقع: الغلاف يفتح بلا دخول، RTL سليم مكتوبة بالكامل — تنفيذها واقف على الحاجب المذكور في المصدر.",
+   "sort_order": 1860
+  },
+  {
+   "id": "WD-T-ACCEPT-009",
+   "module": "ACCEPT",
+   "title": "3A-401 — 401-2 إرسال RSVP «نعم» بعدد 2",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "§401",
+   "note": "المتوقع: ‏rsvp_status='yes' + ‏attending_count=2 في القاعدة + تأكيد للضيف مكتوبة بالكامل — تنفيذها واقف على الحاجب المذكور في المصدر.",
+   "sort_order": 1870
+  },
+  {
+   "id": "WD-T-ACCEPT-010",
+   "module": "ACCEPT",
+   "title": "3A-401 — 401-3 إعادة إرسال نفس الرد بنفس المفتاح",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "§401",
+   "note": "المتوقع: لا تكرار — حالة واحدة مستقرة مكتوبة بالكامل — تنفيذها واقف على الحاجب المذكور في المصدر.",
+   "sort_order": 1880
+  },
+  {
+   "id": "WD-T-ACCEPT-011",
+   "module": "ACCEPT",
+   "title": "3A-401 — 401-4 ‏RSVP «لا» على «ضيف اختبار ٣»",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "§401",
+   "note": "المتوقع: ‏rsvp_status='no' + ‏attending_count=0 مكتوبة بالكامل — تنفيذها واقف على الحاجب المذكور في المصدر.",
+   "sort_order": 1890
+  },
+  {
+   "id": "WD-T-ACCEPT-012",
+   "module": "ACCEPT",
+   "title": "3A-401 — 401-5 رابط دعوة غير صالح/معرّف وهمي",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "§401",
+   "note": "المتوقع: ‏404 برسالة عربية واضحة، بلا تسريب مكتوبة بالكامل — تنفيذها واقف على الحاجب المذكور في المصدر.",
+   "sort_order": 1900
+  },
+  {
+   "id": "WD-T-ACCEPT-013",
+   "module": "ACCEPT",
+   "title": "3A-401 — 401-6 رابط الاتجاهات/الخريطة في صفحة الضيف",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "§401",
+   "note": "المتوقع: يفتح وجهة القاعة الصحيحة مكتوبة بالكامل — تنفيذها واقف على الحاجب المذكور في المصدر.",
+   "sort_order": 1910
+  },
+  {
+   "id": "WD-T-ACCEPT-014",
+   "module": "ACCEPT",
+   "title": "3A-401 — 401-7 تحقق بصري 390px كامل (غلاف + رد + تأكيد)",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "§401",
+   "note": "المتوقع: بلا قصّ أو تداخل، خط عربي سليم مكتوبة بالكامل — تنفيذها واقف على الحاجب المذكور في المصدر.",
+   "sort_order": 1920
+  },
+  {
+   "id": "WD-T-ACCEPT-015",
+   "module": "ACCEPT",
+   "title": "3A-402 تسجيل الوصول — 402-1 بحث المضيف عن «ضيف اختبار ١» (نعم، لم يُسجل)",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "§402 — يعتمد على 401",
+   "note": "المتوقع: يظهر كمؤهل للتسجيل مكتوبة بالكامل — تنفيذها واقف على الحاجب المذكور في المصدر.",
+   "sort_order": 1930
+  },
+  {
+   "id": "WD-T-ACCEPT-016",
+   "module": "ACCEPT",
+   "title": "3A-402 — 402-2 تسجيل وصوله",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "§402",
+   "note": "المتوقع: ‏checked_in=true + ‏version يزيد + إجمالي الحضور +2 مكتوبة بالكامل — تنفيذها واقف على الحاجب المذكور في المصدر.",
+   "sort_order": 1940
+  },
+  {
+   "id": "WD-T-ACCEPT-017",
+   "module": "ACCEPT",
+   "title": "3A-402 — 402-3 تكرار تسجيل الوصول لنفس الدعوة",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "§402",
+   "note": "المتوقع: رفض واضح (مستعمل) — الإجمالي ثابت مكتوبة بالكامل — تنفيذها واقف على الحاجب المذكور في المصدر.",
+   "sort_order": 1950
+  },
+  {
+   "id": "WD-T-ACCEPT-018",
+   "module": "ACCEPT",
+   "title": "3A-402 — 402-4 تسجيل وصول «ضيف اختبار ٣» (RSVP لا)",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "§402",
+   "note": "المتوقع: رفض — قيد `chk_wedora_checked_in_requires_yes` مكتوبة بالكامل — تنفيذها واقف على الحاجب المذكور في المصدر.",
+   "sort_order": 1960
+  },
+  {
+   "id": "WD-T-ACCEPT-019",
+   "module": "ACCEPT",
+   "title": "3A-402 — 402-5 بحث بمعرّف غير موجود",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "§402",
+   "note": "المتوقع: «غير صالح» واضح، بلا كشف بيانات مكتوبة بالكامل — تنفيذها واقف على الحاجب المذكور في المصدر.",
+   "sort_order": 1970
+  },
+  {
+   "id": "WD-T-ACCEPT-020",
+   "module": "ACCEPT",
+   "title": "3A-402 — 402-6 التراجع عن التسجيل ثم إعادة التسجيل",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "§402",
+   "note": "المتوقع: ‏checked_in=false ثم true، والإجمالي يتبع مكتوبة بالكامل — تنفيذها واقف على الحاجب المذكور في المصدر.",
+   "sort_order": 1980
+  },
+  {
+   "id": "WD-T-ACCEPT-021",
+   "module": "ACCEPT",
+   "title": "3A-402 — 402-7 خطأ شبكة أثناء التسجيل + إعادة المحاولة",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "§402",
+   "note": "المتوقع: لا تسجيل مكرر (عدم التكرار) + حالة مستقرة مكتوبة بالكامل — تنفيذها واقف على الحاجب المذكور في المصدر.",
+   "sort_order": 1990
+  },
+  {
+   "id": "WD-T-DEFECT-001",
+   "module": "DEFECT",
+   "title": "فيكستشر حدود verify16 (R13) — العبث بآخر حرف base64url من توقيع Ed25519 ما بيغيّرش البايتات المفكوكة دايمًا (~25% من المرات) فالـ«المُعبث» يعدي التحقق والفحص يفشل intermittent",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "جذره مسار رفعت 2026-11-28 (فيكستشر 30/30 بعد الإصلاح) + تشغيلاتي 12/13 مرة واحدة",
+   "note": "المتوقع: R13 يرفض المُعبث دايمًا — **العيب في الفيكستشر مش المنتج**؛ الإصلاح: العبث بأول حرف (اتعمل في PR #17 — في انتظار PASS/دمج QA)",
+   "sort_order": 2000
+  },
+  {
+   "id": "WD-T-DEFECT-002",
+   "module": "DEFECT",
+   "title": "هارنيس run-checks (verify15) — سقف الحزمة المضغوط 120 ثانية (`SUITE_TIMEOUT_MS` — ‏verify13 بس بياخد 240) ضيق على الـVM دي (1.5 CPU مشترك) فـverify15 بيموت timeout على `.opening-scene` جوه run-checks",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "run-checks.mjs + تشغيل standalone موثق 2026-11-27",
+   "note": "المتوقع: standalone بيعدي (exit 0 في ~170 ثانية) — **قيد هارنيس مش فشل منتج**؛ وQA قبلت الحكم ده لـD3",
+   "sort_order": 2010
+  },
+  {
+   "id": "WD-T-DEFECT-003",
+   "module": "DEFECT",
+   "title": "تبعية verify15 — ‏playwright-core مش معلنة كـdevDependency فالحزمة ما تلاقيش مشغّل المتصفح من تثبيت نظيف",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "draft PR #2 (014a789)",
+   "note": "المتوقع: الحزمة تلاقي playwright-core ‏1.65.1 (بتحمل chromium ‏1255 = مسار EXE المثبت) — الإصلاح في PR #2 (مسودة — في انتظار قرار مراجعة/دمج)",
+   "sort_order": 2020
+  },
+  {
+   "id": "WD-T-DEFECT-004",
+   "module": "DEFECT",
+   "title": "فيكستشر verify16 (R0) — تذبذب R0 مُبلَّغ من مسار تاني (2026-11-28) كنقطة حمرا بتناقض «R1–R13 ok»",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "MEMORY مسار آخر 2026-11-28",
+   "note": "المتوقع: **لم يُعاد إنتاجه في المسار ده** (12 تشغيلة 91/91 + حدود 13/13 هنا) — متسجل كمُبلَّغ وبيتراقب، مش كفشل مؤكد مكتوبة بالكامل — تنفيذها واقف على الحاجب المذكور في المصدر.",
+   "sort_order": 2030
+  },
+  {
+   "id": "WD-T-DEFECT-005",
+   "module": "DEFECT",
+   "title": "هارنيس run-checks (البورتات) — خادم `vite preview` قديم ماسك 4173 بيخلي خادم هارنيس التطوير يخرج بكود 1 وverify15 يموت timeout",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "AGENTS.md (درس run-checks 2026-11-27)",
+   "note": "المتوقع: الإجراء الموثق: اقتل أي vite على 4173/4174 قبل التشغيل (القتل بالبورت — قتل غلاف npm ما بيوصلش لابن vite)",
+   "sort_order": 2040
+  },
+  {
+   "id": "WD-T-DEFECT-006",
+   "module": "DEFECT",
+   "title": "هارنيس run-checks (سلامة الهاش) — كتابة أي ملف في شجرة الريبو أثناء تشغيل run-checks بتكسر فحص `source-hash-integrity` وبتفشّل التشغيلة",
+   "kind": "manual",
+   "case_state": "written",
+   "source": "AGENTS.md (درس run-checks 2026-11-27)",
+   "note": "المتوقع: القاعدة: ممنوع لمس الشجرة لحد ما التشغيلة تخلص (خطأ إجرائي مني 2026-11-27 — موثق ومعترف بيه)",
+   "sort_order": 2050
+  },
+  {
+   "id": "WD-T-GAP-001",
+   "module": "GAP",
+   "title": "حزمة اختبارات الصلاحيات الحية — فحص صلاحيات على كل نقطة/دالة على بيئة حية + الحزمة خضرا بالكامل قبل أي دمج (بوابة الخروج بند ٤)",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "PACK-4 (فجوة معلنة) + بوابة الخروج",
+   "note": "المتوقع: الحزمة **لم تُبنَ بعد** — أول كيسزها المسماة T-API-016…019",
+   "sort_order": 2060
+  },
+  {
+   "id": "WD-T-GAP-002",
+   "module": "GAP",
+   "title": "‏RLS على القاعدة — ‏RLS مغلق على `wedora_managed_invites.invitations` — لا كيس بيتحقق من وصول مستوى-القاعدة",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "فحص كونسول 3A-404 (`2d372d4d`) + PACK-3/4",
+   "note": "المتوقع: كيس يثبت أن الحماية الحالية طبقة تطبيق بس (توكن + قدرة + قائمة سماح) وأن RLS قرار إقفال واعي",
+   "sort_order": 2070
+  },
+  {
+   "id": "WD-T-GAP-003",
+   "module": "GAP",
+   "title": "‏DATABASE_URL حي — التحقق من حفظ/صلاحية `DATABASE_URL` في Vercel",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "PACK-3 + POST-RECOVERY-PLAN",
+   "note": "المتوقع: لم تُحفظ/تُتحقق لسه — جزء من حاجب القبول الحي (T-ACCEPT-001)",
+   "sort_order": 2080
+  },
+  {
+   "id": "WD-T-GAP-004",
+   "module": "GAP",
+   "title": "انتهاء الدعوة 410 حيًا — حالة 410 على خادم حقيقي",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "عقد contracts.ts (لا حقل انتهاء)",
+   "note": "المتوقع: مستحيلة لحد ما العقد يضيف حقل انتهاء — الكود والواجهة جاهزين (T-GUEST-012)",
+   "sort_order": 2090
+  },
+  {
+   "id": "WD-T-GAP-005",
+   "module": "GAP",
+   "title": "تذكيرات واتساب (F-09) — أي كيس وظيفي للتذكيرات",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "سجل الفيتشرز F-09 + بند التخطيط 3A-676",
+   "note": "المتوقع: الفيتشر «قريبًا» مش حي (بطاقة مصممة بس — T-UI-005)؛ الكيسز الوظيفية عند الإطلاق",
+   "sort_order": 2100
+  },
+  {
+   "id": "WD-T-GAP-006",
+   "module": "GAP",
+   "title": "فحص نقاط الإنتاج الحالية — ‏/api/authz و/api/managed-invites على الإنتاج الحالي",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "فحص حي 2026-11-25 ~11:25",
+   "note": "المتوقع: بيرجعوا 404 لأن الإنتاج بيخدم بناء قديم (`bb67641`) — إعادة الفحص على البناء الجديد جوه القبول الحي",
+   "sort_order": 2110
+  },
+  {
+   "id": "WD-T-GAP-007",
+   "module": "GAP",
+   "title": "إعادة تأكيد QA — إعادة تأكيد QA للـPASS القديم على main (بند 10 قائمة الإقفال)",
+   "kind": "manual",
+   "case_state": "gap",
+   "source": "PHASE1-CLOSURE-CHECKLIST بند 10",
+   "note": "المتوقع: لم يُطلب/يُنفذ — وmain اتحركت بعيد عن `c33e46f` فالهدف يتحدد مع QA",
+   "sort_order": 2120
+  }
+ ],
+ "runs": [
+  {
+   "id": "WD-RUN-VERIFY16-20261128",
+   "label": "حزمة verify16 — المصادقة وحدود SDK (run-checks)",
+   "environment": "محلي — ريبو ويدورا (run-checks)",
+   "executor": "مسار ويدورا",
+   "tester_id": "wedora-track",
+   "run_at": "2026-11-28T12:00:00+02:00",
+   "build_ref": "main — حزمة verify16",
+   "note": "الحزمة بتبلّغ 91/91 — النتائج هنا للفحوص الـ88 المسماة صراحة في الكتالوج (الفرق فحوص فرعية مولّدة في حلقات، موثق في ترويسة كتالوج ويدورا).",
+   "results": [
+    {
+     "case_id": "WD-T-AUTH-001",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-002",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-003",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-004",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-005",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-006",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-007",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-008",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-009",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-010",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-011",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-012",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-013",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-014",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-015",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-016",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-017",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-018",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-019",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-020",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-021",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-022",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-023",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-024",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-025",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-026",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-027",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-028",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-029",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-030",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-031",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-032",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-033",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-034",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-035",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-036",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-037",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-038",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-039",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-040",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-041",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-042",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-043",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-044",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-045",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-046",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-047",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-048",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-049",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-050",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-051",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-052",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-053",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-054",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-055",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-056",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-057",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-058",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-059",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-060",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-061",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-062",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-063",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-064",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-065",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-066",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-067",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-068",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-069",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-070",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-071",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-072",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-073",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-074",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-075",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-076",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-077",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-078",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-079",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-080",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-081",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-082",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-083",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-084",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-085",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-086",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-087",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-AUTH-088",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    }
+   ]
+  },
+  {
+   "id": "WD-RUN-SUITES-20261128",
+   "label": "بقية الحزم الآلية — run-checks + integration.test + verify5–15",
+   "environment": "محلي — ريبو ويدورا",
+   "executor": "مسار ويدورا",
+   "tester_id": "wedora-track",
+   "run_at": "2026-11-28T13:00:00+02:00",
+   "build_ref": "main",
+   "note": "حزم API (integration.test) وGUEST (verify11/12/15) وSTUDIO (verify5/8/9/10/13/14 + check-owner) وLEGACY (verify–verify7).",
+   "results": [
+    {
+     "case_id": "WD-T-API-001",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-API-002",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-API-003",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-API-004",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-API-005",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-API-006",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-API-007",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-API-008",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-API-009",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-API-010",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-API-011",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-API-012",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-API-013",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-API-014",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-GUEST-001",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "بتعدي standalone؛ جوه run-checks على الـVM دي بتموت timeout (قيد هارنيس موثق — كيس العيب WD-T-DEFECT-002 / العيب WD-D2)."
+    },
+    {
+     "case_id": "WD-T-GUEST-002",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-GUEST-003",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-GUEST-004",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-GUEST-005",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-GUEST-006",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-GUEST-007",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-GUEST-008",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-GUEST-009",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-STUDIO-001",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-STUDIO-002",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-STUDIO-003",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-STUDIO-004",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-STUDIO-005",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-STUDIO-006",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-STUDIO-007",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-STUDIO-008",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-STUDIO-009",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-LEGACY-001",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-LEGACY-002",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-LEGACY-003",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-LEGACY-004",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-LEGACY-005",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-LEGACY-006",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-LEGACY-007",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "ناجحة في تشغيلة الحزمة الموثقة عند مسار ويدورا."
+    }
+   ]
+  },
+  {
+   "id": "WD-RUN-D3-20251127",
+   "label": "هارنيس D3 — حالات الضيف على 375px (نقل محاكى)",
+   "environment": "محلي — هارنيس لقطات 375px",
+   "executor": "مسار ويدورا",
+   "tester_id": "wedora-track",
+   "run_at": "2026-11-27T12:00:00+02:00",
+   "build_ref": "D3 — d3-375px",
+   "note": "9 حالات ضيف + فحص رسائل الخطأ الآمنة (تدقيق D3/D4). لقطات موثقة عند مسار ويدورا.",
+   "results": [
+    {
+     "case_id": "WD-T-API-015",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "اتنفذت في الجولة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-GUEST-010",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "اتنفذت في الجولة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-GUEST-011",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "اتنفذت في الجولة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-GUEST-012",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "اتنفذت في الجولة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-GUEST-013",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "اتنفذت في الجولة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-GUEST-014",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "اتنفذت في الجولة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-GUEST-015",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "اتنفذت في الجولة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-GUEST-016",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "اتنفذت في الجولة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-GUEST-017",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "اتنفذت في الجولة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-GUEST-018",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "اتنفذت في الجولة الموثقة عند مسار ويدورا."
+    }
+   ]
+  },
+  {
+   "id": "WD-RUN-D4-20251127",
+   "label": "هارنيس D4 — لوحة المضيف والباب على 375px",
+   "environment": "محلي — هارنيس لقطات 375px",
+   "executor": "مسار ويدورا",
+   "tester_id": "wedora-track",
+   "run_at": "2026-11-27T13:00:00+02:00",
+   "build_ref": "D4 — d4-375px",
+   "note": "لقطات موثقة عند مسار ويدورا (5 لقطات).",
+   "results": [
+    {
+     "case_id": "WD-T-HOST-001",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "اتنفذت في الجولة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-HOST-002",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "اتنفذت في الجولة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-HOST-003",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "اتنفذت في الجولة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-HOST-004",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "اتنفذت في الجولة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-HOST-005",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "اتنفذت في الجولة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-HOST-006",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "اتنفذت في الجولة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-HOST-007",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "اتنفذت في الجولة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-HOST-008",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "اتنفذت في الجولة الموثقة عند مسار ويدورا."
+    }
+   ]
+  },
+  {
+   "id": "WD-RUN-D5-20251127",
+   "label": "هارنيس D5 — حالات اللوحة والمكتبة والمعرض على 375px",
+   "environment": "محلي — هارنيس لقطات 375px",
+   "executor": "مسار ويدورا",
+   "tester_id": "wedora-track",
+   "run_at": "2026-11-27T14:00:00+02:00",
+   "build_ref": "D5 — d5-375px",
+   "note": "لقطات موثقة عند مسار ويدورا (7 لقطات).",
+   "results": [
+    {
+     "case_id": "WD-T-HOST-009",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "اتنفذت في الجولة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-HOST-010",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "اتنفذت في الجولة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-HOST-011",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "اتنفذت في الجولة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-HOST-012",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "اتنفذت في الجولة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-STUDIO-010",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "اتنفذت في الجولة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-STUDIO-011",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "اتنفذت في الجولة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-STUDIO-012",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "اتنفذت في الجولة الموثقة عند مسار ويدورا."
+    }
+   ]
+  },
+  {
+   "id": "WD-RUN-D8-20251127",
+   "label": "هارنيس D8 — ملخص الحدث على 375px",
+   "environment": "محلي — هارنيس لقطات 375px",
+   "executor": "مسار ويدورا",
+   "tester_id": "wedora-track",
+   "run_at": "2026-11-27T15:00:00+02:00",
+   "build_ref": "D8 — d8-375px",
+   "note": "لقطات موثقة عند مسار ويدورا (3 لقطات).",
+   "results": [
+    {
+     "case_id": "WD-T-HOST-013",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "اتنفذت في الجولة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-HOST-014",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "اتنفذت في الجولة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-HOST-015",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "اتنفذت في الجولة الموثقة عند مسار ويدورا."
+    }
+   ]
+  },
+  {
+   "id": "WD-RUN-D7-20251127",
+   "label": "هارنيس D7 — المحرر ومساحة المضيف على 375px",
+   "environment": "محلي — هارنيس لقطات 375px",
+   "executor": "مسار ويدورا",
+   "tester_id": "wedora-track",
+   "run_at": "2026-11-27T16:00:00+02:00",
+   "build_ref": "D7 — d7-375px",
+   "note": "لقطات موثقة عند مسار ويدورا (4 لقطات).",
+   "results": [
+    {
+     "case_id": "WD-T-STUDIO-013",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "اتنفذت في الجولة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-STUDIO-014",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "اتنفذت في الجولة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-STUDIO-015",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "اتنفذت في الجولة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-STUDIO-016",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "اتنفذت في الجولة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-STUDIO-017",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "اتنفذت في الجولة الموثقة عند مسار ويدورا."
+    }
+   ]
+  },
+  {
+   "id": "WD-RUN-UI-20251127",
+   "label": "جولات الواجهة الموثقة — D1 (سطر الإصدار) + D2 (التعريفية) + D6 (قياسات 375px)",
+   "environment": "محلي — Playwright 375px",
+   "executor": "مسار ويدورا",
+   "tester_id": "wedora-track",
+   "run_at": "2026-11-27T17:00:00+02:00",
+   "build_ref": "D1/D2/D6",
+   "note": "قياسات ولقطات موثقة عند مسار ويدورا (d2-375px + d6-375px).",
+   "results": [
+    {
+     "case_id": "WD-T-UI-001",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "اتنفذت في الجولة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-UI-002",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "اتنفذت في الجولة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-UI-003",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "اتنفذت في الجولة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-UI-004",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "اتنفذت في الجولة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-UI-005",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "اتنفذت في الجولة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-UI-006",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "اتنفذت في الجولة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-UI-007",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "اتنفذت في الجولة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-UI-008",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "اتنفذت في الجولة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-UI-009",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "اتنفذت في الجولة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-UI-010",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "اتنفذت في الجولة الموثقة عند مسار ويدورا."
+    }
+   ]
+  },
+  {
+   "id": "WD-RUN-AUDIT-20251127",
+   "label": "تدقيق المسارات النائمة — فحص كود 2026-11-27",
+   "environment": "فحص كود — ريبو ويدورا",
+   "executor": "مسار ويدورا",
+   "tester_id": "wedora-track",
+   "run_at": "2026-11-27T18:00:00+02:00",
+   "build_ref": "تدقيق 2026-11-27",
+   "note": "موثق في تعليق ebbbce3b على 3A-369 (تدقيق المسارات النائمة).",
+   "results": [
+    {
+     "case_id": "WD-T-LEGACY-008",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "اتنفذت في الجولة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-LEGACY-009",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "اتنفذت في الجولة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-LEGACY-010",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "اتنفذت في الجولة الموثقة عند مسار ويدورا."
+    },
+    {
+     "case_id": "WD-T-LEGACY-011",
+     "result": "pass",
+     "tester_id": "wedora-track",
+     "note": "اتنفذت في الجولة الموثقة عند مسار ويدورا."
+    }
+   ]
+  },
+  {
+   "id": "WD-RUN-DEFECTS-20251128",
+   "label": "إعادة إنتاج العيوب الموثقة في الحزم",
+   "environment": "محلي — ريبو ويدورا",
+   "executor": "مسار ويدورا",
+   "tester_id": "wedora-track",
+   "run_at": "2026-11-28T11:00:00+02:00",
+   "build_ref": "حزم العمل — نوفمبر 2026",
+   "note": "كل نتيجة فشل هنا هي العيب الموثق نفسه — مربوطة بصف عيب WD-D* في سجل العيوب.",
+   "results": [
+    {
+     "case_id": "WD-T-DEFECT-001",
+     "result": "fail",
+     "tester_id": "wedora-track",
+     "note": "الفشل الموثق حصل فعلًا واتوثق بخطوات إعادة إنتاج — شوف صف العيب المقابل WD-D*."
+    },
+    {
+     "case_id": "WD-T-DEFECT-002",
+     "result": "fail",
+     "tester_id": "wedora-track",
+     "note": "الفشل الموثق حصل فعلًا واتوثق بخطوات إعادة إنتاج — شوف صف العيب المقابل WD-D*."
+    },
+    {
+     "case_id": "WD-T-DEFECT-003",
+     "result": "fail",
+     "tester_id": "wedora-track",
+     "note": "الفشل الموثق حصل فعلًا واتوثق بخطوات إعادة إنتاج — شوف صف العيب المقابل WD-D*."
+    },
+    {
+     "case_id": "WD-T-DEFECT-005",
+     "result": "fail",
+     "tester_id": "wedora-track",
+     "note": "الفشل الموثق حصل فعلًا واتوثق بخطوات إعادة إنتاج — شوف صف العيب المقابل WD-D*."
+    },
+    {
+     "case_id": "WD-T-DEFECT-006",
+     "result": "fail",
+     "tester_id": "wedora-track",
+     "note": "الفشل الموثق حصل فعلًا واتوثق بخطوات إعادة إنتاج — شوف صف العيب المقابل WD-D*."
+    }
+   ]
+  }
+ ],
+ "defects": [
+  {
+   "id": "WD-D1",
+   "case_id": "WD-T-DEFECT-001",
+   "title": "فيكستشر حدود verify16 (R13): العبث بآخر حرف base64url من توقيع Ed25519 ما بيغيّرش البايتات دايمًا (~25%) فالفحص بيفشل intermittent — العيب في الفيكستشر مش المنتج",
+   "severity": "low",
+   "status": "open",
+   "source": "كتالوج ويدورا — WD-T-DEFECT-001؛ الإصلاح (العبث بأول حرف) في PR #17 عند QA",
+   "evidence_url": null,
+   "opened_at": "2026-11-28",
+   "closed_at": null,
+   "note": "الفيكستشر 30/30 بعد الإصلاح عند مسار رفعت — القفل عند دمج PR #17."
+  },
+  {
+   "id": "WD-D2",
+   "case_id": "WD-T-DEFECT-002",
+   "title": "هارنيس run-checks: سقف الحزمة المضغوط 120 ثانية ضيق على الـVM (verify15 بيموت timeout جوه الحزمة وبيعدي standalone في ~170 ثانية)",
+   "severity": "low",
+   "status": "accepted_risk",
+   "source": "كتالوج ويدورا — WD-T-DEFECT-002؛ تشغيل standalone موثق 2026-11-27",
+   "evidence_url": null,
+   "opened_at": "2026-11-27",
+   "closed_at": null,
+   "note": "قيد هارنيس مش فشل منتج — QA قبلت الحكم ده لـD3؛ البديل الموثق: تشغيل verify15 standalone."
+  },
+  {
+   "id": "WD-D3",
+   "case_id": "WD-T-DEFECT-003",
+   "title": "تبعية verify15: ‏playwright-core مش معلنة كـdevDependency — الحزمة ما تلاقيش مشغّل المتصفح من تثبيت نظيف",
+   "severity": "medium",
+   "status": "open",
+   "source": "كتالوج ويدورا — WD-T-DEFECT-003؛ الإصلاح في مسودة PR #2 بانتظار قرار مراجعة/دمج",
+   "evidence_url": null,
+   "opened_at": "2026-11-27",
+   "closed_at": null,
+   "note": "القفل عند حسم PR #2."
+  },
+  {
+   "id": "WD-D4",
+   "case_id": "WD-T-DEFECT-005",
+   "title": "هارنيس run-checks: خادم vite preview قديم ماسك 4173 بيقتل خادم هارنيس التطوير وverify15 بيموت timeout",
+   "severity": "low",
+   "status": "accepted_risk",
+   "source": "كتالوج ويدورا — WD-T-DEFECT-005؛ درس AGENTS.md 2026-11-27",
+   "evidence_url": null,
+   "opened_at": "2026-11-27",
+   "closed_at": null,
+   "note": "الإجراء الموثق: قتل أي vite على 4173/4174 بالبورت قبل التشغيل."
+  },
+  {
+   "id": "WD-D5",
+   "case_id": "WD-T-DEFECT-006",
+   "title": "هارنيس run-checks: كتابة أي ملف في شجرة الريبو أثناء التشغيل بتكسر فحص source-hash-integrity وبتفشّل التشغيلة",
+   "severity": "low",
+   "status": "accepted_risk",
+   "source": "كتالوج ويدورا — WD-T-DEFECT-006؛ درس AGENTS.md 2026-11-27",
+   "evidence_url": null,
+   "opened_at": "2026-11-27",
+   "closed_at": null,
+   "note": "القاعدة الموثقة: ممنوع لمس الشجرة لحد ما التشغيلة تخلص."
+  },
+  {
+   "id": "WD-D6",
+   "case_id": "WD-T-DEFECT-004",
+   "title": "تذبذب R0 في فيكستشر verify16 مُبلَّغ من مسار تاني — لم يُعاد إنتاجه (12 تشغيلة 91/91 + حدود 13/13 عند مسار ويدورا)",
+   "severity": "low",
+   "status": "open",
+   "source": "كتالوج ويدورا — WD-T-DEFECT-004؛ مُبلَّغ 2026-11-28 وبيتراقب",
+   "evidence_url": null,
+   "opened_at": "2026-11-28",
+   "closed_at": null,
+   "note": "مُبلَّغ وبيتراقب — مش فشل مؤكد؛ بيقفل بعد فترة رصد نظيفة أو بإعادة إنتاج وتشخيص."
+  }
+ ]
+}
