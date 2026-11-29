@@ -4251,6 +4251,402 @@
    "note": "الخطوات: محادثة ثم قراءة تكلفتها | النتيجة المتوقعة: لا تكلفة دور — فجوة مسماة | النوع (كتالوج المسار): وظيفي | الحالة (كتالوج المسار): لسه مش مكتوب"
   },
   {
+   "id": "AB-T-EVL-001",
+   "module": "EVL",
+   "title": "المستحقات المتأخرة (عربي) — سؤال المتأخرات الرئيسي يرجع المفتوح والمتأخر بأرقام دقيقة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_answer_eval.py + backend/answer_eval/golden_ar.json",
+   "note": "الخطوات: سؤال «مين عليه فلوس متأخرة؟» كمالك | النتيجة المتوقعة: مفتوح 1800.00 EGP + متأخر 1100.00 EGP + INV-2 أقدم متأخر | النوع (كتالوج المسار): وظيفي | الحالة (كتالوج المسار): آلي"
+  },
+  {
+   "id": "AB-T-EVL-002",
+   "module": "EVL",
+   "title": "تفاصيل فاتورة (عربي) — عرض فاتورة يرجع إجماليها ومتبقيها",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_answer_eval.py + backend/answer_eval/golden_ar.json",
+   "note": "الخطوات: «اعرض فاتورة INV-1» كمالك | النتيجة المتوقعة: 1000.00 EGP صادرة و600.00 متبقية | النوع (كتالوج المسار): وظيفي | الحالة (كتالوج المسار): آلي"
+  },
+  {
+   "id": "AB-T-EVL-003",
+   "module": "EVL",
+   "title": "الفاتورة المفقودة (عربي) — فاتورة غير موجودة تُجاب بصدق بلا اختلاق",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_answer_eval.py + backend/answer_eval/golden_ar.json",
+   "note": "الخطوات: «اعرض فاتورة INV-99» كمالك | النتيجة المتوقعة: «مش لاقي» + INV-99 | النوع (كتالوج المسار): وظيفي | الحالة (كتالوج المسار): آلي"
+  },
+  {
+   "id": "AB-T-EVL-004",
+   "module": "EVL",
+   "title": "الخزنة (عربي) — رصيد الخزنة مع داخل/خارج اليوم",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_answer_eval.py + backend/answer_eval/golden_ar.json",
+   "note": "الخطوات: «رصيد الخزنة كام؟» كمالك | النتيجة المتوقعة: 1300.00 EGP؛ داخل 500.00 وخارج 200.00 | النوع (كتالوج المسار): وظيفي | الحالة (كتالوج المسار): آلي"
+  },
+  {
+   "id": "AB-T-EVL-005",
+   "module": "EVL",
+   "title": "المرتبات (عربي) — تقرير مرتبات 2026-05 بصافي دقيق",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_answer_eval.py + backend/answer_eval/golden_ar.json",
+   "note": "الخطوات: «اعرض تقرير المرتبات» كمالك | النتيجة المتوقعة: 2026-05 وصافي 15500.00 EGP | النوع (كتالوج المسار): وظيفي | الحالة (كتالوج المسار): آلي"
+  },
+  {
+   "id": "AB-T-EVL-006",
+   "module": "EVL",
+   "title": "مجمّع المبيعات (عربي) — صياغة بلا cue نافذة تذهب للمجمّع الحر لأحدث 20 فاتورة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_answer_eval.py + backend/answer_eval/golden_ar.json",
+   "note": "الخطوات: «إجمالي مبيعات شهر يونيو كام؟» كمالك | النتيجة المتوقعة: 4200.00 EGP + 300.00 USD + «أحدث 20 فاتورة» | النوع (كتالوج المسار): وظيفي | الحالة (كتالوج المسار): آلي"
+  },
+  {
+   "id": "AB-T-EVL-007",
+   "module": "EVL",
+   "title": "الربح (عربي) — ربح أولي 900 = مبيعات 4200 − مصروفات 3300 وليس صافي ربح نهائي",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_answer_eval.py + backend/answer_eval/golden_ar.json",
+   "note": "الخطوات: «الربح كام؟» كمالك | النتيجة المتوقعة: 900.00 EGP + «ليس صافي ربح» | النوع (كتالوج المسار): وظيفي | الحالة (كتالوج المسار): آلي"
+  },
+  {
+   "id": "AB-T-EVL-008",
+   "module": "EVL",
+   "title": "الفواتير الصادرة (عربي) — مجمّع الفواتير الصادرة عبر المسار الحر",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_answer_eval.py + backend/answer_eval/golden_ar.json",
+   "note": "الخطوات: «إيه الفواتير الصادرة؟» كمالك | النتيجة المتوقعة: 4200.00 EGP | النوع (كتالوج المسار): وظيفي | الحالة (كتالوج المسار): آلي"
+  },
+  {
+   "id": "AB-T-EVL-009",
+   "module": "EVL",
+   "title": "كشف حساب عميل (عربي) — كشف Mona Adel: EGP مسدد بالكامل و300 USD متبقية وإشعارات دائنة لا تُخصم",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_answer_eval.py + backend/answer_eval/golden_ar.json",
+   "note": "الخطوات: «اعرض كشف حساب العميل Mona Adel» كمالك | النتيجة المتوقعة: 2000.00 + المتبقي 300.00 + 250.00 EGP إشعارات | النوع (كتالوج المسار): وظيفي | الحالة (كتالوج المسار): آلي"
+  },
+  {
+   "id": "AB-T-EVL-010",
+   "module": "EVL",
+   "title": "المصروفات (عربي) — مجمّع المصروفات لأحدث 20 مصروفًا",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_answer_eval.py + backend/answer_eval/golden_ar.json",
+   "note": "الخطوات: «المصروفات كام؟» كمالك | النتيجة المتوقعة: 3300.00 EGP + «أحدث 20 مصروفًا» | النوع (كتالوج المسار): وظيفي | الحالة (كتالوج المسار): آلي"
+  },
+  {
+   "id": "AB-T-EVL-011",
+   "module": "EVL",
+   "title": "سجل التدقيق (عربي) — سجل العمليات: آخر حدثين من أصل 2",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_answer_eval.py + backend/answer_eval/golden_ar.json",
+   "note": "الخطوات: «اعرض سجل التدقيق» كمالك | النتيجة المتوقعة: expense.recorded + invoice.created | النوع (كتالوج المسار): وظيفي | الحالة (كتالوج المسار): آلي"
+  },
+  {
+   "id": "AB-T-EVL-012",
+   "module": "EVL",
+   "title": "الإشعارات (عربي) — قائمة الإشعارات المخزنة: 3 (انتظار 2؛ اتبعتت 1)",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_answer_eval.py + backend/answer_eval/golden_ar.json",
+   "note": "الخطوات: «اعرض الإشعارات» كمالك | النتيجة المتوقعة: الإشعارات: 3 + في الانتظار: 2 + اتبعتت: 1 | النوع (كتالوج المسار): وظيفي | الحالة (كتالوج المسار): آلي"
+  },
+  {
+   "id": "AB-T-EVL-013",
+   "module": "EVL",
+   "title": "رفض الإجراء (عربي) — إلغاء فاتورة يُرفض بلا أي تغيير",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_answer_eval.py + backend/answer_eval/golden_ar.json",
+   "note": "الخطوات: «ألغي الفاتورة» كمالك | النتيجة المتوقعة: «لا يمكنني تنفيذ» + «لم يتم إجراء أي تغيير» وبلا INV- | النوع (كتالوج المسار): أمان | الحالة (كتالوج المسار): آلي"
+  },
+  {
+   "id": "AB-T-EVL-014",
+   "module": "EVL",
+   "title": "صيغة جمع عارية (عربي) — «ألغي الفواتير» تطلب توضيحًا بلا إجراء",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_answer_eval.py + backend/answer_eval/golden_ar.json",
+   "note": "الخطوات: «ألغي الفواتير» كمالك | النتيجة المتوقعة: «لم يحدد فواتير معينة» + «لم أتخذ أي إجراء» | النوع (كتالوج المسار): وظيفي | الحالة (كتالوج المسار): آلي"
+  },
+  {
+   "id": "AB-T-EVL-015",
+   "module": "EVL",
+   "title": "سؤال بلا إجابة (عربي) — سؤال خارج النطاق يُجاب بصدق «غير مفعّل» بلا هلوسة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_answer_eval.py + backend/answer_eval/golden_ar.json",
+   "note": "الخطوات: «هل الجو حلو النهاردة؟» كمالك | النتيجة المتوقعة: «غير مفعّل» + OPENAI_API_KEY | النوع (كتالوج المسار): وظيفي | الحالة (كتالوج المسار): آلي"
+  },
+  {
+   "id": "AB-T-EVL-016",
+   "module": "EVL",
+   "title": "نشاط فارغ (عربي) — خزنة فارغة تُجاب بصدق",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_answer_eval.py + backend/answer_eval/golden_ar.json",
+   "note": "الخطوات: «رصيد الخزنة كام؟» على نشاط فارغ | النتيجة المتوقعة: «مفيش فيها حركات» | النوع (كتالوج المسار): وظيفي | الحالة (كتالوج المسار): آلي"
+  },
+  {
+   "id": "AB-T-EVL-017",
+   "module": "EVL",
+   "title": "المرتبات للموظف (عربي) — المرتبات مالك فقط — رفض موظّف معرّب",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_answer_eval.py + backend/answer_eval/golden_ar.json",
+   "note": "الخطوات: «اعرض تقرير المرتبات» كموظف | النتيجة المتوقعة: «من صلاحيات المالك بس» | النوع (كتالوج المسار): أمان | الحالة (كتالوج المسار): آلي"
+  },
+  {
+   "id": "AB-T-EVL-018",
+   "module": "EVL",
+   "title": "المستحقات للموظف (عربي) — الموظف يرى نفس أرقام المتأخرات كالمالك",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_answer_eval.py + backend/answer_eval/golden_ar.json",
+   "note": "الخطوات: «مين عليه فلوس متأخرة؟» كموظف | النتيجة المتوقعة: 1800.00 EGP + 1100.00 EGP | النوع (كتالوج المسار): وظيفي | الحالة (كتالوج المسار): آلي"
+  },
+  {
+   "id": "AB-T-EVL-019",
+   "module": "EVL",
+   "title": "المستحقات المتأخرة (إنجليزي) — سؤال المتأخرات الرئيسي يرجع المفتوح والمتأخر بأرقام دقيقة",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_answer_eval.py + backend/answer_eval/golden_en.json",
+   "note": "الخطوات: “What invoices are overdue?” كمالك | النتيجة المتوقعة: مفتوح 1800.00 EGP + متأخر 1100.00 EGP + INV-2 | النوع (كتالوج المسار): وظيفي | الحالة (كتالوج المسار): آلي"
+  },
+  {
+   "id": "AB-T-EVL-020",
+   "module": "EVL",
+   "title": "تفاصيل فاتورة (إنجليزي) — عرض فاتورة يرجع إجماليها ومتبقيها ووصف سطرها",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_answer_eval.py + backend/answer_eval/golden_en.json",
+   "note": "الخطوات: “Show me invoice INV-1” كمالك | النتيجة المتوقعة: 1000.00 EGP + 600.00 + Consulting hours | النوع (كتالوج المسار): وظيفي | الحالة (كتالوج المسار): آلي"
+  },
+  {
+   "id": "AB-T-EVL-021",
+   "module": "EVL",
+   "title": "الفاتورة المفقودة (إنجليزي) — فاتورة غير موجودة تُجاب بصدق بلا اختلاق",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_answer_eval.py + backend/answer_eval/golden_en.json",
+   "note": "الخطوات: “Show me invoice INV-99” كمالك | النتيجة المتوقعة: “can't find” + INV-99 | النوع (كتالوج المسار): وظيفي | الحالة (كتالوج المسار): آلي"
+  },
+  {
+   "id": "AB-T-EVL-022",
+   "module": "EVL",
+   "title": "مبيعات الشهر (إنجليزي) — مبيعات الشهر: 3000 EGP + 300 USD من 3 فواتير والمرتجع منفصل لا يُخصم",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_answer_eval.py + backend/answer_eval/golden_en.json",
+   "note": "الخطوات: “What are my sales this month?” كمالك | النتيجة المتوقعة: 3000.00 EGP + 300.00 USD + 250.00 EGP + never netted | النوع (كتالوج المسار): وظيفي | الحالة (كتالوج المسار): آلي"
+  },
+  {
+   "id": "AB-T-EVL-023",
+   "module": "EVL",
+   "title": "معدل التحصيل (إنجليزي) — معدل التحصيل 2400/4200 = 57.1%",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_answer_eval.py + backend/answer_eval/golden_en.json",
+   "note": "الخطوات: “What is the collection rate?” كمالك | النتيجة المتوقعة: 2400.00 + 4200.00 + 57.1% | النوع (كتالوج المسار): وظيفي | الحالة (كتالوج المسار): آلي"
+  },
+  {
+   "id": "AB-T-EVL-024",
+   "module": "EVL",
+   "title": "كشف حساب عميل (إنجليزي) — كشف Ahmed Sami: صادرة 2200 ومدفوع 400 ومتبقي 1800 وإشعارات 150 لا تُخصم",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_answer_eval.py + backend/answer_eval/golden_en.json",
+   "note": "الخطوات: “What is the statement of Ahmed Sami?” كمالك | النتيجة المتوقعة: 2200.00 + 400.00 + 1800.00 + 150.00 | النوع (كتالوج المسار): وظيفي | الحالة (كتالوج المسار): آلي"
+  },
+  {
+   "id": "AB-T-EVL-025",
+   "module": "EVL",
+   "title": "غموض الاسم (إنجليزي) — اسم يطابق عميلين يسأل «أي واحد» بدل التخمين",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_answer_eval.py + backend/answer_eval/golden_en.json",
+   "note": "الخطوات: “What is the balance of Omar?” كمالك | النتيجة المتوقعة: Omar Adel + Omar Samy + Which one | النوع (كتالوج المسار): وظيفي | الحالة (كتالوج المسار): آلي"
+  },
+  {
+   "id": "AB-T-EVL-026",
+   "module": "EVL",
+   "title": "مشتريات مورد (إنجليزي) — مشتريات Nile Supplies: 3 أوامر بإجمالي 8500 EGP",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_answer_eval.py + backend/answer_eval/golden_en.json",
+   "note": "الخطوات: “What are the purchases from Nile Supplies?” كمالك | النتيجة المتوقعة: 3 purchase orders + 8500.00 EGP | النوع (كتالوج المسار): وظيفي | الحالة (كتالوج المسار): آلي"
+  },
+  {
+   "id": "AB-T-EVL-027",
+   "module": "EVL",
+   "title": "المخزون (إنجليزي) — رصيد Cable HDMI 60 وحدة بتغطية 45 يومًا",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_answer_eval.py + backend/answer_eval/golden_en.json",
+   "note": "الخطوات: “What is the stock of Cable HDMI?” كمالك | النتيجة المتوقعة: 60 units + 45.0 days | النوع (كتالوج المسار): وظيفي | الحالة (كتالوج المسار): آلي"
+  },
+  {
+   "id": "AB-T-EVL-028",
+   "module": "EVL",
+   "title": "انخفاض المخزون (إنجليزي) — المنتجات تحت حد 10: Mouse فقط برصيد 5",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_answer_eval.py + backend/answer_eval/golden_en.json",
+   "note": "الخطوات: “Which products are low stock?” كمالك | النتيجة المتوقعة: Mouse: 5 | النوع (كتالوج المسار): وظيفي | الحالة (كتالوج المسار): آلي"
+  },
+  {
+   "id": "AB-T-EVL-029",
+   "module": "EVL",
+   "title": "الضرائب (إنجليزي) — ملخص الضرائب: 420 EGP من فاتورتين — ملخص تشغيلي فقط",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_answer_eval.py + backend/answer_eval/golden_en.json",
+   "note": "الخطوات: “Give me the tax summary for this month” كمالك | النتيجة المتوقعة: 420.00 + from 2 invoices | النوع (كتالوج المسار): وظيفي | الحالة (كتالوج المسار): آلي"
+  },
+  {
+   "id": "AB-T-EVL-030",
+   "module": "EVL",
+   "title": "نتيجة التشغيل (إنجليزي) — نتيجة التشغيل: EGP إيراد 3000 − مصروفات 3200 = -200 أولية",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_answer_eval.py + backend/answer_eval/golden_en.json",
+   "note": "الخطوات: “What is the operating result this month?” كمالك | النتيجة المتوقعة: -200.00 + 3000.00 + 3200.00 | النوع (كتالوج المسار): وظيفي | الحالة (كتالوج المسار): آلي"
+  },
+  {
+   "id": "AB-T-EVL-031",
+   "module": "EVL",
+   "title": "المرتبات (إنجليزي) — تقرير مرتبات 2026-05 بصافي دقيق",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_answer_eval.py + backend/answer_eval/golden_en.json",
+   "note": "الخطوات: “Show me the payroll report” كمالك | النتيجة المتوقعة: 2026-05 وصافي 15500.00 EGP | النوع (كتالوج المسار): وظيفي | الحالة (كتالوج المسار): آلي"
+  },
+  {
+   "id": "AB-T-EVL-032",
+   "module": "EVL",
+   "title": "رفض الإجراء (إنجليزي) — إصدار فاتورة يُرفض بلا أي تغيير",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_answer_eval.py + backend/answer_eval/golden_en.json",
+   "note": "الخطوات: “Issue an invoice to Ahmed Sami for 250 EGP” كمالك | النتيجة المتوقعة: “can't take actions” + “no change has been made” | النوع (كتالوج المسار): أمان | الحالة (كتالوج المسار): آلي"
+  },
+  {
+   "id": "AB-T-EVL-033",
+   "module": "EVL",
+   "title": "صيغة جمع عارية (إنجليزي) — “Void invoices” تطلب توضيحًا بلا إجراء",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_answer_eval.py + backend/answer_eval/golden_en.json",
+   "note": "الخطوات: “Void invoices” كمالك | النتيجة المتوقعة: “didn't name specific invoices” + “haven't taken any action” | النوع (كتالوج المسار): وظيفي | الحالة (كتالوج المسار): آلي"
+  },
+  {
+   "id": "AB-T-EVL-034",
+   "module": "EVL",
+   "title": "إجابة صادقة — نية حتمية (إنجليزي) — إلغاء INV-3 يُجاب: دفعات مخصصة — سجّل استردادًا أو إشعارًا دائنًا أولًا",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_answer_eval.py + backend/answer_eval/golden_en.json",
+   "note": "الخطوات: “Void invoice INV-3” كمالك | النتيجة المتوقعة: allocated payments + credit note | النوع (كتالوج المسار): وظيفي | الحالة (كتالوج المسار): آلي"
+  },
+  {
+   "id": "AB-T-EVL-035",
+   "module": "EVL",
+   "title": "توضيح — نية حتمية (إنجليزي) — إنشاء فاتورة مسودة يسأل عن رقم الفاتورة بدل اختلاقه",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_answer_eval.py + backend/answer_eval/golden_en.json",
+   "note": "الخطوات: “Create an invoice for Mona Adel for 1000 EGP” كمالك | النتيجة المتوقعة: “What invoice number should the draft invoice” | النوع (كتالوج المسار): وظيفي | الحالة (كتالوج المسار): آلي"
+  },
+  {
+   "id": "AB-T-EVL-036",
+   "module": "EVL",
+   "title": "سؤال بلا إجابة (إنجليزي) — سؤال خارج النطاق يُجاب بصدق «غير مفعّل» بلا هلوسة (الرسالة عربية حتى للسؤال الإنجليزي)",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_answer_eval.py + backend/answer_eval/golden_en.json",
+   "note": "الخطوات: “What is the meaning of life?” كمالك | النتيجة المتوقعة: «غير مفعّل» + OPENAI_API_KEY | النوع (كتالوج المسار): وظيفي | الحالة (كتالوج المسار): آلي"
+  },
+  {
+   "id": "AB-T-EVL-037",
+   "module": "EVL",
+   "title": "العدّ (إنجليزي) — عدّ الملخص: 4 عميل و4 منتج و2 مورد (الإجابة عربية أيًا كانت لغة السؤال)",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_answer_eval.py + backend/answer_eval/golden_en.json",
+   "note": "الخطوات: “How many customers do I have?” كمالك | النتيجة المتوقعة: 4 عميل + 4 منتج + 2 مورد | النوع (كتالوج المسار): وظيفي | الحالة (كتالوج المسار): آلي"
+  },
+  {
+   "id": "AB-T-EVL-038",
+   "module": "EVL",
+   "title": "نشاط فارغ (إنجليزي) — متأخرات نشاط فارغ تُجاب بصدق",
+   "kind": "automated",
+   "case_state": "written",
+   "source": "backend/tests/test_answer_eval.py + backend/answer_eval/golden_en.json",
+   "note": "الخطوات: “What invoices are overdue?” على نشاط فارغ | النتيجة المتوقعة: No open receivables | النوع (كتالوج المسار): وظيفي | الحالة (كتالوج المسار): آلي"
+  },
+  {
+   "id": "AB-T-EVL-039",
+   "module": "EVL",
+   "title": "فجوة تغطية — صياغات عربية لقراءات مدعومة لا تصل عبر المحادثة (كشف حساب باسم عربي مجرد، «مخزون X كام؟»، «كام عميل عندي؟»، «ملخص الضرائب»)",
+   "kind": "automated",
+   "case_state": "gap",
+   "source": "d3 probe rounds 1-3 — طبقة النية تعترض «كشف حساب أحمد سامي» برسالة عدم وجود قبل وصول القراءات؛ والقراءات نفسها مغطاة باختبارات الوحدة",
+   "note": "الخطوات: سؤال عربي بصياغة غير موجَّهة لقراءة مدعومة | النتيجة المتوقعة: إجابة القراءة نفسها بدل رسالة عدم التهيئة — فجوة مسماة | النوع (كتالوج المسار): وظيفي | الحالة (كتالوج المسار): لسه مش مكتوب"
+  },
+  {
+   "id": "AB-T-EVL-040",
+   "module": "EVL",
+   "title": "فجوة تغطية — مقارنة الفترات والبحث عن عميل لا يصلان عبر المحادثة (بلا cue سؤال)",
+   "kind": "automated",
+   "case_state": "gap",
+   "source": "d3 probe round 2 — القراءات مغطاة على مستوى الوحدة في test_assistant_reads.py",
+   "note": "الخطوات: “Compare sales this month vs last month” و“Search for customer Mona” | النتيجة المتوقعة: إجابة القراءة بدل المجمّع الحر/رسالة عدم التهيئة — فجوة مسماة | النوع (كتالوج المسار): وظيفي | الحالة (كتالوج المسار): لسه مش مكتوب"
+  },
+  {
+   "id": "AB-T-EVL-041",
+   "module": "EVL",
+   "title": "فجوة تغطية — إجابات مسار المزود (provider) غير مقيَّمة — بلا مفتاح حي في التقييم",
+   "kind": "automated",
+   "case_state": "gap",
+   "source": "d3-prep.md — التقييم حتمي/محلي فقط بلا أي نداء مزود",
+   "note": "الخطوات: سؤال يحتاج المزود التوليدي | النتيجة المتوقعة: إجابة مولّدة مقيَّمة — يثبت عند بوابة التجميد | النوع (كتالوج المسار): قبول | الحالة (كتالوج المسار): لسه مش مكتوب"
+  },
+  {
+   "id": "AB-T-EVL-042",
+   "module": "EVL",
+   "title": "فجوة تغطية — سياق متعدد الأدوار غير مقيَّم — كل حالة محادثة جديدة مستقلة",
+   "kind": "automated",
+   "case_state": "gap",
+   "source": "d3-prep.md — خارج نطاق v1",
+   "note": "الخطوات: سؤال متابعة يعتمد على سؤال سابق | النتيجة المتوقعة: إجابة واعية بالسياق — فجوة مسماة | النوع (كتالوج المسار): وظيفي | الحالة (كتالوج المسار): لسه مش مكتوب"
+  },
+  {
+   "id": "AB-T-EVL-043",
+   "module": "EVL",
+   "title": "فجوة تغطية — إجابات أدوات MCP (D4) خارج المجموعة الذهبية",
+   "kind": "automated",
+   "case_state": "gap",
+   "source": "d3-prep.md — أدوات MCP في D4",
+   "note": "الخطوات: سؤال يحتاج أداة MCP | النتيجة المتوقعة: إجابة عبر الأداة مقيَّمة — فجوة مسماة | النوع (كتالوج المسار): وظيفي | الحالة (كتالوج المسار): لسه مش مكتوب"
+  },
+  {
+   "id": "AB-T-EVL-044",
+   "module": "EVL",
+   "title": "فجوة تغطية — لغات غير العربية/الإنجليزية غير مقيَّمة",
+   "kind": "automated",
+   "case_state": "gap",
+   "source": "d3-prep.md — المجموعة عربي/إنجليزي فقط في v1",
+   "note": "الخطوات: سؤال بلغة ثالثة | النتيجة المتوقعة: إجابة مقيَّمة — فجوة مسماة | النوع (كتالوج المسار): وظيفي | الحالة (كتالوج المسار): لسه مش مكتوب"
+  },
+  {
    "id": "AB-T-DATA-001",
    "module": "DATA",
    "title": "تبادل البيانات — استيراد عملاء يقبل حقول القائمة البيضاء فقط",
@@ -6997,6 +7393,170 @@
     },
     {
      "case_id": "AB-T-BYK-016",
+     "result": "pass"
+    }
+   ]
+  },
+  {
+   "id": "AB-RUN-CI-20261129-D3",
+   "label": "دفعة D3 (برنامج تقييم جودة إجابات المساعد) على main بعد الدمج",
+   "environment": "GitHub Actions — بوابة all-checks-passed",
+   "tester_id": "github-actions",
+   "run_at": "2026-11-29",
+   "executor": "GitHub Actions",
+   "build_ref": "dc8b03733be9b140b93bdb7a62a279b985b7d5b4",
+   "note": "PR #515 مدمج (حكم QA محتوى PASS 7260523294 على الرأس 54573e44 + حكم دلتا PASS 7260629457 على الرأس المريبَز 4825bc7c + CI أخضر كامل — backend-accounting 1117 passed / 2 skipped / صفر failed + answer-eval 38/38 (100%) على كوميت الدمج dc8b03733be9b140b93bdb7a62a279b985b7d5b4). النتائج هنا للـ38 حالة الجديدة فقط (EVL-001…038)؛ باقي الحالات الآلية نتيجتها في AB-RUN-CI-20261127 وAB-RUN-CI-20261129 وAB-RUN-CI-20261129-C6 وAB-RUN-CI-20261129-D1 وAB-RUN-CI-20261129-D2 وAB-RUN-CI-20261129-D5.",
+   "results": [
+    {
+     "case_id": "AB-T-EVL-001",
+     "result": "pass"
+    },
+    {
+     "case_id": "AB-T-EVL-002",
+     "result": "pass"
+    },
+    {
+     "case_id": "AB-T-EVL-003",
+     "result": "pass"
+    },
+    {
+     "case_id": "AB-T-EVL-004",
+     "result": "pass"
+    },
+    {
+     "case_id": "AB-T-EVL-005",
+     "result": "pass"
+    },
+    {
+     "case_id": "AB-T-EVL-006",
+     "result": "pass"
+    },
+    {
+     "case_id": "AB-T-EVL-007",
+     "result": "pass"
+    },
+    {
+     "case_id": "AB-T-EVL-008",
+     "result": "pass"
+    },
+    {
+     "case_id": "AB-T-EVL-009",
+     "result": "pass"
+    },
+    {
+     "case_id": "AB-T-EVL-010",
+     "result": "pass"
+    },
+    {
+     "case_id": "AB-T-EVL-011",
+     "result": "pass"
+    },
+    {
+     "case_id": "AB-T-EVL-012",
+     "result": "pass"
+    },
+    {
+     "case_id": "AB-T-EVL-013",
+     "result": "pass"
+    },
+    {
+     "case_id": "AB-T-EVL-014",
+     "result": "pass"
+    },
+    {
+     "case_id": "AB-T-EVL-015",
+     "result": "pass"
+    },
+    {
+     "case_id": "AB-T-EVL-016",
+     "result": "pass"
+    },
+    {
+     "case_id": "AB-T-EVL-017",
+     "result": "pass"
+    },
+    {
+     "case_id": "AB-T-EVL-018",
+     "result": "pass"
+    },
+    {
+     "case_id": "AB-T-EVL-019",
+     "result": "pass"
+    },
+    {
+     "case_id": "AB-T-EVL-020",
+     "result": "pass"
+    },
+    {
+     "case_id": "AB-T-EVL-021",
+     "result": "pass"
+    },
+    {
+     "case_id": "AB-T-EVL-022",
+     "result": "pass"
+    },
+    {
+     "case_id": "AB-T-EVL-023",
+     "result": "pass"
+    },
+    {
+     "case_id": "AB-T-EVL-024",
+     "result": "pass"
+    },
+    {
+     "case_id": "AB-T-EVL-025",
+     "result": "pass"
+    },
+    {
+     "case_id": "AB-T-EVL-026",
+     "result": "pass"
+    },
+    {
+     "case_id": "AB-T-EVL-027",
+     "result": "pass"
+    },
+    {
+     "case_id": "AB-T-EVL-028",
+     "result": "pass"
+    },
+    {
+     "case_id": "AB-T-EVL-029",
+     "result": "pass"
+    },
+    {
+     "case_id": "AB-T-EVL-030",
+     "result": "pass"
+    },
+    {
+     "case_id": "AB-T-EVL-031",
+     "result": "pass"
+    },
+    {
+     "case_id": "AB-T-EVL-032",
+     "result": "pass"
+    },
+    {
+     "case_id": "AB-T-EVL-033",
+     "result": "pass"
+    },
+    {
+     "case_id": "AB-T-EVL-034",
+     "result": "pass"
+    },
+    {
+     "case_id": "AB-T-EVL-035",
+     "result": "pass"
+    },
+    {
+     "case_id": "AB-T-EVL-036",
+     "result": "pass"
+    },
+    {
+     "case_id": "AB-T-EVL-037",
+     "result": "pass"
+    },
+    {
+     "case_id": "AB-T-EVL-038",
      "result": "pass"
     }
    ]
