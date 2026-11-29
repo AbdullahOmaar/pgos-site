@@ -35,7 +35,8 @@ MIGRATIONS = ["20261123000001_initial_schema.sql",
               "20261128000010_project_lifecycle.sql",
               "20261128000011_project_health.sql",
               "20261128000012_testing_unit.sql",
-              "20261128000013_testers.sql"]
+              "20261128000013_testers.sql",
+              "20261129090000_enable_rls_project_health.sql"]
 
 for mig in MIGRATIONS:
     with open(f"{BASE}/supabase/migrations/{mig}") as f:
