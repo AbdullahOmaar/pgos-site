@@ -1880,6 +1880,330 @@
    "case_state": "gap",
    "source": "WEDORA-TEST-CATALOG.md §GAP + PHASE1-CLOSURE-CHECKLIST بند 10",
    "sort_order": 206
+  },
+  {
+   "id": "WD-T-AUTH-089",
+   "module": "AUTH",
+   "title": "صلاحيات الـhandlers (verify18) — إنشاء دعوة (بذرة أ): أدمن + أصل صحيح ← 201",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "WEDORA-TEST-CATALOG.md §AUTH + verify18-permissions.cjs seed-a-create-201",
+   "sort_order": 207
+  },
+  {
+   "id": "WD-T-AUTH-090",
+   "module": "AUTH",
+   "title": "صلاحيات الـhandlers (verify18) — قدرة الضيف المُصدرة 43 حرفًا (base64url من 32 بايت)",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "WEDORA-TEST-CATALOG.md §AUTH + verify18-permissions.cjs seed-a-capability-43",
+   "sort_order": 208
+  },
+  {
+   "id": "WD-T-AUTH-091",
+   "module": "AUTH",
+   "title": "صلاحيات الـhandlers (verify18) — إنشاء دعوة (بذرة ب): أدمن + أصل صحيح ← 201",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "WEDORA-TEST-CATALOG.md §AUTH + verify18-permissions.cjs seed-b-create-201",
+   "sort_order": 209
+  },
+  {
+   "id": "WD-T-AUTH-092",
+   "module": "AUTH",
+   "title": "صلاحيات الـhandlers (verify18) — إنشاء دعوة بلا أدمن ← 403 ADMIN_REQUIRED",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "WEDORA-TEST-CATALOG.md §AUTH + verify18-permissions.cjs create-anon-403",
+   "sort_order": 210
+  },
+  {
+   "id": "WD-T-AUTH-093",
+   "module": "AUTH",
+   "title": "صلاحيات الـhandlers (verify18) — إنشاء دعوة: resolver بلا configuredAdmin ← 403",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "WEDORA-TEST-CATALOG.md §AUTH + verify18-permissions.cjs create-not-configured-403",
+   "sort_order": 211
+  },
+  {
+   "id": "WD-T-AUTH-094",
+   "module": "AUTH",
+   "title": "صلاحيات الـhandlers (verify18) — إنشاء دعوة: configuredAdmin=false ← 403",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "WEDORA-TEST-CATALOG.md §AUTH + verify18-permissions.cjs create-configured-false-403",
+   "sort_order": 212
+  },
+  {
+   "id": "WD-T-AUTH-095",
+   "module": "AUTH",
+   "title": "صلاحيات الـhandlers (verify18) — إنشاء دعوة: resolver يرمي ← 500 INTERNAL_ERROR",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "WEDORA-TEST-CATALOG.md §AUTH + verify18-permissions.cjs create-resolver-throws-500",
+   "sort_order": 213
+  },
+  {
+   "id": "WD-T-AUTH-096",
+   "module": "AUTH",
+   "title": "صلاحيات الـhandlers (verify18) — إنشاء دعوة: جسم فيه ownerSubject ← 400 INVALID_COMMAND",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "WEDORA-TEST-CATALOG.md §AUTH + verify18-permissions.cjs create-ownerSubject-spoof-400",
+   "sort_order": 214
+  },
+  {
+   "id": "WD-T-AUTH-097",
+   "module": "AUTH",
+   "title": "صلاحيات الـhandlers (verify18) — إنشاء دعوة بأصل غلط ← 403 ORIGIN_DENIED والـresolver ما اتناداش",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "WEDORA-TEST-CATALOG.md §AUTH + verify18-permissions.cjs create-wrong-origin-403",
+   "sort_order": 215
+  },
+  {
+   "id": "WD-T-AUTH-098",
+   "module": "AUTH",
+   "title": "صلاحيات الـhandlers (verify18) — إنشاء دعوة بلا Origin ← 403 ORIGIN_DENIED (فشل مغلق)",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "WEDORA-TEST-CATALOG.md §AUTH + verify18-permissions.cjs create-missing-origin-403",
+   "sort_order": 216
+  },
+  {
+   "id": "WD-T-AUTH-099",
+   "module": "AUTH",
+   "title": "صلاحيات الـhandlers (verify18) — إعادة إنشاء بنفس المفتاح ← 200 replayed بلا إعادة إصدار قدرة",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "WEDORA-TEST-CATALOG.md §AUTH + verify18-permissions.cjs create-replay-200-no-capability",
+   "sort_order": 217
+  },
+  {
+   "id": "WD-T-AUTH-100",
+   "module": "AUTH",
+   "title": "صلاحيات الـhandlers (verify18) — إعادة إنشاء بنفس المفتاح وسعة مختلفة ← 409 IDEMPOTENCY_KEY_REUSED",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "WEDORA-TEST-CATALOG.md §AUTH + verify18-permissions.cjs create-replay-different-capacity-409",
+   "sort_order": 218
+  },
+  {
+   "id": "WD-T-AUTH-101",
+   "module": "AUTH",
+   "title": "صلاحيات الـhandlers (verify18) — إنشاء دعوة بـGET ← 405 METHOD_NOT_ALLOWED",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "WEDORA-TEST-CATALOG.md §AUTH + verify18-permissions.cjs create-get-405",
+   "sort_order": 219
+  },
+  {
+   "id": "WD-T-AUTH-102",
+   "module": "AUTH",
+   "title": "صلاحيات الـhandlers (verify18) — قائمة المضيف بلا أدمن ← 403 ADMIN_REQUIRED",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "WEDORA-TEST-CATALOG.md §AUTH + verify18-permissions.cjs hostlist-anon-403",
+   "sort_order": 220
+  },
+  {
+   "id": "WD-T-AUTH-103",
+   "module": "AUTH",
+   "title": "صلاحيات الـhandlers (verify18) — قائمة المضيف بأدمن ← 200 وفيها الدعوات",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "WEDORA-TEST-CATALOG.md §AUTH + verify18-permissions.cjs hostlist-admin-200",
+   "sort_order": 221
+  },
+  {
+   "id": "WD-T-AUTH-104",
+   "module": "AUTH",
+   "title": "صلاحيات الـhandlers (verify18) — قائمة المضيف بـPOST ← 405 METHOD_NOT_ALLOWED",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "WEDORA-TEST-CATALOG.md §AUTH + verify18-permissions.cjs hostlist-post-405",
+   "sort_order": 222
+  },
+  {
+   "id": "WD-T-AUTH-105",
+   "module": "AUTH",
+   "title": "صلاحيات الـhandlers (verify18) — قراءة ضيف بلا قدرة ← 401 GUEST_ACCESS_DENIED",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "WEDORA-TEST-CATALOG.md §AUTH + verify18-permissions.cjs guestread-no-capability-401",
+   "sort_order": 223
+  },
+  {
+   "id": "WD-T-AUTH-106",
+   "module": "AUTH",
+   "title": "صلاحيات الـhandlers (verify18) — قراءة ضيف بقدرة مشوّهة (42 حرفًا) ← 401",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "WEDORA-TEST-CATALOG.md §AUTH + verify18-permissions.cjs guestread-bad-capability-401",
+   "sort_order": 224
+  },
+  {
+   "id": "WD-T-AUTH-107",
+   "module": "AUTH",
+   "title": "صلاحيات الـhandlers (verify18) — قراءة ضيف بمعرّف مجهول ← 401 بلا كشف وجود",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "WEDORA-TEST-CATALOG.md §AUTH + verify18-permissions.cjs guestread-unknown-invite-401-no-oracle",
+   "sort_order": 225
+  },
+  {
+   "id": "WD-T-AUTH-108",
+   "module": "AUTH",
+   "title": "صلاحيات الـhandlers (verify18) — قراءة ضيف بقدرته ← 200",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "WEDORA-TEST-CATALOG.md §AUTH + verify18-permissions.cjs guestread-valid-200",
+   "sort_order": 226
+  },
+  {
+   "id": "WD-T-AUTH-109",
+   "module": "AUTH",
+   "title": "صلاحيات الـhandlers (verify18) — قراءة ضيف: الـDTO بلا capabilityHashHex وبلا ownerSubject",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "WEDORA-TEST-CATALOG.md §AUTH + verify18-permissions.cjs guestread-no-leak",
+   "sort_order": 227
+  },
+  {
+   "id": "WD-T-AUTH-110",
+   "module": "AUTH",
+   "title": "صلاحيات الـhandlers (verify18) — قراءة دعوة بقدرة دعوة تانية ← 401 (عزل)",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "WEDORA-TEST-CATALOG.md §AUTH + verify18-permissions.cjs guestread-cross-capability-401",
+   "sort_order": 228
+  },
+  {
+   "id": "WD-T-AUTH-111",
+   "module": "AUTH",
+   "title": "صلاحيات الـhandlers (verify18) — رد ضيف بلا قدرة ← 401",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "WEDORA-TEST-CATALOG.md §AUTH + verify18-permissions.cjs guestrespond-no-capability-401",
+   "sort_order": 229
+  },
+  {
+   "id": "WD-T-AUTH-112",
+   "module": "AUTH",
+   "title": "صلاحيات الـhandlers (verify18) — رد ضيف بقدرة دعوة تانية ← 401",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "WEDORA-TEST-CATALOG.md §AUTH + verify18-permissions.cjs guestrespond-cross-capability-401",
+   "sort_order": 230
+  },
+  {
+   "id": "WD-T-AUTH-113",
+   "module": "AUTH",
+   "title": "صلاحيات الـhandlers (verify18) — رد متقاطع ما يغيّرش الدعوة التانية (لسه unanswered)",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "WEDORA-TEST-CATALOG.md §AUTH + verify18-permissions.cjs guestrespond-cross-leaves-b-untouched",
+   "sort_order": 231
+  },
+  {
+   "id": "WD-T-AUTH-114",
+   "module": "AUTH",
+   "title": "صلاحيات الـhandlers (verify18) — رد ضيف بأصل غلط ← 403 ORIGIN_DENIED",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "WEDORA-TEST-CATALOG.md §AUTH + verify18-permissions.cjs guestrespond-wrong-origin-403",
+   "sort_order": 232
+  },
+  {
+   "id": "WD-T-AUTH-115",
+   "module": "AUTH",
+   "title": "صلاحيات الـhandlers (verify18) — رد ضيف بقدرته ← 200",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "WEDORA-TEST-CATALOG.md §AUTH + verify18-permissions.cjs guestrespond-valid-200",
+   "sort_order": 233
+  },
+  {
+   "id": "WD-T-AUTH-116",
+   "module": "AUTH",
+   "title": "صلاحيات الـhandlers (verify18) — رد الضيف يتسجل (yes + attendingCount 2)",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "WEDORA-TEST-CATALOG.md §AUTH + verify18-permissions.cjs guestrespond-state-persisted",
+   "sort_order": 234
+  },
+  {
+   "id": "WD-T-AUTH-117",
+   "module": "AUTH",
+   "title": "صلاحيات الـhandlers (verify18) — تسجيل وصول بلا أدمن ← 403 ADMIN_REQUIRED",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "WEDORA-TEST-CATALOG.md §AUTH + verify18-permissions.cjs checkin-anon-403",
+   "sort_order": 235
+  },
+  {
+   "id": "WD-T-AUTH-118",
+   "module": "AUTH",
+   "title": "صلاحيات الـhandlers (verify18) — تسجيل وصول بأصل غلط ← 403 ORIGIN_DENIED",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "WEDORA-TEST-CATALOG.md §AUTH + verify18-permissions.cjs checkin-wrong-origin-403",
+   "sort_order": 236
+  },
+  {
+   "id": "WD-T-AUTH-119",
+   "module": "AUTH",
+   "title": "صلاحيات الـhandlers (verify18) — تسجيل وصول بنسخة قديمة ← 409 VERSION_CONFLICT",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "WEDORA-TEST-CATALOG.md §AUTH + verify18-permissions.cjs checkin-stale-version-409",
+   "sort_order": 237
+  },
+  {
+   "id": "WD-T-AUTH-120",
+   "module": "AUTH",
+   "title": "صلاحيات الـhandlers (verify18) — تسجيل وصول بأدمن ← 200",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "WEDORA-TEST-CATALOG.md §AUTH + verify18-permissions.cjs checkin-admin-200",
+   "sort_order": 238
+  },
+  {
+   "id": "WD-T-AUTH-121",
+   "module": "AUTH",
+   "title": "صلاحيات الـhandlers (verify18) — تسجيل الوصول يتسجل (checkedIn=true)",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "WEDORA-TEST-CATALOG.md §AUTH + verify18-permissions.cjs checkin-state-persisted",
+   "sort_order": 239
+  },
+  {
+   "id": "WD-T-AUTH-122",
+   "module": "AUTH",
+   "title": "صلاحيات الـhandlers (verify18) — تراجع عن تسجيل وصول بأدمن ← 200",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "WEDORA-TEST-CATALOG.md §AUTH + verify18-permissions.cjs undocheckin-admin-200",
+   "sort_order": 240
+  },
+  {
+   "id": "WD-T-AUTH-123",
+   "module": "AUTH",
+   "title": "صلاحيات الـhandlers (verify18) — التراجع يتسجل (checkedIn=false)",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "WEDORA-TEST-CATALOG.md §AUTH + verify18-permissions.cjs undocheckin-state-persisted",
+   "sort_order": 241
+  },
+  {
+   "id": "WD-T-AUTH-124",
+   "module": "AUTH",
+   "title": "صلاحيات الـhandlers (verify18) — تسجيل وصول بـGET ← 405 METHOD_NOT_ALLOWED",
+   "kind": "automated_local",
+   "case_state": "written",
+   "source": "WEDORA-TEST-CATALOG.md §AUTH + verify18-permissions.cjs checkin-get-405",
+   "sort_order": 242
   }
  ],
  "runs": [
@@ -3574,6 +3898,234 @@
     }
    ],
    "executor": "مسار ويدورا"
+  },
+  {
+   "id": "WD-RUN-2026-1129-V18",
+   "label": "حزمة اختبارات الصلاحيات verify18 — 36/36 على محتوى الدمج",
+   "environment": "local VM — مسار تنفيذ ويدورا (مستودع ذاكرة + handlers حقيقية)",
+   "tester_id": "wedora-track",
+   "run_at": "2026-11-29",
+   "build_ref": "merge c0854e24 (PR #25 — حكم QA دلتا PASS 7259797303 على الرأس 06008851)",
+   "note": "أول تشغيلة للحزمة على محتوى الدمج: 36 فحصًا كلها pass — بوابة الأدمن + Origin فاشل-مغلق + عزل قدرات الضيف + إعادة التشغيل + تعارض النسخ + تسجيل وصول/تراجع. الفحص الـ36 (replay بسعة مختلفة ← 409) اتضاف بعد CR من QA. المنفذ os-tracks مؤقتًا — يتأكد عند البذر.",
+   "results": [
+    {
+     "case_id": "WD-T-AUTH-089",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-090",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-091",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-092",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-093",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-094",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-095",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-096",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-097",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-098",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-099",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-100",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-101",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-102",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-103",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-104",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-105",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-106",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-107",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-108",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-109",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-110",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-111",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-112",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-113",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-114",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-115",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-116",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-117",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-118",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-119",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-120",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-121",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-122",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-123",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-124",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    }
+   ],
+   "executor": "مسار ويدورا"
   }
  ],
  "defects": [
@@ -3607,7 +4159,8 @@
    "status": "fixed",
    "source": "WEDORA-TEST-CATALOG.md §DEFECT T-DEFECT-003",
    "opened_at": "2026-11-26",
-   "note": "الإصلاح في draft PR #2 (playwright-core@^1.65.1 — بتحمل chromium 1255 = مسار EXE المثبت) — في انتظار قرار مراجعة/دمج. اتقفل بدليل الدمج: PR #2 اتدمجت 2026-11-29 (QA PASS ‏7257651656 — كوميت الدمج e0240dd على main)؛ وQA قفلته في نظام الاختبار في نفس الخطوة واتحقق بالقراءة الراجعة."
+   "note": "الإصلاح في draft PR #2 (playwright-core@^1.65.1 — بتحمل chromium 1255 = مسار EXE المثبت) — في انتظار قرار مراجعة/دمج. اتقفل بدليل الدمج: PR #2 اتدمجت 2026-11-29 (QA PASS ‏7257651656 — كوميت الدمج e0240dd على main)؛ وQA قفلته في نظام الاختبار في نفس الخطوة واتحقق بالقراءة الراجعة.",
+   "closed_at": "2026-11-29"
   },
   {
    "id": "WD-D4",
@@ -3617,7 +4170,8 @@
    "status": "fixed",
    "source": "WEDORA-TEST-CATALOG.md §DEFECT T-DEFECT-004",
    "opened_at": "2026-11-28",
-   "note": "متسجل كمُبلَّغ وبيتراقب — مش كفشل مؤكد. اتحسم 2026-11-29 بتكليف المالك: ‏R0 مش تأكيد منتج — هو حارس الفيكستشر نفسه (بيفشل بس لو جسم الفيكستشر رمى خطأ سكربت، سطر 299). فشل 2026-11-27 الوحيد كان على كود ما قبل إصلاحات #17/#19؛ ومن بعدها: 14/14 (2026-11-28) + ناجح في جولة CHECKS20 + ‏20/20 تشغيلة متتالية على محتوى main الحالي بخروج 0 (سجل r0-settle-2026-1129.log). خطأ بيئي لمرة واحدة، مش عيب منطق."
+   "note": "متسجل كمُبلَّغ وبيتراقب — مش كفشل مؤكد. اتحسم 2026-11-29 بتكليف المالك: ‏R0 مش تأكيد منتج — هو حارس الفيكستشر نفسه (بيفشل بس لو جسم الفيكستشر رمى خطأ سكربت، سطر 299). فشل 2026-11-27 الوحيد كان على كود ما قبل إصلاحات #17/#19؛ ومن بعدها: 14/14 (2026-11-28) + ناجح في جولة CHECKS20 + ‏20/20 تشغيلة متتالية على محتوى main الحالي بخروج 0 (سجل r0-settle-2026-1129.log). خطأ بيئي لمرة واحدة، مش عيب منطق.",
+   "closed_at": "2026-11-29"
   },
   {
    "id": "WD-D5",
