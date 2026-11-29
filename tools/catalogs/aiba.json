@@ -2307,6 +2307,78 @@
       "note": "الخطوات: تصدير بقيم خبيثة | النتيجة المتوقعة: ملف آمن | النوع (كتالوج المسار): أمان | الحالة (كتالوج المسار): آلي"
     },
     {
+      "id": "AB-T-RPT-012",
+      "module": "RPT",
+      "title": "الملخصات المجدولة — توليد كسول عند/بعد موعد الاستحقاق — ملخص واحد مستحق لكل استدعاء والفترات الفائتة تُتخطى بلا رجوع",
+      "kind": "automated",
+      "case_state": "written",
+      "source": "backend/tests/test_scheduled_summaries.py — PR #509 (C6)",
+      "note": "الخطوات: جدولة يومية/أسبوعية ثم تحميل مساحة العمل | النتيجة المتوقعة: ملخص واحد بالموعد الصحيح | النوع (كتالوج المسار): وظيفي | الحالة (كتالوج المسار): آلي"
+    },
+    {
+      "id": "AB-T-RPT-013",
+      "module": "RPT",
+      "title": "الملخصات المجدولة — نفس الفترة تولّد مرة واحدة — مفتاح عدم تكرار + already_delivered + تدقيق summary.generated واحد",
+      "kind": "automated",
+      "case_state": "written",
+      "source": "backend/tests/test_scheduled_summaries_acceptance.py — PR #509 (C6)",
+      "note": "الخطوات: توليد مرتين لنفس الفترة (خدمة ×2 + API) | النتيجة المتوقعة: صف واحد + تدقيق واحد | النوع (كتالوج المسار): وظيفي | الحالة (كتالوج المسار): آلي"
+    },
+    {
+      "id": "AB-T-RPT-014",
+      "module": "RPT",
+      "title": "الملخصات المجدولة — شارة الجرس = status='sent' مع read_at NULL — تظهر 1 وتتمسح بفتح المركز",
+      "kind": "automated",
+      "case_state": "written",
+      "source": "frontend/src/app/scheduled-summaries.spec.ts — PR #509 (C6)",
+      "note": "الخطوات: فتح المركز بعد توليد ملخص | النتيجة المتوقعة: شارة 1 ← صفر | النوع (كتالوج المسار): واجهة | الحالة (كتالوج المسار): آلي"
+    },
+    {
+      "id": "AB-T-RPT-015",
+      "module": "RPT",
+      "title": "الملخصات المجدولة — بطاقة الملخص في المركز: تاريخ منسق + وسم مقروء/غير مقروء + زر تنزيل CSV",
+      "kind": "automated",
+      "case_state": "written",
+      "source": "frontend/src/app/scheduled-summaries.spec.ts — PR #509 (C6)",
+      "note": "الخطوات: فتح مركز الإشعارات | النتيجة المتوقعة: بطاقة كاملة بلا ISO خام | النوع (كتالوج المسار): واجهة | الحالة (كتالوج المسار): آلي"
+    },
+    {
+      "id": "AB-T-RPT-016",
+      "module": "RPT",
+      "title": "الملخصات المجدولة — محرر الجدولة للمالك فقط: تكرار/وقت/يوم أسبوع — حفظ المفاتيح المتغيرة فقط",
+      "kind": "automated",
+      "case_state": "written",
+      "source": "frontend/src/app/scheduled-summaries.spec.ts — PR #509 (C6)",
+      "note": "الخطوات: حفظ جدولة أسبوعية/جمعة/09:30 | النتيجة المتوقعة: جدولة محفوظة ومطبقة | النوع (كتالوج المسار): واجهة | الحالة (كتالوج المسار): آلي"
+    },
+    {
+      "id": "AB-T-RPT-017",
+      "module": "RPT",
+      "title": "الملخصات المجدولة — سرية الرواتب end-to-end: بلا رقم راتب/كلمة راتب/اسم موظف في payload/العنوان/الجسم/التفاصيل/CSV",
+      "kind": "automated",
+      "case_state": "written",
+      "source": "backend/tests/test_scheduled_summaries_acceptance.py — PR #509 (C6)",
+      "note": "الخطوات: موظف براتب + سجل مرتبات ثم توليد ملخص | النتيجة المتوقعة: صفر ظهور لأي رقم أو كلمة | النوع (كتالوج المسار): أمان | الحالة (كتالوج المسار): آلي"
+    },
+    {
+      "id": "AB-T-RPT-018",
+      "module": "RPT",
+      "title": "الملخصات المجدولة — دورة قبول كاملة: جدولة → توليد كسول → مركز + جرس → تنزيل CSV → قراءة الكل تمسح الجرس (والموظف يرى نفس العروض)",
+      "kind": "automated",
+      "case_state": "written",
+      "source": "backend/tests/test_scheduled_summaries_acceptance.py — PR #509 (C6)",
+      "note": "الخطوات: دورة كاملة من الواجهة والـAPI | النتيجة المتوقعة: كل الخطوات تمر | النوع (كتالوج المسار): قبول | الحالة (كتالوج المسار): آلي"
+    },
+    {
+      "id": "AB-T-RPT-019",
+      "module": "RPT",
+      "title": "الملخصات المجدولة — تنزيل CSV يعرض لقطة الـpayload المحفوظة وقت التوليد (مش بيانات حية معاد حسابها)",
+      "kind": "automated",
+      "case_state": "written",
+      "source": "backend/tests/test_scheduled_summaries.py — PR #509 (C6)",
+      "note": "الخطوات: تنزيل ملخص مولّد | النتيجة المتوقعة: ملف مطابق للقطة | النوع (كتالوج المسار): وظيفي | الحالة (كتالوج المسار): آلي"
+    },
+    {
       "id": "AB-T-AST-001",
       "module": "AST",
       "title": "قراءات المساعد — تفاصيل فاتورة بالرقم ورقم مفقود بأمانة",
@@ -4298,11 +4370,11 @@
     {
       "id": "AB-T-GAP-001",
       "module": "GAP",
-      "title": "C6 (T47) — نطاق اختبار C6 غير محدد حتى حسم قرار قناة الإرسال (نقطة قرار 9 في الخطة)",
-      "kind": "manual",
-      "case_state": "gap",
-      "source": "3A-256 Backlog — بوابة: قرار قناة الإرسال عند المدير",
-      "note": "الخطوات: عند حسم القرار يُبنى نطاق الاختبار | النتيجة المتوقعة: كتالوج C6 يُكتب مع بند تنفيذه | النوع (كتالوج المسار): وظيفي | الحالة (كتالوج المسار): لسه مش مكتوب"
+      "title": "C6 (T47) — نطاق اختبار C6 بعد حسم قرار قناة الإرسال (داخل التطبيق — نقطة قرار 9): ملخصات مجدولة (توليد كسول + جرس + مركز + CSV + سرية رواتب)",
+      "kind": "automated",
+      "case_state": "written",
+      "source": "backend/tests/test_scheduled_summaries.py + test_scheduled_summaries_acceptance.py — PR #509 (C6)",
+      "note": "الخطوات: بناء النطاق مع بند التنفيذ | النتيجة المتوقعة: النطاق مبني والحالات مكتوبة (RPT-012…019) | النوع (كتالوج المسار): وظيفي | الحالة (كتالوج المسار): آلي"
     },
     {
       "id": "AB-T-GAP-002",
@@ -4335,1755 +4407,2193 @@
       "results": [
         {
           "case_id": "AB-T-AUTH-001",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AUTH-002",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AUTH-003",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AUTH-004",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AUTH-005",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AUTH-006",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AUTH-007",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AUTH-008",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AUTH-009",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AUTH-010",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AUTH-011",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AUTH-012",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AUTH-013",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AUTH-014",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AUTH-015",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AUTH-016",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AUTH-017",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AUTH-018",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AUTH-019",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AUTH-020",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-TENANT-001",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-TENANT-002",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-TENANT-003",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-TENANT-004",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-TENANT-005",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-TENANT-006",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-TENANT-007",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-TENANT-008",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-TENANT-009",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-TENANT-010",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-TENANT-011",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-TENANT-012",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-TENANT-013",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-TENANT-014",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-TENANT-015",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-TENANT-016",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-TENANT-017",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-TENANT-018",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-TENANT-019",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-TENANT-020",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-TENANT-021",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-TENANT-022",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-TENANT-023",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-TENANT-024",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-TENANT-025",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-TENANT-026",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-TEAM-001",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-TEAM-002",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-TEAM-003",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-TEAM-004",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-TEAM-005",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-TEAM-006",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-TEAM-007",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-TEAM-008",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-TEAM-009",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-TEAM-010",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-TEAM-011",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-TEAM-012",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-TEAM-013",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-ORG-001",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-ORG-002",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-ORG-003",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-ORG-004",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-ORG-005",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-ORG-006",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-ORG-007",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-ORG-008",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-WS-001",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-WS-002",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-WS-003",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-WS-004",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-WS-005",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-WS-006",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-WS-007",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-WS-008",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-WS-009",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-WS-010",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-WS-011",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-WS-012",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-WS-013",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-WS-014",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-HOME-001",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-HOME-002",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-HOME-003",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-HOME-004",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-HOME-005",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-HOME-006",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-HOME-007",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-CUST-001",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-CUST-002",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-CUST-003",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-CUST-004",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-CUST-005",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-CUST-006",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-CUST-007",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-CUST-008",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-CUST-009",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-CUST-010",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-CUST-011",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-CUST-012",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-CUST-013",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-CUST-014",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-PROD-001",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-PROD-002",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-PROD-003",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-PROD-004",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-PROD-005",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-PROD-006",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-PROD-007",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-PROD-008",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-INV-001",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-INV-002",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-INV-003",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-INV-004",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-INV-005",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-INV-006",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-INV-007",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-INV-008",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-INV-009",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-INV-010",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-INV-011",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-INV-012",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-INV-013",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-INV-014",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-INV-015",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-INV-016",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-INV-017",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-INV-018",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-INV-019",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-ORD-001",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-ORD-002",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-ORD-003",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-ORD-004",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-ORD-005",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-ORD-006",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-ORD-007",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-ORD-008",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-ORD-009",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-ORD-010",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-ORD-011",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-ORD-012",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-ORD-013",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-ORD-014",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-ORD-015",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-ORD-016",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-ORD-017",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-PAY-001",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-PAY-002",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-PAY-003",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-PAY-004",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-PAY-005",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-PAY-006",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-PAY-007",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-PAY-008",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-PAY-009",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-PAY-010",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-PAY-011",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-PAY-012",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-EXP-001",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-EXP-002",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-EXP-003",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-EXP-004",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-PUR-001",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-PUR-002",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-PUR-003",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-PUR-004",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-PUR-005",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-PUR-006",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-PUR-007",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-PUR-008",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-PUR-009",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-PUR-010",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-PUR-011",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-PUR-012",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-PUR-013",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-PUR-014",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-PUR-015",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-PUR-016",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-PUR-017",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-PUR-018",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-RET-001",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-RET-002",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-RET-003",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-RET-004",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-RET-005",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-RET-006",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-RET-007",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-RET-008",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-RET-009",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-RET-010",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-RET-011",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-RET-012",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-RET-013",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-RET-014",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-RET-015",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-RET-016",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-RET-017",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-RET-018",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-RET-019",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-RET-020",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-STK-001",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-STK-002",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-STK-003",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-STK-004",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-STK-005",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-STK-006",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-STK-007",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-STK-008",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-STK-009",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-STK-010",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-STK-011",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-STK-012",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-STK-013",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-STK-014",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-EMP-001",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-EMP-002",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-EMP-003",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-EMP-004",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-EMP-005",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-EMP-006",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-EMP-007",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-EMP-008",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-EMP-009",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-EMP-010",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-EMP-011",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-EMP-012",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-EMP-013",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-EMP-014",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-EMP-015",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-EMP-016",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-EMP-017",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-EMP-018",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-CASH-001",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-CASH-002",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-CASH-003",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-TAX-001",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-TAX-002",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-TAX-003",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-RPT-001",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-RPT-002",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-RPT-003",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-RPT-004",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-RPT-005",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-RPT-006",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-RPT-007",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-RPT-008",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-RPT-009",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-RPT-010",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-RPT-011",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AST-001",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AST-002",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AST-003",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AST-004",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AST-005",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AST-006",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AST-007",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AST-008",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AST-009",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AST-010",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AST-011",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AST-012",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AST-013",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AST-014",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AST-015",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AST-016",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AST-017",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AST-018",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AST-019",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AST-020",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AST-021",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AST-022",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AST-023",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AST-024",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AST-025",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AST-026",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AST-027",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AST-028",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AST-029",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AST-030",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AST-031",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AST-032",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AST-033",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AST-034",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AST-035",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AST-036",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AST-037",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AST-038",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AST-039",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AST-040",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AST-041",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AST-042",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AST-043",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AST-044",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AST-045",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AST-046",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AST-047",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AST-048",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AST-049",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AST-050",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AST-051",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AST-052",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AST-053",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AST-054",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AST-055",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AST-056",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AST-057",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AST-058",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AST-059",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AST-060",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AST-061",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AST-062",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AST-063",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AST-064",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AST-065",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AST-066",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-WA-001",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-WA-002",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-WA-003",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-WA-004",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-WA-005",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-WA-006",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-WA-007",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-WA-008",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-WA-009",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-WA-010",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-WA-011",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-WA-012",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-WA-013",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-WA-014",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-VOICE-001",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-VOICE-002",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-VOICE-003",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-VOICE-004",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-VOICE-005",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-VOICE-006",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-TRANS-001",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-TRANS-002",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-TRANS-003",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-TRANS-004",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-TRANS-005",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-TRANS-006",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-TRANS-007",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-TRANS-008",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-TRANS-009",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-TRANS-010",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-TRANS-011",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-TRANS-012",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-TRANS-013",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-TRANS-014",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-TRANS-015",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-TRANS-016",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-TRANS-017",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-TRANS-018",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-TRANS-019",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-TRANS-020",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-TRANS-021",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-TRANS-022",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-TRANS-023",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-TRANS-024",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-TRANS-025",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-TRANS-026",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-TRANS-027",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-TRANS-028",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-TRANS-029",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-PLAT-001",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-PLAT-002",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-PLAT-003",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-PLAT-004",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-PLAT-005",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-PLAT-006",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-PLAT-007",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-PLAT-008",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-PLAT-009",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-PLAT-010",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-PLAT-011",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-PLAT-012",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-PLAT-013",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-PLAT-014",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-PLAT-015",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-PLAT-016",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-PLAT-017",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-PLAT-018",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-PLAT-019",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AUD-001",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AUD-002",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AUD-003",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AUD-004",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AUD-005",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AUD-006",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AUD-007",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AUD-008",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AUD-009",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-AUD-010",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-DATA-001",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-DATA-002",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-DATA-003",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-DATA-004",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-DATA-005",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-DATA-006",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-DATA-007",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-REC-001",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-REC-002",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-REC-003",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-REC-004",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-REC-005",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-UI-001",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-UI-002",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-UI-003",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-UI-004",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-UI-005",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-UI-006",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-UI-007",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-UI-008",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-UI-009",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-UI-010",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-UI-011",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-UI-012",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-UI-013",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-UI-014",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-UI-015",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-UI-016",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-UI-017",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-SYS-001",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-SYS-002",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-SYS-003",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-SYS-004",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-SYS-005",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-SYS-006",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-SYS-007",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-SYS-008",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-SYS-009",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-SYS-010",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-SYS-011",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-SYS-012",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-SYS-013",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-SYS-015",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-SYS-016",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-GATE-011",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         }
       ],
       "executor": "GitHub Actions"
@@ -6099,27 +6609,90 @@
       "results": [
         {
           "case_id": "AB-T-ORD-019",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-STK-015",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-STK-016",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-STK-017",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-STK-018",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
         },
         {
           "case_id": "AB-T-STK-019",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "github-actions"
+        }
+      ],
+      "executor": "GitHub Actions"
+    },
+    {
+      "id": "AB-RUN-CI-20261129-C6",
+      "label": "دفعة C6 (ملخصات مجدولة/تقارير إدارية/تصدير) على main بعد الدمج",
+      "environment": "GitHub Actions — بوابة all-checks-passed",
+      "tester_id": "github-actions",
+      "run_at": "2026-11-29",
+      "build_ref": "b51af48f",
+      "note": "PR #509 مدمج (حكم QA PASS 7251672965 على الرأس 4ae96cb + تأكيد دلتا 7251717133 على الرأس bb9ae2c + CI أخضر كامل — backend 992 ناجحًا / frontend 914/914 على كوميت الدمج b51af48f). النتائج هنا للـ9 حالات الجديدة فقط (RPT-012…019 + GAP-001)؛ باقي الحالات الآلية نتيجتها في AB-RUN-CI-20261127 وAB-RUN-CI-20261129.",
+      "results": [
+        {
+          "case_id": "AB-T-GAP-001",
+          "result": "pass",
+          "tester_id": "github-actions"
+        },
+        {
+          "case_id": "AB-T-RPT-012",
+          "result": "pass",
+          "tester_id": "github-actions"
+        },
+        {
+          "case_id": "AB-T-RPT-013",
+          "result": "pass",
+          "tester_id": "github-actions"
+        },
+        {
+          "case_id": "AB-T-RPT-014",
+          "result": "pass",
+          "tester_id": "github-actions"
+        },
+        {
+          "case_id": "AB-T-RPT-015",
+          "result": "pass",
+          "tester_id": "github-actions"
+        },
+        {
+          "case_id": "AB-T-RPT-016",
+          "result": "pass",
+          "tester_id": "github-actions"
+        },
+        {
+          "case_id": "AB-T-RPT-017",
+          "result": "pass",
+          "tester_id": "github-actions"
+        },
+        {
+          "case_id": "AB-T-RPT-018",
+          "result": "pass",
+          "tester_id": "github-actions"
+        },
+        {
+          "case_id": "AB-T-RPT-019",
+          "result": "pass",
+          "tester_id": "github-actions"
         }
       ],
       "executor": "GitHub Actions"
@@ -6135,39 +6708,48 @@
       "results": [
         {
           "case_id": "AB-T-ORD-018",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "aiba-track"
         },
         {
           "case_id": "AB-T-SYS-014",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "aiba-track"
         },
         {
           "case_id": "AB-T-GATE-001",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "aiba-track"
         },
         {
           "case_id": "AB-T-GATE-002",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "aiba-track"
         },
         {
           "case_id": "AB-T-GATE-003",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "aiba-track"
         },
         {
           "case_id": "AB-T-GATE-004",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "aiba-track"
         },
         {
           "case_id": "AB-T-GATE-005",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "aiba-track"
         },
         {
           "case_id": "AB-T-GATE-006",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "aiba-track"
         },
         {
           "case_id": "AB-T-GATE-010",
-          "result": "pass"
+          "result": "pass",
+          "tester_id": "aiba-track"
         }
       ],
       "executor": "مسار حسو"
