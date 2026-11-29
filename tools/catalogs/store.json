@@ -1585,20 +1585,20 @@
    "id": "ST-T-CAT-011",
    "module": "CAT",
    "title": "فلتر وسورت — درج الفلاتر: عدّاد حي على زرار «عرض النتائج (N منتج)» + chips قابلة للإزالة + الفلاتر في URL قابلة للمشاركة",
-   "kind": "manual",
-   "case_state": "gap",
+   "kind": "automated_local",
+   "case_state": "written",
    "source": "حزمة ٥",
-   "note": "فجوة كتابة",
+   "note": "المتوقع: العدّاد بيتحدث حيًا، والتطبيق عند الزرار بس، والرابط بيفتح بنفس الفلاتر",
    "sort_order": 1580
   },
   {
    "id": "ST-T-CAT-012",
    "module": "CAT",
    "title": "صفحة القسم — chips الأقسام الفرعية بتفلتر في نفس الصفحة من غير تنقّل",
-   "kind": "manual",
-   "case_state": "gap",
+   "kind": "automated_local",
+   "case_state": "written",
    "source": "حزمة ٥",
-   "note": "فجوة كتابة",
+   "note": "المتوقع: المنتجات تتفلتر في نفس الصفحة والعنوان/العدد يتحدث",
    "sort_order": 1590
   },
   {
@@ -1645,20 +1645,20 @@
    "id": "ST-T-PROD-008",
    "module": "PROD",
    "title": "صفحة المنتج — زرارا الشراء لاصقان (sticky) في صف أفقي واحد على الموبايل",
-   "kind": "manual",
-   "case_state": "gap",
+   "kind": "automated_local",
+   "case_state": "written",
    "source": "حزمة ٣ + قاعدة مالك الأزرار الأفقية",
-   "note": "فجوة كتابة",
+   "note": "المتوقع: «أضف للسلة» و«اطلب دلوقتي» ثابتين جنب بعض في صف أفقي",
    "sort_order": 1640
   },
   {
    "id": "ST-T-CART-003",
    "module": "CART",
    "title": "سلة الشراء — سطر منتج نفد بعد الإضافة بيتميّز وبيستبعد من الإجمالي",
-   "kind": "manual",
-   "case_state": "gap",
+   "kind": "automated_local",
+   "case_state": "written",
    "source": "حزمة ٢",
-   "note": "فجوة كتابة",
+   "note": "فشل مؤكد: السلة المحلية لا تعكس نفاد مخزون اللوحة (ST-D3).",
    "sort_order": 1650
   },
   {
@@ -1675,20 +1675,20 @@
    "id": "ST-T-CHK-008",
    "module": "CHK",
    "title": "التشيك أوت — رقم موبايل بديل لازم يختلف عن الأساسي وبيتنضف من +20",
-   "kind": "manual",
-   "case_state": "gap",
+   "kind": "automated_local",
+   "case_state": "written",
    "source": "حزمة ٢",
-   "note": "فجوة كتابة",
+   "note": "المتوقع: الأول مرفوض «البديل لازم يختلف»، والتاني بيتنضف وبيتقبل",
    "sort_order": 1670
   },
   {
    "id": "ST-T-CHK-009",
    "module": "CHK",
    "title": "التشيك أوت — عدّاد حروف الملحوظات (حد 500) ظاهر وبيمنع الزيادة",
-   "kind": "manual",
-   "case_state": "gap",
+   "kind": "automated_local",
+   "case_state": "written",
    "source": "حزمة ٢",
-   "note": "فجوة كتابة",
+   "note": "المتوقع: العدّاد ظاهر والإدخال بيقف عند 500",
    "sort_order": 1680
   },
   {
@@ -1705,20 +1705,20 @@
    "id": "ST-T-TRK-005",
    "module": "TRK",
    "title": "التواصل — رسالة تواصل صحيحة بتوصل وبتظهر رسالة النجاح بالنص المحدد",
-   "kind": "manual",
-   "case_state": "gap",
+   "kind": "automated_local",
+   "case_state": "written",
    "source": "حزمة ٦",
-   "note": "فجوة كتابة",
+   "note": "المتوقع: «وصلت رسالتك، وهنرد عليك على واتساب في أقرب وقت» والرسالة محفوظة للوحة",
    "sort_order": 1700
   },
   {
    "id": "ST-T-TRK-006",
    "module": "TRK",
    "title": "التتبع — رقم الشحنة ورابط شركة الشحن ظاهرين في التتبع لو موجودين",
-   "kind": "manual",
-   "case_state": "gap",
+   "kind": "automated_local",
+   "case_state": "written",
    "source": "حزمة ٦",
-   "note": "فجوة كتابة",
+   "note": "المتوقع: رقم الشحنة + رابط التتبع الخارجي ظاهرين",
    "sort_order": 1710
   },
   {
@@ -1815,10 +1815,10 @@
    "id": "ST-T-ADM-022",
    "module": "ADM",
    "title": "المنتجات والمخزون — زرارا +/− في مصفوفة المخزون بيحرّكوا المخزون فورًا وبيتسجلوا",
-   "kind": "manual",
-   "case_state": "gap",
+   "kind": "automated_local",
+   "case_state": "written",
    "source": "حزمة ٤",
-   "note": "فجوة كتابة",
+   "note": "المتوقع: المخزون بيتغير فورًا وسطر حركة بيتسجل (مين/إمتى/كام)",
    "sort_order": 1810
   },
   {
@@ -1835,20 +1835,20 @@
    "id": "ST-T-RPT-024",
    "module": "RPT",
    "title": "التقارير — زرار «تصدير» بينزّل CSV ببيانات الفترة المفلترة",
-   "kind": "manual",
-   "case_state": "gap",
+   "kind": "automated_local",
+   "case_state": "written",
    "source": "حزمة التقارير P1",
-   "note": "فجوة كتابة",
+   "note": "المتوقع: ملف CSV بيتنزل بنفس أرقام الشاشة",
    "sort_order": 1830
   },
   {
    "id": "ST-T-RPT-025",
    "module": "RPT",
    "title": "التقارير — فلتر فترة أطول من سنة بيترفض بالرسالة المحددة",
-   "kind": "manual",
-   "case_state": "gap",
+   "kind": "automated_local",
+   "case_state": "written",
    "source": "حزمة التقارير P1",
-   "note": "فجوة كتابة",
+   "note": "المتوقع: رفض برسالة «اختار فترة أقل من سنة عشان التقرير يطلع بسرعة»",
    "sort_order": 1840
   },
   {
@@ -2720,6 +2720,84 @@
      "note": "اتنفذت حيًّا 2026-11-25 — لقطة موثقة عند مسار المتجر."
     }
    ]
+  },
+  {
+   "id": "ST-RUN-GAPS1-20261129",
+   "label": "دفعة فجوات ١ — test_gaps.py (14/15)",
+   "environment": "محلي — Playwright (docs/acceptance-2026-11-25/test_gaps.py)",
+   "executor": "مسار المتجر",
+   "tester_id": "store-track",
+   "run_at": "2026-11-29T02:00:00+02:00",
+   "build_ref": "كوميت المتجر 74f50f2",
+   "note": "10 صفوف فجوات اتنفذت حيًّا ونجحت + كيس واحدة فشل مؤكد (ST-T-CART-003 ← العيب ST-D3). الحزمة 14/15 على مستوى الاختبارات؛ التسجيل هنا على مستوى الكيس.",
+   "results": [
+    {
+     "case_id": "ST-T-CAT-011",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "اتنفذت حيًّا ونجحت في دفعة فجوات ١ (test_gaps.py — الحزمة 14/15 على مستوى الاختبارات)."
+    },
+    {
+     "case_id": "ST-T-CAT-012",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "اتنفذت حيًّا ونجحت في دفعة فجوات ١ (test_gaps.py — الحزمة 14/15 على مستوى الاختبارات)."
+    },
+    {
+     "case_id": "ST-T-PROD-008",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "اتنفذت حيًّا ونجحت في دفعة فجوات ١ (test_gaps.py — الحزمة 14/15 على مستوى الاختبارات)."
+    },
+    {
+     "case_id": "ST-T-CART-003",
+     "result": "fail",
+     "tester_id": "store-track",
+     "note": "فشل مؤكد بالتنفيذ الحي في دفعة فجوات ١ — العيب ST-D3."
+    },
+    {
+     "case_id": "ST-T-CHK-008",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "اتنفذت حيًّا ونجحت في دفعة فجوات ١ (test_gaps.py — الحزمة 14/15 على مستوى الاختبارات)."
+    },
+    {
+     "case_id": "ST-T-CHK-009",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "اتنفذت حيًّا ونجحت في دفعة فجوات ١ (test_gaps.py — الحزمة 14/15 على مستوى الاختبارات)."
+    },
+    {
+     "case_id": "ST-T-TRK-005",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "اتنفذت حيًّا ونجحت في دفعة فجوات ١ (test_gaps.py — الحزمة 14/15 على مستوى الاختبارات)."
+    },
+    {
+     "case_id": "ST-T-TRK-006",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "اتنفذت حيًّا ونجحت في دفعة فجوات ١ (test_gaps.py — الحزمة 14/15 على مستوى الاختبارات)."
+    },
+    {
+     "case_id": "ST-T-ADM-022",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "اتنفذت حيًّا ونجحت في دفعة فجوات ١ (test_gaps.py — الحزمة 14/15 على مستوى الاختبارات)."
+    },
+    {
+     "case_id": "ST-T-RPT-024",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "اتنفذت حيًّا ونجحت في دفعة فجوات ١ (test_gaps.py — الحزمة 14/15 على مستوى الاختبارات)."
+    },
+    {
+     "case_id": "ST-T-RPT-025",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "اتنفذت حيًّا ونجحت في دفعة فجوات ١ (test_gaps.py — الحزمة 14/15 على مستوى الاختبارات)."
+    }
+   ]
   }
  ],
  "defects": [
@@ -2746,6 +2824,18 @@
    "opened_at": "2026-11-26",
    "closed_at": "2026-11-26",
    "note": "اتصلح في نفس الدفعة واتغطى بكيس رجوع دائم."
+  },
+  {
+   "id": "ST-D3",
+   "case_id": "ST-T-CART-003",
+   "title": "سلة الشراء المحلية لا تعكس نفاد مخزون لوحة التحكم — سطر متغير اتصفّر من اللوحة يظهر طبيعيًا في السلة ويُحسب في الإجمالي",
+   "severity": "medium",
+   "status": "open",
+   "source": "دفعة فجوات ١ — test_gaps.py (14/15)، كوميت المتجر 74f50f2",
+   "evidence_url": null,
+   "opened_at": "2026-11-29",
+   "closed_at": null,
+   "note": "السبب: السلة تقرأ مخزون بيانات العرض ومخزن اللوحة منفصل. على الحي create_order بيعيد فحص المخزون خادميًا فمفيش طلب غلط بيعدي. الإصلاح مسجل أعلى طابور تحسين المشروع في docs/PLAN.md وبيتنفذ فورًا (دورة التطوير الذاتي)."
   }
  ]
 }
