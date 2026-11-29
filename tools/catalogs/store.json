@@ -1725,30 +1725,30 @@
    "id": "ST-T-TRK-007",
    "module": "TRK",
    "title": "الاسترجاع — زرار «ابدأ استرجاع» واتساب برسالة جاهزة فيها رقم الطلب",
-   "kind": "manual",
-   "case_state": "gap",
+   "kind": "automated_local",
+   "case_state": "written",
    "source": "حزمة ٦",
-   "note": "فجوة كتابة",
+   "note": "المتوقع: واتساب بيفتح برسالة فيها رقم الطلب",
    "sort_order": 1720
   },
   {
    "id": "ST-T-TRK-008",
    "module": "TRK",
    "title": "التتبع — طلب ملغي/مرتجع: الخط الزمني بيقف وسبب مختصر للعميل ظاهر",
-   "kind": "manual",
-   "case_state": "gap",
+   "kind": "automated_local",
+   "case_state": "written",
    "source": "حزمة ٦",
-   "note": "فجوة كتابة",
+   "note": "المتوقع: الخط الزمني واقف عند الإلغاء وسبب مختصر مفهوم ظاهر",
    "sort_order": 1730
   },
   {
    "id": "ST-T-ORD-001",
    "module": "ORD",
    "title": "آلة الحالات — فشل التسليم: إعادة شحن مسموحة مرتين بالكتير وبعدها تتقفل",
-   "kind": "manual",
-   "case_state": "gap",
+   "kind": "automated_local",
+   "case_state": "written",
    "source": "حزمة ٢",
-   "note": "فجوة كتابة",
+   "note": "المتوقع: التالتة مرفوضة (حد محاولتين)",
    "sort_order": 1740
   },
   {
@@ -1765,30 +1765,30 @@
    "id": "ST-T-ORD-003",
    "module": "ORD",
    "title": "آلة الحالات — إلغاء «طلب مكرر» بيتربط برقم الطلب الأصلي",
-   "kind": "manual",
-   "case_state": "gap",
+   "kind": "automated_local",
+   "case_state": "written",
    "source": "حزمة ٢",
-   "note": "فجوة كتابة",
+   "note": "فشل مؤكد: عيب ST-D4: «طلب مكرر» بلا ربط برقم الطلب الأصلي — أعلى الطابور",
    "sort_order": 1760
   },
   {
    "id": "ST-T-ORD-004",
    "module": "ORD",
    "title": "آلة الحالات — إلغاء «العميل مش بيرد» بيترفض بأقل من 3 محاولات موثقة في اللوحة",
-   "kind": "manual",
-   "case_state": "gap",
+   "kind": "automated_local",
+   "case_state": "written",
    "source": "حزمة ٢ + حزمة ٤",
-   "note": "فجوة كتابة",
+   "note": "المتوقع: رفض برسالة «محتاجة 3 محاولات اتصال موثقة على الأقل»",
    "sort_order": 1770
   },
   {
    "id": "ST-T-ORD-005",
    "module": "ORD",
    "title": "آلة الحالات — أسباب ما بعد الشحن منفصلة (رفض عند الباب/تالف/مقاس غلط)",
-   "kind": "manual",
-   "case_state": "gap",
+   "kind": "automated_local",
+   "case_state": "written",
    "source": "حزمة ٢",
-   "note": "فجوة كتابة",
+   "note": "فشل مؤكد: عيب ST-D5: مفيش أسباب ما بعد شحن منفصلة — أعلى الطابور",
    "sort_order": 1780
   },
   {
@@ -1855,10 +1855,10 @@
    "id": "ST-T-CPN-017",
    "module": "CPN",
    "title": "الكوبونات — تقرير مصغر لكل كود في شاشة الأدمن (طلبات استخدمته + إجمالي الخصم)",
-   "kind": "manual",
-   "case_state": "gap",
+   "kind": "automated_local",
+   "case_state": "written",
    "source": "حزمة P1-أ",
-   "note": "فجوة كتابة",
+   "note": "المتوقع: عدد الطلبات وإجمالي الخصم المصروف ظاهرين لكل كود",
    "sort_order": 1850
   },
   {
@@ -2816,6 +2816,60 @@
      "note": "اتصلحت واتحقق منها حيًّا في تشغيلة إصلاح ST-D3 (test_gaps 15/15 + انحدار 78/78)."
     }
    ]
+  },
+  {
+   "id": "ST-RUN-GAPS2-20261129",
+   "label": "دفعة فجوات ٢ — test_gaps2.py (7/9)",
+   "environment": "محلي — Playwright 375px (docs/acceptance-2026-11-25/test_gaps2.py)",
+   "executor": "مسار المتجر",
+   "tester_id": "store-track",
+   "run_at": "2026-11-29T04:55:00+02:00",
+   "build_ref": "كوميت المتجر 000eef7",
+   "note": "5 صفوف فجوات اتنفذت حيًّا ونجحت + كيسان فشل مؤكد (ST-T-ORD-003 ← العيب ST-D4؛ ST-T-ORD-005 ← العيب ST-D5). الحزمة 7/9 على مستوى الاختبارات؛ التسجيل هنا على مستوى الكيس.",
+   "results": [
+    {
+     "case_id": "ST-T-TRK-007",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "اتنفذت حيًّا ونجحت في دفعة فجوات ٢ (test_gaps2.py — الحزمة 7/9 على مستوى الاختبارات)."
+    },
+    {
+     "case_id": "ST-T-TRK-008",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "اتنفذت حيًّا ونجحت في دفعة فجوات ٢ (test_gaps2.py — الحزمة 7/9 على مستوى الاختبارات)."
+    },
+    {
+     "case_id": "ST-T-ORD-001",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "اتنفذت حيًّا ونجحت في دفعة فجوات ٢ (test_gaps2.py — الحزمة 7/9 على مستوى الاختبارات)."
+    },
+    {
+     "case_id": "ST-T-ORD-003",
+     "result": "fail",
+     "tester_id": "store-track",
+     "note": "فشل مؤكد بالتنفيذ الحي في دفعة فجوات ٢ — العيب ST-D4."
+    },
+    {
+     "case_id": "ST-T-ORD-004",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "اتنفذت حيًّا ونجحت في دفعة فجوات ٢ (test_gaps2.py — الحزمة 7/9 على مستوى الاختبارات)."
+    },
+    {
+     "case_id": "ST-T-ORD-005",
+     "result": "fail",
+     "tester_id": "store-track",
+     "note": "فشل مؤكد بالتنفيذ الحي في دفعة فجوات ٢ — العيب ST-D5."
+    },
+    {
+     "case_id": "ST-T-CPN-017",
+     "result": "pass",
+     "tester_id": "store-track",
+     "note": "اتنفذت حيًّا ونجحت في دفعة فجوات ٢ (test_gaps2.py — الحزمة 7/9 على مستوى الاختبارات)."
+    }
+   ]
   }
  ],
  "defects": [
@@ -2854,6 +2908,30 @@
    "opened_at": "2026-11-29",
    "closed_at": "2026-11-29",
    "note": "السبب: السلة تقرأ مخزون بيانات العرض ومخزن اللوحة منفصل. على الحي create_order بيعيد فحص المخزون خادميًا فمفيش طلب غلط بيعدي. الإصلاح مسجل أعلى طابور تحسين المشروع في docs/PLAN.md وبيتنفذ فورًا (دورة التطوير الذاتي). أُقفل 2026-11-29: الإصلاح في كوميت المتجر f7127d5 — السلة والتشيك أوت بيقرأوا مخزون اللوحة (stockValue)؛ التحقق test_gaps 15/15 + انحدار 78/78 + tsc/vite + CI أخضر."
+  },
+  {
+   "id": "ST-D4",
+   "case_id": "ST-T-ORD-003",
+   "title": "إلغاء «طلب مكرر» بلا ربط برقم الطلب الأصلي — مودال الإلغاء بلا حقل ربط",
+   "severity": "medium",
+   "status": "open",
+   "source": "دفعة فجوات ٢ — test_gaps2.py (7/9)، كوميت المتجر 000eef7",
+   "evidence_url": null,
+   "opened_at": "2026-11-29",
+   "closed_at": null,
+   "note": "مؤكد بالتنفيذ الحي في دفعة فجوات ٢؛ أعلى طابور تحسين المشروع (دورة التطوير الذاتي). الخطورة medium بتقدير مسؤول اوس — المسار يصححها."
+  },
+  {
+   "id": "ST-D5",
+   "case_id": "ST-T-ORD-005",
+   "title": "مفيش أسباب ما بعد شحن منفصلة — لا «رفض عند الباب» / «تالف» / «مقاس غلط» في أي مكان",
+   "severity": "medium",
+   "status": "open",
+   "source": "دفعة فجوات ٢ — test_gaps2.py (7/9)، كوميت المتجر 000eef7",
+   "evidence_url": null,
+   "opened_at": "2026-11-29",
+   "closed_at": null,
+   "note": "مؤكد بالتنفيذ الحي في دفعة فجوات ٢؛ أعلى طابور تحسين المشروع (دورة التطوير الذاتي). الخطورة medium بتقدير مسؤول اوس — المسار يصححها."
   }
  ]
 }
