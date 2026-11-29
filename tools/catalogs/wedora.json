@@ -2908,6 +2908,672 @@
     }
    ],
    "executor": "مسار ويدورا"
+  },
+  {
+   "id": "WD-RUN-2026-1129-CHECKS20",
+   "label": "run-checks كاملة 20/20 على محتوى إصلاحات الـharness (سقوف مهلات PR #19/‏#21 + إصلاح شبكة verify8)",
+   "environment": "local VM — مسار تنفيذ ويدورا (بورت فريد 4273 عبر CHECK_PORT)",
+   "tester_id": "wedora-track",
+   "run_at": "2026-11-29",
+   "build_ref": "main ac4b30f + كوميتا السقوف وverify8 (نفس محتوى PR #21 — رأس 44fb664 على main 28cf31d)",
+   "note": "اتنفذت على جزأين على نفس المحتوى بالظبط: تشغيلة أ = أول 12 حزمة خضراء بصفر أخطاء (اتقطعت بريستارت جهاز عند بداية verify11 — بنية تحتية) + دفعة ب = الـ8 الباقيين خضراء (verify11 ‏87/87، verify13 ‏80/80 منها سيناريو تحميل CSV بالعرضين، verify12 ‏44، verify14 ‏32، verify15 ‏32، verify16 ‏13 + الفيكستشرز). محاولات سابقة في نفس الحملة فشلت لأسباب بيئية موثقة في WD-D8. المنفذ os-tracks مؤقتًا — يتأكد عند البذر.",
+   "results": [
+    {
+     "case_id": "WD-T-AUTH-001",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-002",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-003",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-004",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-005",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-006",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-007",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-008",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-009",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-010",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-011",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-012",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-013",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-014",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-015",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-016",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-017",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-018",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-019",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-020",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-021",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-022",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-023",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-024",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-025",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-026",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-027",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-028",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-029",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-030",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-031",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-032",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-033",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-034",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-035",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-036",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-037",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-038",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-039",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-040",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-041",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-042",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-043",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-044",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-045",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-046",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-047",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-048",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-049",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-050",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-051",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-052",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-053",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-054",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-055",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-056",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-057",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-058",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-059",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-060",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-061",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-062",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-063",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-064",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-065",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-066",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-067",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-068",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-069",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-070",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-071",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-072",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-073",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-074",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-075",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-076",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-077",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-078",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-079",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-080",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-081",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-082",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-083",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-084",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-085",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-086",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-087",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-AUTH-088",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-GUEST-001",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-GUEST-002",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-GUEST-003",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-GUEST-004",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-GUEST-005",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-GUEST-006",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-GUEST-007",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-GUEST-008",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-STUDIO-001",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-STUDIO-002",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-STUDIO-003",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-STUDIO-004",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-STUDIO-005",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-STUDIO-006",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-STUDIO-007",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-LEGACY-002",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-LEGACY-003",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-LEGACY-004",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-LEGACY-005",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-LEGACY-006",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    },
+    {
+     "case_id": "WD-T-LEGACY-007",
+     "result": "pass",
+     "note": null,
+     "evidence_url": null
+    }
+   ],
+   "executor": "مسار ويدورا"
   }
  ],
  "defects": [
@@ -2916,10 +3582,11 @@
    "case_id": "WD-T-AUTH-087",
    "title": "فيكستشر R13 متذبذب: العبث بآخر حرف base64url من توقيع Ed25519 ما بيغيّرش البايتات المفكوكة في ~25% من المرات فالفحص يفشل عشوائيًا (العيب في الفيكستشر مش المنتج)",
    "severity": "medium",
-   "status": "open",
+   "status": "fixed",
    "source": "WEDORA-TEST-CATALOG.md §DEFECT T-DEFECT-001",
    "opened_at": "2026-11-28",
-   "note": "إعادة الإنتاج: تشغيل verify16-real-sdk-boundary.mjs مرات متكررة وملاحظة R13 بيقلب. الإصلاح (العبث بأول حرف — فيكستشر 30/30) في PR #17، في انتظار PASS/دمج QA."
+   "note": "إعادة الإنتاج: تشغيل verify16-real-sdk-boundary.mjs مرات متكررة وملاحظة R13 بيقلب. الإصلاح (العبث بأول حرف — فيكستشر 30/30) في PR #17، في انتظار PASS/دمج QA. اتقفل: PR #17 اتدمجت 2026-11-29 (كوميت الدمج 233ca984) وفيكستشر الحدود نجح في جولة التأكيد WD-RUN-2026-1129-CHECKS20.",
+   "closed_at": "2026-11-29"
   },
   {
    "id": "WD-D2",
@@ -2970,15 +3637,26 @@
    "source": "WEDORA-TEST-CATALOG.md §DEFECT T-DEFECT-006",
    "opened_at": "2026-11-27",
    "note": "القاعدة الإجرائية في AGENTS.md: ممنوع لمس الشجرة لحد ما التشغيلة تخلص (خطأ إجرائي موثق من مسار التنفيذ نفسه)."
-  }
- ],
- "testers": [
+  },
   {
-   "id": "wedora-track",
-   "display_name": "مسار ويدورا",
-   "kind": "track",
-   "role": "tester",
-   "note": "مسار تنفيذ ويدورا (رفعت) — بيشغّل حزم run-checks وهارنيسات اللقطات ويسلّم الكتالوجات."
+   "id": "WD-D7",
+   "case_id": "WD-T-STUDIO-001",
+   "title": "توقع شبكة verify8 قديم بعد إضافة فتحة swan الخامسة في PR #20: الشبكة 4×5=20 زوجًا و14 زوجًا بلا كارت معرض (كان 16/10) — عيب توقع اختبار لا منتج؛ الكتالوج نفسه ثابت (6 كروت)",
+   "severity": "low",
+   "status": "open",
+   "source": "حملة تأكيد run-checks 2026-11-29 (تشغيلة r1)",
+   "opened_at": "2026-11-29",
+   "note": "الإصلاح ملتزم وموجود في PR #21 (رأس 44fb664 — تحديث التوقعات + تعليق الترويسة) واتحقق منفردًا 70/70 وفي دفعة التأكيد. الإقفال لـfixed يتم بدليل الدمج عند دمج PR #21 حسب قاعدة الدمج والإقفال خطوة واحدة."
+  },
+  {
+   "id": "WD-D8",
+   "case_id": "WD-T-STUDIO-005",
+   "title": "فشل بيئي لتشغيلات run-checks الكاملة على الـVM المشتركة: تشبع حمل (~12 على 1.5 معالج) يخنق انتظارات 10 ثوانٍ، تصادم بورت 4173 (vite افتراضي + strictPort) يقتل الخادم، و'download.path: canceled' لسيناريو CSV في verify13 تحت الحمل",
+   "severity": "low",
+   "status": "accepted_risk",
+   "source": "حملة تأكيد run-checks 2026-11-29 (تشغيلات r1/r2/r3)",
+   "opened_at": "2026-11-29",
+   "note": "تخفيفات متحققة: بورت فريد عبر CHECK_PORT ‏(4273)، تشغيل في نوافذ حمل منخفض، وسقوف مهلات مقاسة (PR #21). verify13 نجحت نظيفة 80/80 بالعرضين في دفعة التأكيد على جهاز هادئ — فشل r1 كان وميض حمل لا عيب منتج ولا اختبار."
   }
  ]
 }
