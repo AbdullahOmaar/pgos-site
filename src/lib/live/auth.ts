@@ -99,6 +99,83 @@ export async function ensureFreshSession(): Promise<LiveSession | null> {
   }
 }
 
+/**
+ * التقاط جلسة من رابط إيميل (استرداد/دعوة/تأكيد): خادم GoTrue بيحوّل على
+ * redirect_to و التوكنات في هاش الرابط (#access_token=…&type=recovery).
+ * بنحفظ الجلسة ونمسح الهاش من الرابط، وبنرجّع نوع الرابط (أو null لو مفيش).
+ */
+export async function captureAuthRedirect(): Promise<string | null> {
+  try {
+    const hash = window.location.hash
+    if (!hash || !hash.includes('access_token=')) return null
+    const params = new URLSearchParams(hash.slice(1))
+    const access_token = params.get('access_token')
+    const refresh_token = params.get('refresh_token')
+    if (!access_token || !refresh_token) return null
+    const type = params.get('type')
+    const expires_in = Number(params.get('expires_in') ?? '3600')
+    const session: LiveSession = {
+      access_token,
+      refresh_token,
+      expires_at: Math.floor(Date.now() / 1000) + (Number.isFinite(expires_in) ? expires_in : 3600),
+      email: '',
+    }
+    saveSession(session)
+    window.history.replaceState(null, '', window.location.pathname + window.location.search)
+    // الإيميل للعرض بس — فشله ما يوقفش الجلسة.
+    try {
+      const base = env('VITE_SUPABASE_URL')
+      const key = env('VITE_SUPABASE_ANON_KEY')
+      if (base && key) {
+        const res = await fetch(`${base}/auth/v1/user`, {
+          headers: { apikey: key, Authorization: `Bearer ${access_token}` },
+        })
+        if (res.ok) {
+          const u = (await res.json()) as { email?: string }
+          if (u.email) saveSession({ ...session, email: u.email })
+        }
+      }
+    } catch {
+      /* الإيميل اختياري */
+    }
+    return type
+  } catch {
+    return null
+  }
+}
+
+/** تعيين كلمة سر جديدة للجلسة الحالية (مسار الاسترداد — المالك يعيّنها بنفسه). */
+export async function updatePassword(newPassword: string): Promise<void> {
+  const base = env('VITE_SUPABASE_URL')
+  const key = env('VITE_SUPABASE_ANON_KEY')
+  const s = getSession()
+  if (!base || !key || !s) throw new Error('live-not-configured')
+  const res = await fetch(`${base}/auth/v1/user`, {
+    method: 'PUT',
+    headers: {
+      apikey: key,
+      Authorization: `Bearer ${s.access_token}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ password: newPassword }),
+  })
+  if (!res.ok) throw new Error(`password-update HTTP ${res.status}`)
+}
+
+/** طلب إيميل تعيين/استرداد كلمة السر — الرابط يرجع على نفس أصل الموقع. */
+export async function sendPasswordReset(email: string): Promise<void> {
+  const base = env('VITE_SUPABASE_URL')
+  const key = env('VITE_SUPABASE_ANON_KEY')
+  if (!base || !key) throw new Error('live-not-configured')
+  const redirect = encodeURIComponent(`${window.location.origin}/`)
+  const res = await fetch(`${base}/auth/v1/recover?redirect_to=${redirect}`, {
+    method: 'POST',
+    headers: { apikey: key, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email: email.trim() }),
+  })
+  if (!res.ok) throw new Error(`recover HTTP ${res.status}`)
+}
+
 /** ترويسات PostgREST: توكن الجلسة إن وُجد، وإلا مفتاح anon (سيفشل بـ401 فيسقط على اللقطة). */
 export function authHeaders(): { apikey: string; Authorization: string } {
   const key = (env('VITE_SUPABASE_ANON_KEY') ?? '') as string

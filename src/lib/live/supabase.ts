@@ -114,6 +114,28 @@ async function getRows<T>(base: string, table: string, select: string): Promise<
   return (await res.json()) as T[]
 }
 
+/**
+ * مسبار وصول خفيف لبوابة الدخول: جلسة صالحة + صف مشروع واحد على الأقل = الجلسة
+ * شايفة البيانات (جلسة المالك). بلا جلسة أو جلسة غير مالك (RLS بيرجع فاضي) = false.
+ */
+export async function probeLiveAccess(): Promise<boolean> {
+  const base = import.meta.env.VITE_SUPABASE_URL as string | undefined
+  const key = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined
+  if (!base || !key) return false
+  try {
+    const s = await ensureFreshSession()
+    if (!s) return false
+    const res = await fetch(`${base}/rest/v1/pgos_projects?select=id&limit=1`, {
+      headers: { ...authHeaders(), Accept: 'application/json' },
+    })
+    if (!res.ok) return false
+    const rows = (await res.json()) as unknown[]
+    return Array.isArray(rows) && rows.length >= 1
+  } catch {
+    return false
+  }
+}
+
 /** يجلب الداتا الحية كاملة كـ OsDataset. بيرمي خطأ صريح عند أي فشل — المتصل يقرر السقوط للقطة. */
 export async function fetchLiveDataset(): Promise<OsDataset> {
   const base = import.meta.env.VITE_SUPABASE_URL as string | undefined
