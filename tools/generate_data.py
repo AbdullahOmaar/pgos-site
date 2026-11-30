@@ -767,6 +767,34 @@ def fetch_health():
         return None
 
 
+def fetch_continuity():
+    """نظام الاستمرارية (pgos_hq_decisions الموسّع + pgos_track_status) —
+    مهاجرة 20261130000015. اختياري زي الصحة: غيابه قسم فارغ صادق."""
+    try:
+        sys.path.insert(0, os.path.expanduser(
+            "~/workspace/custom-connectors/custom.supabase/bin"))
+        from supabase_api import call
+        qd = (
+            "select json_agg(row_to_json(d) order by d.effective_date, d.id) as decisions from "
+            "(select id, heading, body, category, effective_date::text as effective_date, "
+            "source, status, scope, decided_by from public.pgos_hq_decisions) d"
+        )
+        rows = call("POST", f"/v1/projects/{PGOS_REF}/database/query", {"query": qd})
+        decisions = rows[0]["decisions"] or []
+        qt = (
+            "select json_agg(row_to_json(t) order by t.id) as tracks from "
+            "(select id, project_ref, track, last_completed, in_progress, blocked_on, "
+            "next_step, updated_by, updated_at::text as updated_at from public.pgos_track_status) t"
+        )
+        rows = call("POST", f"/v1/projects/{PGOS_REF}/database/query", {"query": qt})
+        tracks = rows[0]["tracks"] or []
+        print(f"  استمرارية من القاعدة: {len(decisions)} قرار + {len(tracks)} مسار")
+        return {"decisions": decisions, "tracks": tracks}
+    except Exception as exc:  # مصدر اختياري — لا يقتل التوليد أبدًا
+        print(f"  تنبيه: تعذّرت قراءة الاستمرارية من القاعدة ({exc}) — اللقطة بلا إحاطة")
+        return None
+
+
 def fetch_testing():
     """وحدة الاختبار (pgos_test_* — مهاجرة 000012): كيسز + تشغيلات + نتائج + عيوب.
     اختياري زي البيئات ودورة الحياة والمؤشرات."""
@@ -967,6 +995,7 @@ def main() -> int:
     environments = fetch_environments()
     lifecycle = fetch_lifecycle()
     health = fetch_health()
+    continuity = fetch_continuity()
     testing = fetch_testing()
 
     data = {
@@ -1000,6 +1029,7 @@ def main() -> int:
         "environments": environments,
         "lifecycle": lifecycle,
         "project_health": health,
+        "continuity": continuity,
         "testing": testing,
         "internal_validation": {
             "kind": "internal_validation",

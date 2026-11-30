@@ -29,6 +29,7 @@ import Kickoff from './pages/Kickoff'
 import TeamV2 from './pages/TeamV2'
 import EnvironmentsV2 from './pages/EnvironmentsV2'
 import LifecycleV2 from './pages/LifecycleV2'
+import Briefing from './pages/Briefing'
 import TestingV2 from './pages/TestingV2'
 
 export default function App() {
@@ -49,6 +50,7 @@ export default function App() {
         <Route path="/os/team" element={<TeamV2 />} />
         <Route path="/os/environments" element={<EnvironmentsV2 />} />
         <Route path="/os/lifecycle" element={<LifecycleV2 />} />
+        <Route path="/os/briefing" element={<Briefing />} />
         <Route path="/os/testing" element={<TestingV2 />} />
           <Route path="/overview" element={<Overview />} />
           <Route path="/projects" element={<Projects />} />

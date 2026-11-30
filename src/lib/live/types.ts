@@ -159,6 +159,11 @@ export interface OsDataset {
   /* مؤشرات الصحة الأسبوعية (مهاجرة 20261128000011): null = غير متاح من هذا المصدر.
      dev_rate_pct = بنود المرحلة الحالية المكتملة في آخر 7 أيام ÷ إجمالي بنود المرحلة. */
   projectHealth: LiveProjectHealth[] | null
+  /* نظام الاستمرارية (مهاجرة 20261130000015): سجل القرارات الملزمة + حالة المسارات.
+     null = غير متاح من هذا المصدر. صفحة «الإحاطة» بتقرا دول + آلية سحب الايجنت
+     (tools/agent_pull.py) بتقرا نفس الجدولين — مصدر واحد، طريقين. */
+  decisionRegister: LiveDecisionRegister[] | null
+  trackStatus: LiveTrackStatus[] | null
   /* وحدة الاختبار (مهاجرة 20261128000012): null = غير متاح من هذا المصدر.
      سجل منظّم: كيسز (بمعرّفات ثابتة ومصدر في مرجع الاختبار) + تشغيلات + نتيجة كل
      كيس في كل تشغيلة + عيوب مرتبطة بالكيسز. خطوة دورة الحياة testing_registry
@@ -170,6 +175,30 @@ export interface OsDataset {
     defects: LiveTestDefect[]
     testers: LiveTester[]
   } | null
+}
+
+export interface LiveDecisionRegister {
+  id: string
+  heading: string
+  body: string
+  category: string | null
+  effective_date: string
+  source: string | null
+  status: string
+  scope: string | null
+  decided_by: string | null
+}
+
+export interface LiveTrackStatus {
+  id: string
+  project_ref: string | null
+  track: string
+  last_completed: string | null
+  in_progress: string | null
+  blocked_on: string | null
+  next_step: string | null
+  updated_by: string | null
+  updated_at: string
 }
 
 export interface LiveTester {

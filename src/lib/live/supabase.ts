@@ -5,6 +5,8 @@ import type {
   LiveEnvironment,
   LiveLifecycleState,
   LiveProjectHealth,
+  LiveDecisionRegister,
+  LiveTrackStatus,
   LiveLifecycleStep,
   LiveNotification,
   LiveNotificationType,
@@ -87,6 +89,8 @@ const SELECTS = {
   lifecycleSteps: 'step_key,section,title,description,sort_order&order=sort_order.asc',
   lifecycleStates: 'project_ref,project_name,step_key,status,note,updated_at&limit=1000',
   projectHealth: 'project_ref,project_name,week_start,phase_label,phase_pct,phase_pct_week_ago,weekly_delta_pp,dev_rate_pct,completed_week,completed_3d,sprint_done,sprint_total,sprint_pct,health,health_reason,computed_at&order=project_ref.asc',
+  decisionRegister: 'id,heading,body,category,effective_date,source,status,scope,decided_by&order=effective_date.asc,id.asc&limit=500',
+  trackStatus: 'id,project_ref,track,last_completed,in_progress,blocked_on,next_step,updated_by,updated_at&order=id.asc',
   testCases: 'id,project_ref,project_name,module,title,kind,case_state,source,note,sort_order&order=sort_order.asc&limit=2000',
   testRuns: 'id,project_ref,project_name,label,environment,executor,tester_id,run_at,build_ref,note&order=run_at.desc&limit=500',
   testResults: 'run_id,case_id,result,tester_id,evidence_url,note&limit=5000',
@@ -187,7 +191,7 @@ export async function fetchLiveDataset(): Promise<OsDataset> {
       : null
 
   // جداول 20261127000007 بجلب متسامح مستقل (null عند أي فشل — «غير متاح من الحي»)
-  const [appNotificationRows, notificationReadRows, timeEntryRows, environmentRows, lifecycleStepRows, lifecycleStateRows, projectHealthRows, testCaseRows, testRunRows, testResultRows, testDefectRows, testerRows] = await Promise.all([
+  const [appNotificationRows, notificationReadRows, timeEntryRows, environmentRows, lifecycleStepRows, lifecycleStateRows, projectHealthRows, decisionRegisterRows, trackStatusRows, testCaseRows, testRunRows, testResultRows, testDefectRows, testerRows] = await Promise.all([
     getRows<Omit<LiveNotification, 'read'>>(base, 'pgos_notifications', SELECTS.appNotifications).catch(() => null),
     getRows<{ notification_id: string }>(base, 'pgos_notification_reads', SELECTS.notificationReads).catch(() => null),
     getRows<LiveTimeEntry>(base, 'pgos_time_entries', SELECTS.timeEntries).catch(() => null),
@@ -195,6 +199,8 @@ export async function fetchLiveDataset(): Promise<OsDataset> {
     getRows<LiveLifecycleStep>(base, 'pgos_lifecycle_steps', SELECTS.lifecycleSteps).catch(() => null),
     getRows<LiveLifecycleState>(base, 'pgos_project_lifecycle', SELECTS.lifecycleStates).catch(() => null),
     getRows<LiveProjectHealth>(base, 'pgos_project_health', SELECTS.projectHealth).catch(() => null),
+    getRows<LiveDecisionRegister>(base, 'pgos_hq_decisions', SELECTS.decisionRegister).catch(() => null),
+    getRows<LiveTrackStatus>(base, 'pgos_track_status', SELECTS.trackStatus).catch(() => null),
     getRows<LiveTestCase>(base, 'pgos_test_cases', SELECTS.testCases).catch(() => null),
     getRows<LiveTestRun>(base, 'pgos_test_runs', SELECTS.testRuns).catch(() => null),
     getRows<LiveTestResult>(base, 'pgos_test_results', SELECTS.testResults).catch(() => null),
@@ -250,6 +256,8 @@ export async function fetchLiveDataset(): Promise<OsDataset> {
         ? { steps: lifecycleStepRows, states: lifecycleStateRows }
         : null,
     projectHealth: projectHealthRows,
+    decisionRegister: decisionRegisterRows,
+    trackStatus: trackStatusRows,
     testing:
       testCaseRows && testRunRows && testResultRows && testDefectRows
         ? { cases: testCaseRows, runs: testRunRows, results: testResultRows, defects: testDefectRows, testers: testerRows ?? [] }

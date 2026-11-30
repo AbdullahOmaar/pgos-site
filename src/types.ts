@@ -269,6 +269,31 @@ export interface SiteData {
     health_reason: string
     computed_at: string
   }[] | null
+  /* نظام الاستمرارية من قاعدة اوس (مهاجرة 20261130000015) — غائب لو تعذّرت قراءته وقت التوليد */
+  continuity?: {
+    decisions: {
+      id: string
+      heading: string
+      body: string
+      category: string | null
+      effective_date: string
+      source: string | null
+      status: string
+      scope: string | null
+      decided_by: string | null
+    }[]
+    tracks: {
+      id: string
+      project_ref: string | null
+      track: string
+      last_completed: string | null
+      in_progress: string | null
+      blocked_on: string | null
+      next_step: string | null
+      updated_by: string | null
+      updated_at: string
+    }[]
+  } | null
   /* وحدة الاختبار من قاعدة اوس (مهاجرة 20261128000012) — غائبة لو تعذّرت قراءتها وقت التوليد */
   testing?: {
     cases: {

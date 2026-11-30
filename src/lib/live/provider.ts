@@ -103,6 +103,8 @@ function fromSnapshot(d: SiteData): OsDataset {
     environments: d.environments ?? null,
     lifecycle: d.lifecycle ?? null,
     projectHealth: d.project_health ?? null,
+    decisionRegister: d.continuity?.decisions ?? null,
+    trackStatus: d.continuity?.tracks ?? null,
     testing: d.testing ?? null,
   }
 }
