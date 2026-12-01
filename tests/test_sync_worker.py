@@ -264,14 +264,14 @@ class TestLinearSyncWorker(unittest.TestCase):
             with open(fpath, "r", encoding="utf-8") as f:
                 content = f.read()
                 self.assertTrue(len(content.strip()) > 50)
-                if "000001" in fpath:
+                if "000001_" in fpath:
                     self.assertIn("CREATE TABLE IF NOT EXISTS public.pgos_projects", content)
                     self.assertIn("CREATE TABLE IF NOT EXISTS public.pgos_issues", content)
-                elif "000002" in fpath:
+                elif "000002_" in fpath:
                     self.assertIn("ENABLE ROW LEVEL SECURITY", content)
                     self.assertIn("REVOKE ALL", content)
                     self.assertIn("CREATE POLICY", content)
-                elif "000003" in fpath:
+                elif "000003_" in fpath:
                     self.assertIn("ALTER TABLE public.pgos_hq_decisions ADD COLUMN IF NOT EXISTS rationale", content)
                     self.assertIn("ALTER TABLE public.pgos_issues ADD COLUMN IF NOT EXISTS started_at", content)
                     self.assertIn("ALTER TABLE public.pgos_issues ADD COLUMN IF NOT EXISTS archived_at", content)
