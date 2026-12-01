@@ -27,6 +27,7 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "data:encrypt": "node tools/encrypt_snapshot.mjs",
+    "devices:sync": "python3 tools/export_devices.py",
     "vault:test": "node tools/vault-test.mjs",
     "build:encrypted": "node tools/build_encrypted.mjs",
     "sync": "python3 tools/linear_sync_worker.py",

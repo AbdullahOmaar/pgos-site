@@ -102,6 +102,29 @@ export interface LiveNotificationType {
   active: boolean
 }
 
+/* سجل الأجهزة (مهاجرة 20261201000016 — 3A-418): null = غير متاح من هذا المصدر
+   (اللقطة لا تحملها؛ أو فشل جلبها الحي منفصلًا). permission_level تُخزَّن بس
+   في MVP (m5 مؤجلة بقرار مدير #274) — كل الأجهزة 'full' والإنفاذ في دفعة لاحقة. */
+export interface LiveDevice {
+  id: string
+  public_key: string
+  fingerprint: string | null
+  device_name: string | null
+  permission_level: string
+  registered_at: string | null
+  last_open_at: string | null
+  revoked: boolean
+  created_at: string
+  updated_at: string
+}
+
+export interface LiveDeviceAccessLog {
+  id: string
+  device_id: string
+  opened_at: string
+  surface: string | null
+}
+
 /* تنبيه حارس — اللقطة: من guard.alerts (entry/title/missing/ts)؛ الحي: صف pgos_guard_alerts */
 export interface LiveGuardAlert {
   id: string
@@ -175,6 +198,10 @@ export interface OsDataset {
     defects: LiveTestDefect[]
     testers: LiveTester[]
   } | null
+  /* سجل الأجهزة + سجل تدقيق الفتح (مهاجرة 20261201000016 — 3A-418):
+     null = غير متاح من هذا المصدر (اللقطة لا تحملها). */
+  devices: LiveDevice[] | null
+  deviceAccessLog: LiveDeviceAccessLog[] | null
 }
 
 export interface LiveDecisionRegister {
