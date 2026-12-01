@@ -74,6 +74,61 @@ if (existsSync(realPath)) {
   console.log("• تخطّي Suite الملف الحقيقي — public/data/site-data.json غير موجود (شغّل npm run data).");
 }
 
+// ---------- 3A-418 (MVP): أجهزة متعددة + إلغاء ----------
+// 5) لفّ لجهازين ← كلاهما يفك نفس البايتات.
+// 6) إعادة لفّ بلا الجهاز الملغي ← الملغي NO_WRAP والباقي يفك عادي.
+// 7) بصمة اللفّة مطابقة لبصمة المفتاح العمومي للجهاز.
+async function runMultiDeviceSuite(label, sampleBytes) {
+  const deviceA = await generateDeviceKeyPair(true);
+  const infoA = await devicePublicInfo(deviceA.publicKey);
+  const deviceB = await generateDeviceKeyPair(true);
+  const infoB = await devicePublicInfo(deviceB.publicKey);
+  const bundle = await wrapSnapshot(sampleBytes, [
+    { id: "device-a", pub: infoA.pub, fp: infoA.fp },
+    { id: "device-b", pub: infoB.pub, fp: infoB.fp },
+  ]);
+
+  // 5) كل جهاز يفك نفس البايتات
+  let bothOk = false;
+  try {
+    const outA = await unwrapSnapshot(bundle, deviceA);
+    const outB = await unwrapSnapshot(bundle, deviceB);
+    bothOk =
+      Buffer.from(outA).equals(Buffer.from(sampleBytes)) &&
+      Buffer.from(outB).equals(Buffer.from(sampleBytes));
+  } catch {
+    bothOk = false;
+  }
+  check(`[${label}] جهازان يفكان نفس البايتات`, bothOk, `wraps=${bundle.wraps.length}`);
+
+  // 7) بصمة كل لفّة مطابقة لبصمة جهازها
+  const fpsOk =
+    bundle.wraps.find((w) => w.device === "device-a")?.fp === infoA.fp &&
+    bundle.wraps.find((w) => w.device === "device-b")?.fp === infoB.fp;
+  check(`[${label}] بصمة اللفّة مطابقة لبصمة الجهاز`, fpsOk === true);
+
+  // 6) إعادة لفّ بلا الجهاز الملغي (محاكاة إلغاء + بناء لقطة جديد)
+  const rewrapped = await wrapSnapshot(sampleBytes, [
+    { id: "device-a", pub: infoA.pub, fp: infoA.fp },
+  ]);
+  let revokedCode = null;
+  try {
+    await unwrapSnapshot(rewrapped, deviceB);
+  } catch (e) {
+    revokedCode = e.code;
+  }
+  check(`[${label}] الجهاز الملغي مرفوض بعد إعادة اللفّ`, revokedCode === "NO_WRAP", `code=${revokedCode}`);
+  let survivorOk = false;
+  try {
+    const out = await unwrapSnapshot(rewrapped, deviceA);
+    survivorOk = Buffer.from(out).equals(Buffer.from(sampleBytes));
+  } catch {
+    survivorOk = false;
+  }
+  check(`[${label}] الجهاز الباقي يفك بعد إعادة اللفّ`, survivorOk);
+}
+await runMultiDeviceSuite("أجهزة متعددة", sample);
+
 if (failures === 0) {
   console.log("VAULT TEST: PASS");
 } else {

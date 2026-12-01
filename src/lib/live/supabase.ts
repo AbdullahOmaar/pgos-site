@@ -1,6 +1,8 @@
 import type {
   LiveChecklistItem,
   LiveDecision,
+  LiveDevice,
+  LiveDeviceAccessLog,
   LiveIssue,
   LiveEnvironment,
   LiveLifecycleState,
@@ -91,6 +93,11 @@ const SELECTS = {
   projectHealth: 'project_ref,project_name,week_start,phase_label,phase_pct,phase_pct_week_ago,weekly_delta_pp,dev_rate_pct,completed_week,completed_3d,sprint_done,sprint_total,sprint_pct,health,health_reason,computed_at&order=project_ref.asc',
   decisionRegister: 'id,heading,body,category,effective_date,source,status,scope,decided_by&order=effective_date.asc,id.asc&limit=500',
   trackStatus: 'id,project_ref,track,last_completed,in_progress,blocked_on,next_step,updated_by,updated_at&order=id.asc',
+  // سجل الأجهزة + تدقيق الفتح (مهاجرة 20261201000016 — 3A-418): جلب متسامح مثل باقي
+  // الجداول الثانوية — فشلهما لا يُسقط القراءة الحية كلها.
+  devices:
+    'id,public_key,fingerprint,device_name,permission_level,registered_at,last_open_at,revoked,created_at,updated_at&order=registered_at.asc',
+  deviceAccessLog: 'id,device_id,opened_at,surface&order=opened_at.desc&limit=100',
   testCases: 'id,project_ref,project_name,module,title,kind,case_state,source,note,sort_order&order=sort_order.asc&limit=2000',
   testRuns: 'id,project_ref,project_name,label,environment,executor,tester_id,run_at,build_ref,note&order=run_at.desc&limit=500',
   testResults: 'run_id,case_id,result,tester_id,evidence_url,note&limit=5000',
@@ -213,7 +220,7 @@ export async function fetchLiveDataset(): Promise<OsDataset> {
       : null
 
   // جداول 20261127000007 بجلب متسامح مستقل (null عند أي فشل — «غير متاح من الحي»)
-  const [appNotificationRows, notificationReadRows, timeEntryRows, environmentRows, lifecycleStepRows, lifecycleStateRows, projectHealthRows, decisionRegisterRows, trackStatusRows, testCaseRows, testRunRows, testResultRows, testDefectRows, testerRows] = await Promise.all([
+  const [appNotificationRows, notificationReadRows, timeEntryRows, environmentRows, lifecycleStepRows, lifecycleStateRows, projectHealthRows, decisionRegisterRows, trackStatusRows, testCaseRows, testRunRows, testResultRows, testDefectRows, testerRows, deviceRows, deviceAccessLogRows] = await Promise.all([
     getRows<Omit<LiveNotification, 'read'>>(base, 'pgos_notifications', SELECTS.appNotifications).catch(() => null),
     getRows<{ notification_id: string }>(base, 'pgos_notification_reads', SELECTS.notificationReads).catch(() => null),
     getRows<LiveTimeEntry>(base, 'pgos_time_entries', SELECTS.timeEntries).catch(() => null),
@@ -228,6 +235,8 @@ export async function fetchLiveDataset(): Promise<OsDataset> {
     getRows<LiveTestResult>(base, 'pgos_test_results', SELECTS.testResults).catch(() => null),
     getRows<LiveTestDefect>(base, 'pgos_defects', SELECTS.testDefects).catch(() => null),
     getRows<LiveTester>(base, 'pgos_testers', SELECTS.testers).catch(() => null),
+    getRows<LiveDevice>(base, 'pgos_devices', SELECTS.devices).catch(() => null),
+    getRows<LiveDeviceAccessLog>(base, 'pgos_device_access_log', SELECTS.deviceAccessLog).catch(() => null),
   ])
   const readIds = new Set((notificationReadRows ?? []).map((r) => r.notification_id))
   const notifications: LiveNotification[] | null = appNotificationRows
@@ -284,5 +293,7 @@ export async function fetchLiveDataset(): Promise<OsDataset> {
       testCaseRows && testRunRows && testResultRows && testDefectRows
         ? { cases: testCaseRows, runs: testRunRows, results: testResultRows, defects: testDefectRows, testers: testerRows ?? [] }
         : null,
+    devices: deviceRows,
+    deviceAccessLog: deviceAccessLogRows,
   }
 }

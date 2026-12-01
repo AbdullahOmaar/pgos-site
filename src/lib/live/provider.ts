@@ -106,6 +106,9 @@ function fromSnapshot(d: SiteData): OsDataset {
     decisionRegister: d.continuity?.decisions ?? null,
     trackStatus: d.continuity?.tracks ?? null,
     testing: d.testing ?? null,
+    // سجل الأجهزة: اللقطة لا تحمله — «غير متاح من هذا المصدر» بصدق.
+    devices: null,
+    deviceAccessLog: null,
   }
 }
 
