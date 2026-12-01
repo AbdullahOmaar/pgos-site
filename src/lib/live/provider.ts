@@ -109,6 +109,9 @@ function fromSnapshot(d: SiteData): OsDataset {
     // سجل الأجهزة: اللقطة لا تحمله — «غير متاح من هذا المصدر» بصدق.
     devices: null,
     deviceAccessLog: null,
+    // سجل التكاملات: اللقطة لا تحمله — «غير متاح من هذا المصدر» بصدق.
+    integrations: null,
+    integrationChecks: null,
   }
 }
 

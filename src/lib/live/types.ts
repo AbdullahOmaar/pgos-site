@@ -125,6 +125,35 @@ export interface LiveDeviceAccessLog {
   surface: string | null
 }
 
+/* سجل التكاملات الخارجية (مهاجرة 20261201000017 — 3A-420 MVP):
+   null = غير متاح من هذا المصدر (اللقطة لا تحملها). الحالة لغة موحدة:
+   ok = شغالة · degraded = شغالة جزئيًا · blocked = محظورة من المنصة (حالة مش عطل)
+   · down = واقعة · unknown = لسه ما اتفحصتش. ك4 (خط أنابيب التنبيهات) + ك5
+   (خطة البدائل) مؤجلان بقرار مدير #301 — السجل والفحص بس في MVP. */
+export type IntegrationStatus = 'ok' | 'degraded' | 'blocked' | 'down' | 'unknown'
+
+export interface LiveIntegration {
+  id: string
+  platform: string
+  purpose: string | null
+  status: IntegrationStatus
+  owner: string | null
+  last_check_at: string | null
+  note: string | null
+  config: Record<string, unknown>
+  created_at: string
+  updated_at: string
+}
+
+export interface LiveIntegrationCheck {
+  id: string
+  integration_id: string
+  checked_at: string
+  status: IntegrationStatus
+  detail: string | null
+  source: string | null
+}
+
 /* تنبيه حارس — اللقطة: من guard.alerts (entry/title/missing/ts)؛ الحي: صف pgos_guard_alerts */
 export interface LiveGuardAlert {
   id: string
@@ -202,6 +231,10 @@ export interface OsDataset {
      null = غير متاح من هذا المصدر (اللقطة لا تحملها). */
   devices: LiveDevice[] | null
   deviceAccessLog: LiveDeviceAccessLog[] | null
+  /* سجل التكاملات الخارجية + سجل فحوص الصحة (مهاجرة 20261201000017 — 3A-420):
+     null = غير متاح من هذا المصدر (اللقطة لا تحملها). */
+  integrations: LiveIntegration[] | null
+  integrationChecks: LiveIntegrationCheck[] | null
 }
 
 export interface LiveDecisionRegister {
