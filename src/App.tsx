@@ -33,6 +33,7 @@ import Briefing from './pages/Briefing'
 import TestingV2 from './pages/TestingV2'
 import DevicesV2 from './pages/DevicesV2'
 import IntegrationsV2 from './pages/IntegrationsV2'
+import WeeklyReportsV2 from './pages/WeeklyReportsV2'
 
 export default function App() {
   return (
@@ -56,6 +57,7 @@ export default function App() {
         <Route path="/os/testing" element={<TestingV2 />} />
         <Route path="/os/devices" element={<DevicesV2 />} />
         <Route path="/os/integrations" element={<IntegrationsV2 />} />
+        <Route path="/os/reports-weekly" element={<WeeklyReportsV2 />} />
           <Route path="/overview" element={<Overview />} />
           <Route path="/projects" element={<Projects />} />
           <Route path="/decisions" element={<Decisions />} />

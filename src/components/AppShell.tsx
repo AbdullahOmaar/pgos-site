@@ -23,6 +23,7 @@ const LINKS = [
   { to: '/os/testing', label: 'الاختبار', icon: '🧪' },
   { to: '/os/devices', label: 'الأجهزة', icon: '📱' },
   { to: '/os/integrations', label: 'التكاملات', icon: '🔗' },
+  { to: '/os/reports-weekly', label: 'التقارير الأسبوعية', icon: '🗓️' },
   { to: '/os/decisions', label: 'القرارات', icon: '⚖️' },
   { to: '/work-orders', label: 'أوامر الشغل', icon: '📋' },
   { to: '/risks', label: 'المخاطر', icon: '⚠️' },

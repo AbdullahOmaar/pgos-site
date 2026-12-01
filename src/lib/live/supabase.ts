@@ -25,6 +25,7 @@ import type {
   LiveTestRun,
   LiveTester,
   LiveTimeEntry,
+  LiveWeeklyReport,
   OsDataset,
 } from './types'
 import type { Department as OfficeDepartment, Employee as OfficeEmployee, OfficeData } from '../../office/types'
@@ -106,6 +107,10 @@ const SELECTS = {
     'id,platform,purpose,status,owner,last_check_at,note,config,created_at,updated_at&order=id.asc',
   integrationChecks:
     'id,integration_id,checked_at,status,detail,source&order=checked_at.desc&limit=200',
+  // أرشيف التقارير الأسبوعية (مهاجرة 20261201000018 — 3A-421): جلب متسامح مثل باقي
+  // الجداول الثانوية — فشله لا يُسقط القراءة الحية كلها (الجدول مش موجود قبل 000018).
+  weeklyReports:
+    'week_start,payload,summary_text,generated_at,generated_by&order=week_start.desc&limit=52',
   testCases: 'id,project_ref,project_name,module,title,kind,case_state,source,note,sort_order&order=sort_order.asc&limit=2000',
   testRuns: 'id,project_ref,project_name,label,environment,executor,tester_id,run_at,build_ref,note&order=run_at.desc&limit=500',
   testResults: 'run_id,case_id,result,tester_id,evidence_url,note&limit=5000',
@@ -228,7 +233,7 @@ export async function fetchLiveDataset(): Promise<OsDataset> {
       : null
 
   // جداول 20261127000007 بجلب متسامح مستقل (null عند أي فشل — «غير متاح من الحي»)
-  const [appNotificationRows, notificationReadRows, timeEntryRows, environmentRows, lifecycleStepRows, lifecycleStateRows, projectHealthRows, decisionRegisterRows, trackStatusRows, testCaseRows, testRunRows, testResultRows, testDefectRows, testerRows, deviceRows, deviceAccessLogRows, integrationRows, integrationCheckRows] = await Promise.all([
+  const [appNotificationRows, notificationReadRows, timeEntryRows, environmentRows, lifecycleStepRows, lifecycleStateRows, projectHealthRows, decisionRegisterRows, trackStatusRows, testCaseRows, testRunRows, testResultRows, testDefectRows, testerRows, deviceRows, deviceAccessLogRows, integrationRows, integrationCheckRows, weeklyReportRows] = await Promise.all([
     getRows<Omit<LiveNotification, 'read'>>(base, 'pgos_notifications', SELECTS.appNotifications).catch(() => null),
     getRows<{ notification_id: string }>(base, 'pgos_notification_reads', SELECTS.notificationReads).catch(() => null),
     getRows<LiveTimeEntry>(base, 'pgos_time_entries', SELECTS.timeEntries).catch(() => null),
@@ -247,6 +252,7 @@ export async function fetchLiveDataset(): Promise<OsDataset> {
     getRows<LiveDeviceAccessLog>(base, 'pgos_device_access_log', SELECTS.deviceAccessLog).catch(() => null),
     getRows<LiveIntegration>(base, 'pgos_integrations', SELECTS.integrations).catch(() => null),
     getRows<LiveIntegrationCheck>(base, 'pgos_integration_checks', SELECTS.integrationChecks).catch(() => null),
+    getRows<LiveWeeklyReport>(base, 'pgos_weekly_reports', SELECTS.weeklyReports).catch(() => null),
   ])
   const readIds = new Set((notificationReadRows ?? []).map((r) => r.notification_id))
   const notifications: LiveNotification[] | null = appNotificationRows
@@ -307,5 +313,6 @@ export async function fetchLiveDataset(): Promise<OsDataset> {
     deviceAccessLog: deviceAccessLogRows,
     integrations: integrationRows,
     integrationChecks: integrationCheckRows,
+    weeklyReports: weeklyReportRows,
   }
 }

@@ -112,6 +112,8 @@ function fromSnapshot(d: SiteData): OsDataset {
     // سجل التكاملات: اللقطة لا تحمله — «غير متاح من هذا المصدر» بصدق.
     integrations: null,
     integrationChecks: null,
+    // أرشيف التقارير الأسبوعية: اللقطة لا تحمله — «غير متاح من هذا المصدر» بصدق.
+    weeklyReports: null,
   }
 }
 

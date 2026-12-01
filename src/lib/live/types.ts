@@ -227,7 +227,7 @@ export interface OsDataset {
     defects: LiveTestDefect[]
     testers: LiveTester[]
   } | null
-  /* سجل الأجهزة + سجل تدقيق الفتح (مهاجرة 20261201000016 — 3A-418):
+/* سجل الأجهزة + سجل تدقيق الفتح (مهاجرة 20261201000016 — 3A-418):
      null = غير متاح من هذا المصدر (اللقطة لا تحملها). */
   devices: LiveDevice[] | null
   deviceAccessLog: LiveDeviceAccessLog[] | null
@@ -235,6 +235,59 @@ export interface OsDataset {
      null = غير متاح من هذا المصدر (اللقطة لا تحملها). */
   integrations: LiveIntegration[] | null
   integrationChecks: LiveIntegrationCheck[] | null
+  /* أرشيف التقارير الأسبوعية (مهاجرة 20261201000018 — 3A-421):
+     null = غير متاح من هذا المصدر (اللقطة لا تحملها). */
+  weeklyReports: LiveWeeklyReport[] | null
+}
+
+export interface WeeklyReportAchievement {
+  track: string | null
+  project_ref: string | null
+  last_completed: string | null
+  in_progress: string | null
+  blocked_on: string | null
+  next_step: string | null
+  updated_at: string | null
+  stale: boolean
+}
+
+export interface WeeklyReportPhaseMovement {
+  project_ref: string
+  project_name: string | null
+  phase_label: string | null
+  phase_pct: number | null
+  phase_pct_week_ago: number | null
+  weekly_delta_pp: number | null
+  dev_rate_pct: number | null
+  completed_week: number
+  sprint_done: number | null
+  sprint_total: number | null
+  sprint_pct: number | null
+  health: string | null
+  lifecycle_done_now: number
+  lifecycle_done_prev: number | null
+  lifecycle_done_delta: number | null
+}
+
+export interface WeeklyReportPayload {
+  week_start: string
+  week_end: string
+  generated_at: string
+  generated_by: string
+  first_report: boolean
+  achievements: WeeklyReportAchievement[]
+  phase_movement: WeeklyReportPhaseMovement[]
+  decisions_week: { heading: string | null; decided_by: string | null; effective_date: string | null; scope: string | null }[]
+  waiting_on_owner: { track: string | null; blocked_on: string }[]
+  sprint_summary: { done: number; total: number; pct: number | null }
+}
+
+export interface LiveWeeklyReport {
+  week_start: string
+  payload: WeeklyReportPayload
+  summary_text: string | null
+  generated_at: string
+  generated_by: string
 }
 
 export interface LiveDecisionRegister {
