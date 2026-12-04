@@ -1,6 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { NavLink } from 'react-router-dom'
-import DeviceSessionGuard from './DeviceSessionGuard'
 import VersionLine from './VersionLine'
 
 /*
@@ -21,9 +20,8 @@ const LINKS = [
   { to: '/os/lifecycle', label: 'دورة الحياة', icon: '🔄' },
   { to: '/os/briefing', label: 'الإحاطة', icon: '🎯' },
   { to: '/os/testing', label: 'الاختبار', icon: '🧪' },
-  { to: '/os/devices', label: 'الأجهزة', icon: '📱' },
-  { to: '/os/integrations', label: 'التكاملات', icon: '🔗' },
   { to: '/os/reports-weekly', label: 'التقارير الأسبوعية', icon: '🗓️' },
+  { to: '/os/social', label: 'السوشيال', icon: '📣' },
   { to: '/os/decisions', label: 'القرارات', icon: '⚖️' },
   { to: '/work-orders', label: 'أوامر الشغل', icon: '📋' },
   { to: '/risks', label: 'المخاطر', icon: '⚠️' },
@@ -68,8 +66,6 @@ export default function AppShell({ children }: { children: ReactNode }) {
 
   return (
     <div className="min-h-dvh">
-      {/* حارس جلسة الجهاز (3A-418): تدقيق الفتح + إبطال جلسة الجهاز الملغي */}
-      <DeviceSessionGuard />
       {/* ترويسة */}
       <header className="sticky top-0 z-20 border-b border-border bg-card/95 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3">

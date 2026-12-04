@@ -26,7 +26,11 @@ import type {
   LiveTester,
   LiveTimeEntry,
   LiveWeeklyReport,
+  LiveSocialPublication,
+  LiveSocialScheduleRow,
+  LiveSocialVideo,
   OsDataset,
+  SocialDataset,
 } from './types'
 import type { Department as OfficeDepartment, Employee as OfficeEmployee, OfficeData } from '../../office/types'
 import { authHeaders, ensureFreshSession } from './auth'
@@ -315,4 +319,34 @@ export async function fetchLiveDataset(): Promise<OsDataset> {
     integrationChecks: integrationCheckRows,
     weeklyReports: weeklyReportRows,
   }
+}
+
+/**
+ * قسم «السوشيال» (dec-20261205-01): جلب مستقل متسامح لجداول النشر الثلاثة —
+ * فشل أي جدول يرجّع قائمة فاضية له بس، والصفحة تعرض حالة «غير متاح» صريحة
+ * بدل أي خطأ خام. القراءة بسياسة المالك + الأعضاء (pgos_can_read).
+ */
+export async function fetchSocialDataset(): Promise<SocialDataset> {
+  const base = import.meta.env.VITE_SUPABASE_URL as string | undefined
+  const key = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined
+  if (!base || !key) throw new Error('live-not-configured')
+  await ensureFreshSession()
+  const [videos, schedule, publications] = await Promise.all([
+    getRows<LiveSocialVideo>(
+      base,
+      'pgos_social_videos',
+      'id,brand,series,episode_no,title,url,cover_url,cover_status,status,source,received_at&order=brand.asc,series.asc,episode_no.asc',
+    ).catch(() => [] as LiveSocialVideo[]),
+    getRows<LiveSocialScheduleRow>(
+      base,
+      'pgos_social_schedule',
+      'id,video_id,brand,platform,scheduled_date,slot_no,slot_time,status,caption,series,episode_no&order=scheduled_date.asc,slot_time.asc',
+    ).catch(() => [] as LiveSocialScheduleRow[]),
+    getRows<LiveSocialPublication>(
+      base,
+      'pgos_social_publications',
+      'id,video_id,brand,platform,post_url,published_at,series,episode_no,caption&order=published_at.desc',
+    ).catch(() => [] as LiveSocialPublication[]),
+  ])
+  return { videos, schedule, publications }
 }

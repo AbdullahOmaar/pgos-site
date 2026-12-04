@@ -290,6 +290,54 @@ export interface LiveWeeklyReport {
   generated_by: string
 }
 
+/* قسم «السوشيال» — نظام الجدولة الرسمي (قرار dec-20261205-01):
+   جداول pgos_social_videos / pgos_social_schedule / pgos_social_publications. */
+export interface LiveSocialVideo {
+  id: string
+  brand: string
+  series: string
+  episode_no: number
+  title: string
+  url: string | null
+  cover_url: string | null
+  cover_status: string
+  status: string
+  source: string | null
+  received_at: string
+}
+
+export interface LiveSocialScheduleRow {
+  id: string
+  video_id: string | null
+  brand: string
+  platform: string
+  scheduled_date: string
+  slot_no: number | null
+  slot_time: string
+  status: string
+  caption: string | null
+  series: string | null
+  episode_no: number | null
+}
+
+export interface LiveSocialPublication {
+  id: string
+  video_id: string | null
+  brand: string
+  platform: string
+  post_url: string | null
+  published_at: string
+  series: string | null
+  episode_no: number | null
+  caption: string | null
+}
+
+export interface SocialDataset {
+  videos: LiveSocialVideo[]
+  schedule: LiveSocialScheduleRow[]
+  publications: LiveSocialPublication[]
+}
+
 export interface LiveDecisionRegister {
   id: string
   heading: string
