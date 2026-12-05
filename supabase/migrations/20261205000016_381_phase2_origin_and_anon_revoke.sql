@@ -31,10 +31,12 @@ create index if not exists idx_pgos_issues_origin on public.pgos_issues (origin)
 
 -- ٢) إلغاء تنفيذ anon عن دوال الإجراءات الأربع (§3 — البوابة الداخلية للمالك موجودة أصلًا في أجسامها،
 --    وتدقيق 2026-12-01 أثبت صفر مستدعين anon في أي مسار حي — الإلغاء قابل للرجوع بمنح واحد)
-revoke execute on function public.pgos_change_issue_status(text, text) from anon;
-revoke execute on function public.pgos_close_defect(text, integer, text) from anon;
-revoke execute on function public.pgos_record_test_result(text, text, text, text, text) from anon;
-revoke execute on function public.pgos_resolve_guard_alert(uuid) from anon;
+--    تصحيح دلتا QA (حكم CHANGES REQUESTED 7431284661 على PR #12): الدوال مولودة بمنحة PUBLIC
+--    فـREVOKE FROM anon وحده لا يلغي التنفيذ — الإلغاء لازم يشمل PUBLIC صراحة (نص §3 حرفيًا).
+revoke execute on function public.pgos_change_issue_status(text, text) from public, anon;
+revoke execute on function public.pgos_close_defect(text, integer, text) from public, anon;
+revoke execute on function public.pgos_record_test_result(text, text, text, text, text) from public, anon;
+revoke execute on function public.pgos_resolve_guard_alert(uuid) from public, anon;
 
 grant execute on function public.pgos_change_issue_status(text, text) to authenticated;
 grant execute on function public.pgos_close_defect(text, integer, text) to authenticated;
